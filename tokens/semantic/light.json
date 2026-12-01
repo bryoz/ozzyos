@@ -1,42 +1,42 @@
 {
   "surface": {
     "$type": "color",
-    "bg": { "$value": "{palette.canvas}", "$description": "Page background" },
-    "paper": { "$value": "{palette.paper}", "$description": "Card / section" },
-    "sand": { "$value": "{palette.sand}", "$description": "Highlighted band; midnight text 13:1" },
-    "tertiary": { "$value": "{palette.tertiary}", "$description": "Pair with --oz-fg-on-tertiary (cream, 4.84:1). Not midnight: 3.6:1." },
-    "dark": { "$value": "{palette.ink}", "$description": "Dark hero / footer. Add .oz-on-dark to flip tokens inside it." }
+    "bg": { "$value": "{role.background}", "$description": "Page background" },
+    "raised": { "$value": "{role.background-raised}", "$description": "Card / section" },
+    "highlight": { "$value": "{role.background-highlight}", "$description": "Highlighted band" },
+    "tertiary": { "$value": "{role.tertiary}", "$description": "Always pair with --oz-fg-on-tertiary, never --oz-fg-default" },
+    "strong": { "$value": "{role.foreground}", "$description": "Heavy band (hero, footer). Add .oz-on-dark to flip tokens inside it." }
   },
   "fg": {
     "$type": "color",
-    "default": { "$value": "{palette.ink}" },
-    "muted": { "$value": "{palette.muted}" },
-    "action": { "$value": "{palette.action}", "$description": "Links" },
-    "action-hover": { "$value": "{palette.primary}" },
-    "on-tertiary": { "$value": "{palette.canvas}" },
-    "on-status": { "$value": "{color.cream}" },
-    "disabled": { "$value": "rgba(13, 21, 28, 0.3)", "$description": "Exempt from contrast; never carries meaning" }
+    "default": { "$value": "{role.foreground}" },
+    "muted": { "$value": "{role.foreground-muted}" },
+    "action": { "$value": "{role.interactive}", "$description": "Links" },
+    "action-hover": { "$value": "{role.primary}" },
+    "on-tertiary": { "$value": "{role.background}" },
+    "on-status": { "$value": "{role.on-status}" },
+    "disabled": { "$value": "{role.foreground-disabled}", "$description": "Exempt from contrast; never carries meaning" }
   },
   "border": {
     "$type": "color",
-    "default": { "$value": "{palette.sand}", "$description": "Decorative dividers" },
-    "strong": { "$value": "{palette.muted}", "$description": "Control boundaries (≥3:1)" }
+    "default": { "$value": "{role.background-highlight}", "$description": "Decorative dividers" },
+    "strong": { "$value": "{role.foreground-muted}", "$description": "Control boundaries (≥3:1)" }
   },
   "brand": {
     "$type": "color",
-    "primary": { "$value": "{palette.primary}", "$description": "Primary action. Map vendor 'primary' here, never to spotlight." },
-    "primary-hover": { "$value": "{palette.ink}" },
-    "on-primary": { "$value": "{palette.canvas}" },
-    "spotlight": { "$value": "{palette.spotlight}", "$description": "One per view: upgrade, 'new', mascot. Never status, never text on light." },
-    "on-spotlight": { "$value": "{palette.ink}" }
+    "primary": { "$value": "{role.primary}", "$description": "Primary action. Map vendor 'primary' here, never to spotlight." },
+    "primary-hover": { "$value": "{role.foreground}" },
+    "on-primary": { "$value": "{role.background}" },
+    "spotlight": { "$value": "{role.accent}", "$description": "One per view: upgrade, 'new', mascot. Never status, never text on light surfaces." },
+    "on-spotlight": { "$value": "{role.foreground}" }
   },
-  "focus": { "$type": "color", "$value": "{palette.action}" },
+  "focus": { "$type": "color", "$value": "{role.interactive}" },
   "status": {
     "$type": "color",
     "$description": "Fills with --oz-fg-on-status text. Always pair with an icon and text.",
-    "warning": { "$value": "{color.burnt-orange}" },
-    "error": { "$value": "{color.red}" },
-    "success": { "$value": "{color.green}" },
-    "info": { "$value": "{color.cobalt.40}" }
+    "warning": { "$value": "{role.warning}" },
+    "error": { "$value": "{role.error}" },
+    "success": { "$value": "{role.success}" },
+    "info": { "$value": "{role.foreground-muted}" }
   }
 }

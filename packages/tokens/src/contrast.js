@@ -9,12 +9,12 @@ import { DIST, MODES, brands } from './config.js';
 const PAIRS = [
   // [foreground, background, minimum ratio]
   ['fg.default', 'surface.bg', 4.5],
-  ['fg.default', 'surface.paper', 4.5],
-  ['fg.default', 'surface.sand', 4.5],
+  ['fg.default', 'surface.raised', 4.5],
+  ['fg.default', 'surface.highlight', 4.5],
   ['fg.muted', 'surface.bg', 4.5],
-  ['fg.muted', 'surface.paper', 4.5],
+  ['fg.muted', 'surface.raised', 4.5],
   ['fg.action', 'surface.bg', 4.5],
-  ['fg.action', 'surface.paper', 4.5],
+  ['fg.action', 'surface.raised', 4.5],
   ['fg.action-hover', 'surface.bg', 4.5],
   ['brand.on-primary', 'brand.primary', 4.5],
   ['brand.on-primary', 'brand.primary-hover', 4.5],
@@ -25,11 +25,11 @@ const PAIRS = [
   ['fg.on-status', 'status.success', 4.5],
   ['fg.on-status', 'status.info', 4.5],
   ['border.strong', 'surface.bg', 3],
-  ['border.strong', 'surface.paper', 3],
+  ['border.strong', 'surface.raised', 3],
   // Focus ring must be visible against every surface it can sit on (WCAG 2.4.11 / 1.4.11).
   ['focus', 'surface.bg', 3],
-  ['focus', 'surface.paper', 3],
-  ['focus', 'surface.sand', 3],
+  ['focus', 'surface.raised', 3],
+  ['focus', 'surface.highlight', 3],
 ];
 
 const get = (obj, p) => p.split('.').reduce((o, k) => o?.[k], obj);

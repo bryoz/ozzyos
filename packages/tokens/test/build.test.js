@@ -17,8 +17,8 @@ test('default brand light theme applies at :root with the OzzyOS palette', () =>
   assert.match(css, /:root, \[data-brand="ozzy"\] \{/);
   for (const [name, value] of [
     ['surface-bg', '#fcf9f2'],
-    ['surface-paper', '#f8efde'],
-    ['surface-dark', '#0d151c'],
+    ['surface-raised', '#f8efde'],
+    ['surface-strong', '#0d151c'],
     ['fg-default', '#0d151c'],
     ['fg-muted', '#4c6981'],
     ['fg-action', '#3d556a'],
@@ -42,9 +42,9 @@ test('focus ring is gold on dark, including .oz-on-dark regions', () => {
   assert.match(css, /--oz-focus: #dca239;/);
 });
 
-test('palette roles and primitives stay out of theme scopes', () => {
+test('brand roles and primitives stay out of theme scopes', () => {
   const css = read('css/themes/ozzy-light.css');
-  assert.doesNotMatch(css, /--oz-palette-/);
+  assert.doesNotMatch(css, /--oz-role-/);
   assert.doesNotMatch(css, /--oz-color-/);
 });
 

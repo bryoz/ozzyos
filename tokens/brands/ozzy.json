@@ -1,17 +1,23 @@
 {
-  "palette": {
-    "$description": "Brand colour roles consumed by semantic/{light,dark}.json. Not emitted as CSS: use the semantic tokens.",
+  "role": {
+    "$description": "Brand-neutral colour roles every brand fills (primitive alias or raw hex). Consumed by semantic/{light,dark}.json; not emitted as CSS.",
     "$type": "color",
-    "ink": { "$value": "{color.midnight}" },
+    "foreground": { "$value": "{color.midnight}" },
     "primary": { "$value": "{color.cobalt.10}" },
-    "action": { "$value": "{color.cobalt.30}" },
-    "muted": { "$value": "{color.cobalt.40}" },
+    "interactive": { "$value": "{color.cobalt.30}" },
+    "foreground-muted": { "$value": "{color.cobalt.40}" },
     "tertiary": { "$value": "{color.cobalt.50}" },
-    "muted-on-dark": { "$value": "{color.cobalt.70}" },
-    "canvas": { "$value": "{color.cream}" },
-    "paper": { "$value": "{color.paper}" },
-    "sand": { "$value": "{color.sand}" },
-    "spotlight": { "$value": "{color.gold}" }
+    "foreground-muted-inverse": { "$value": "{color.cobalt.70}" },
+    "background": { "$value": "{color.cream}" },
+    "background-raised": { "$value": "{color.paper}" },
+    "background-highlight": { "$value": "{color.sand}" },
+    "accent": { "$value": "{color.gold}" },
+    "foreground-disabled": { "$value": "rgba(13, 21, 28, 0.3)", "$description": "30% of foreground; exempt from contrast" },
+    "foreground-disabled-inverse": { "$value": "rgba(252, 249, 242, 0.3)" },
+    "warning": { "$value": "{color.burnt-orange}" },
+    "error": { "$value": "{color.red}" },
+    "success": { "$value": "{color.green}" },
+    "on-status": { "$value": "{color.cream}" }
   },
   "brand": {
     "$description": "OzzyOS house brand: heavy metal, soft edges",
