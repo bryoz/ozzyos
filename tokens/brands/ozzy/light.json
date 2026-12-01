@@ -46,7 +46,7 @@
     },
     "error": {
       "$value": "{color.red}",
-      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: always use the --oz-status-warning fill."
+      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
     },
     "success": {
       "$value": "{color.green}"
