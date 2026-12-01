@@ -44,15 +44,12 @@
       "$value": "rgba(13, 21, 28, 0.3)",
       "$description": "Exempt from contrast; never carries meaning"
     },
-    "warning": {
-      "$value": "{color.yellow-dark}",
-      "$description": "Status text and icons on surface-bg / surface-raised (inline validation)"
-    },
     "error": {
-      "$value": "{color.red}"
+      "$value": "{color.red}",
+      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: always use the --oz-status-warning fill."
     },
     "success": {
-      "$value": "{color.green-dark}"
+      "$value": "{color.green}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
@@ -99,7 +96,7 @@
   },
   "status": {
     "$type": "color",
-    "$description": "Fills (banners, badges) with their on-* text. For status text on a surface use --oz-fg-<status>. Always pair with an icon and text.",
+    "$description": "Fills (banners, badges) with their on-* text. For error/success/info text on surface-bg use --oz-fg-<status>; warning is fill-only. Always pair with an icon and text.",
     "warning": {
       "$value": "{color.yellow}",
       "$description": "Functional yellow, distinct from the gold spotlight. Never text on light surfaces."

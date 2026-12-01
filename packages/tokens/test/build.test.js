@@ -32,7 +32,6 @@ test('default brand light theme applies at :root with the OzzyOS palette', () =>
     ['status-success', '#2e7d5b'],
     ['status-info', '#4c6981'],
     ['status-on-warning', '#0d151c'],
-    ['fg-warning', '#7a5a00'],
   ]) {
     assert.match(css, new RegExp(`--oz-${name}: ${value};`), name);
   }

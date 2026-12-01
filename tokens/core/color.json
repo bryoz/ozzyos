@@ -133,17 +133,9 @@
       "$value": "#f5c518",
       "$description": "Warning fill. Midnight text only (11.3:1)."
     },
-    "yellow-dark": {
-      "$value": "#7a5a00",
-      "$description": "Warning text on light surfaces"
-    },
     "red-light": {
       "$value": "#f4a59f",
       "$description": "Error text on dark surfaces"
-    },
-    "green-dark": {
-      "$value": "#276b4e",
-      "$description": "Success text on light surfaces"
     },
     "green-light": {
       "$value": "#7fd1ad",

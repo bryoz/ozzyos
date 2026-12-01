@@ -5,7 +5,7 @@
       "$value": "{color.neutral.900}"
     },
     "raised": {
-      "$value": "{color.neutral.800}"
+      "$value": "{color.teal.800}"
     },
     "highlight": {
       "$value": "{color.teal.800}"
@@ -36,9 +36,6 @@
     },
     "disabled": {
       "$value": "rgba(255, 255, 255, 0.3)"
-    },
-    "warning": {
-      "$value": "{color.yellow}"
     },
     "error": {
       "$value": "{color.red-light}"

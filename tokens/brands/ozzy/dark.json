@@ -37,9 +37,6 @@
     "disabled": {
       "$value": "rgba(252, 249, 242, 0.3)"
     },
-    "warning": {
-      "$value": "{color.yellow}"
-    },
     "error": {
       "$value": "{color.red-light}"
     },
