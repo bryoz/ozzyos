@@ -9,4 +9,5 @@ Adopt the OzzyOS palette (v0.3, from the OZARIN tokens).
 - Brands are folders: `tokens/brands/<brand>/{base,light,dark}.json`. `tokens/semantic/` is removed.
 - `--oz-brand-primary-vendor` (cobalt in both modes) is the colour to give third-party themes as their primary.
 - `.oz-surface-strong` switches a region (hero, footer) to the dark token values.
+- Status: warning is functional yellow `#F5C518`. Each status has a fill (`--oz-status-<s>`), text on the fill (`--oz-status-on-<s>`, replaces `--oz-fg-on-status`) and text on a surface (`--oz-fg-<s>`).
 - Tertiary surface is `#56718B` (was `#5A7792`) so cream text passes AA at any size.

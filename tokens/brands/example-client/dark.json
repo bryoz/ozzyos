@@ -5,7 +5,7 @@
       "$value": "{color.neutral.900}"
     },
     "raised": {
-      "$value": "{color.teal.800}"
+      "$value": "{color.neutral.800}"
     },
     "highlight": {
       "$value": "{color.teal.800}"
@@ -34,11 +34,20 @@
     "on-tertiary": {
       "$value": "{color.white}"
     },
-    "on-status": {
-      "$value": "{color.cream}"
-    },
     "disabled": {
       "$value": "rgba(255, 255, 255, 0.3)"
+    },
+    "warning": {
+      "$value": "{color.yellow}"
+    },
+    "error": {
+      "$value": "{color.red-light}"
+    },
+    "success": {
+      "$value": "{color.green-light}"
+    },
+    "info": {
+      "$value": "{color.neutral.300}"
     }
   },
   "border": {
@@ -78,16 +87,28 @@
   "status": {
     "$type": "color",
     "warning": {
-      "$value": "{color.burnt-orange}"
+      "$value": "{color.yellow}"
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
     },
     "error": {
       "$value": "{color.red}"
     },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
     "success": {
       "$value": "{color.green}"
     },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
     "info": {
       "$value": "{color.neutral.600}"
+    },
+    "on-info": {
+      "$value": "{color.white}"
     }
   }
 }

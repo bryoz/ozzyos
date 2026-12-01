@@ -34,11 +34,20 @@
     "on-tertiary": {
       "$value": "{color.white}"
     },
-    "on-status": {
-      "$value": "{color.cream}"
-    },
     "disabled": {
       "$value": "rgba(15, 23, 42, 0.3)"
+    },
+    "warning": {
+      "$value": "{color.yellow-dark}"
+    },
+    "error": {
+      "$value": "{color.red}"
+    },
+    "success": {
+      "$value": "{color.green-dark}"
+    },
+    "info": {
+      "$value": "{color.neutral.600}"
     }
   },
   "border": {
@@ -78,16 +87,28 @@
   "status": {
     "$type": "color",
     "warning": {
-      "$value": "{color.burnt-orange}"
+      "$value": "{color.yellow}"
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
     },
     "error": {
       "$value": "{color.red}"
     },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
     "success": {
       "$value": "{color.green}"
     },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
     "info": {
       "$value": "{color.neutral.600}"
+    },
+    "on-info": {
+      "$value": "{color.white}"
     }
   }
 }

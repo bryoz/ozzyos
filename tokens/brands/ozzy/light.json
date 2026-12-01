@@ -40,12 +40,22 @@
     "on-tertiary": {
       "$value": "{color.cream}"
     },
-    "on-status": {
-      "$value": "{color.cream}"
-    },
     "disabled": {
       "$value": "rgba(13, 21, 28, 0.3)",
       "$description": "Exempt from contrast; never carries meaning"
+    },
+    "warning": {
+      "$value": "{color.yellow-dark}",
+      "$description": "Status text and icons on surface-bg / surface-raised (inline validation)"
+    },
+    "error": {
+      "$value": "{color.red}"
+    },
+    "success": {
+      "$value": "{color.green-dark}"
+    },
+    "info": {
+      "$value": "{color.cobalt.40}"
     }
   },
   "border": {
@@ -89,18 +99,31 @@
   },
   "status": {
     "$type": "color",
-    "$description": "Fills with --oz-fg-on-status text. Always pair with an icon and text.",
+    "$description": "Fills (banners, badges) with their on-* text. For status text on a surface use --oz-fg-<status>. Always pair with an icon and text.",
     "warning": {
-      "$value": "{color.burnt-orange}"
+      "$value": "{color.yellow}",
+      "$description": "Functional yellow, distinct from the gold spotlight. Never text on light surfaces."
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
     },
     "error": {
       "$value": "{color.red}"
     },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
     "success": {
       "$value": "{color.green}"
     },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
     "info": {
       "$value": "{color.cobalt.40}"
+    },
+    "on-info": {
+      "$value": "{color.cream}"
     }
   }
 }

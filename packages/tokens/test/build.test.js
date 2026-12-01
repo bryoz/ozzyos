@@ -27,10 +27,12 @@ test('default brand light theme applies at :root with the OzzyOS palette', () =>
     ['brand-spotlight', '#dca239'],
     ['brand-on-spotlight', '#0d151c'],
     ['focus', '#3d556a'],
-    ['status-warning', '#ba3a00'],
+    ['status-warning', '#f5c518'],
     ['status-error', '#b3261e'],
     ['status-success', '#2e7d5b'],
     ['status-info', '#4c6981'],
+    ['status-on-warning', '#0d151c'],
+    ['fg-warning', '#7a5a00'],
   ]) {
     assert.match(css, new RegExp(`--oz-${name}: ${value};`), name);
   }
