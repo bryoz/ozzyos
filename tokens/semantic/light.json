@@ -4,7 +4,7 @@
     "bg": { "$value": "{palette.canvas}", "$description": "Page background" },
     "paper": { "$value": "{palette.paper}", "$description": "Card / section" },
     "sand": { "$value": "{palette.sand}", "$description": "Highlighted band; midnight text 13:1" },
-    "tertiary": { "$value": "{palette.tertiary}", "$description": "Cream text at ≥24px or ≥18.7px bold only (4.45:1)" },
+    "tertiary": { "$value": "{palette.tertiary}", "$description": "Pair with --oz-fg-on-tertiary (cream, 4.84:1). Not midnight: 3.6:1." },
     "dark": { "$value": "{palette.ink}", "$description": "Dark hero / footer. Add .oz-on-dark to flip tokens inside it." }
   },
   "fg": {
@@ -13,7 +13,7 @@
     "muted": { "$value": "{palette.muted}" },
     "action": { "$value": "{palette.action}", "$description": "Links" },
     "action-hover": { "$value": "{palette.primary}" },
-    "on-tertiary": { "$value": "{palette.canvas}", "$description": "Large or bold text only" },
+    "on-tertiary": { "$value": "{palette.canvas}" },
     "on-status": { "$value": "{color.cream}" },
     "disabled": { "$value": "rgba(13, 21, 28, 0.3)", "$description": "Exempt from contrast; never carries meaning" }
   },

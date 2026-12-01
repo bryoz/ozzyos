@@ -19,8 +19,7 @@ const PAIRS = [
   ['brand.on-primary', 'brand.primary', 4.5],
   ['brand.on-primary', 'brand.primary-hover', 4.5],
   ['brand.on-spotlight', 'brand.spotlight', 4.5],
-  // Tertiary surface is large/bold text only (palette rule 4).
-  ['fg.on-tertiary', 'surface.tertiary', 3],
+  ['fg.on-tertiary', 'surface.tertiary', 4.5],
   ['fg.on-status', 'status.warning', 4.5],
   ['fg.on-status', 'status.error', 4.5],
   ['fg.on-status', 'status.success', 4.5],

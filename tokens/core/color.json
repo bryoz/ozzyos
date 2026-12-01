@@ -11,7 +11,7 @@
       "10": { "$value": "#1d2e3d", "$description": "Brand primary" },
       "30": { "$value": "#3d556a", "$description": "Action / focus on light" },
       "40": { "$value": "#4c6981", "$description": "Muted text, info" },
-      "50": { "$value": "#5a7792", "$description": "Tertiary surface: cream text at large/bold sizes only (4.45:1)" },
+      "50": { "$value": "#56718b", "$description": "Tertiary surface: cream text 4.84:1 at any size (was #5A7792, 4.45:1)" },
       "70": { "$value": "#89a0b6", "$description": "Muted text on dark" }
     },
     "cream": { "$value": "#fcf9f2" },

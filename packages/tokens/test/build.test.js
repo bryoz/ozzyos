@@ -57,3 +57,9 @@ test('contrast helper matches known values', () => {
   assert.equal(contrast('#000000', '#ffffff').toFixed(0), '21');
   assert.equal(contrast('#dca239', '#fcf9f2').toFixed(1), '2.2');
 });
+
+test('tertiary surface passes AA for cream text at any size', () => {
+  const css = read('css/themes/ozzy-light.css');
+  const v = (n) => css.match(new RegExp(`--oz-${n}: (#[0-9a-f]{6});`))[1];
+  assert.ok(contrast(v('fg-on-tertiary'), v('surface-tertiary')) >= 4.5);
+});
