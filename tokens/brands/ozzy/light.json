@@ -63,7 +63,11 @@
     "$type": "color",
     "primary": {
       "$value": "{color.cobalt.10}",
-      "$description": "Primary action"
+      "$description": "Primary action (our own components)"
+    },
+    "primary-vendor": {
+      "$value": "{color.cobalt.10}",
+      "$description": "Third-party themes' 'primary'. Same in both modes so vendor white text always passes."
     },
     "primary-hover": {
       "$value": "{color.midnight}"

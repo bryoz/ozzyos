@@ -19,6 +19,9 @@ const PAIRS = [
   ['brand.on-primary', 'brand.primary', 4.5],
   ['brand.on-primary', 'brand.primary-hover', 4.5],
   ['brand.on-spotlight', 'brand.spotlight', 4.5],
+  // Vendors choose the text on their primary, usually white (palette rule 6).
+  ['#ffffff', 'brand.primary-vendor', 4.5],
+  ['color.cream', 'brand.primary-vendor', 4.5],
   ['fg.on-tertiary', 'surface.tertiary', 4.5],
   ['fg.on-status', 'status.warning', 4.5],
   ['fg.on-status', 'status.error', 4.5],
@@ -32,7 +35,7 @@ const PAIRS = [
   ['focus', 'surface.highlight', 3],
 ];
 
-const get = (obj, p) => p.split('.').reduce((o, k) => o?.[k], obj);
+const get = (obj, p) => (p.startsWith('#') ? p : p.split('.').reduce((o, k) => o?.[k], obj));
 
 export function luminance(hex) {
   const n = hex.replace('#', '');

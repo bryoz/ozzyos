@@ -55,6 +55,9 @@
     "primary": {
       "$value": "{color.teal.800}"
     },
+    "primary-vendor": {
+      "$value": "{color.teal.800}"
+    },
     "primary-hover": {
       "$value": "{color.neutral.900}"
     },

@@ -69,3 +69,9 @@ test('tertiary surface passes AA for cream text at any size', () => {
   const v = (n) => css.match(new RegExp(`--oz-${n}: (#[0-9a-f]{6});`))[1];
   assert.ok(contrast(v('fg-on-tertiary'), v('surface-tertiary')) >= 4.5);
 });
+
+test('vendor primary is the same in both modes and takes white text', () => {
+  const v = (f) => read(`css/themes/${f}.css`).match(/--oz-brand-primary-vendor: (#[0-9a-f]{6});/)[1];
+  assert.equal(v('ozzy-light'), v('ozzy-dark'));
+  assert.ok(contrast('#ffffff', v('ozzy-dark')) >= 4.5);
+});
