@@ -47,7 +47,7 @@ import { Button } from '@ozzyos/react';
 
 ## Hosted Storybook
 
-The public Storybook is served from Cloudflare Workers at `ozzyos-storybook.bryanmcdowall.com` (`wrangler.jsonc`). A Worker linked to this repo builds and deploys on every push to `main`, and other branches get preview URLs:
+The public Storybook is served from Cloudflare Workers at `storybook.bryanmcdowall.com` (`wrangler.jsonc`). A Worker linked to this repo builds and deploys on every push to `main`, and other branches get preview URLs:
 
 - Build command: `pnpm install --frozen-lockfile && pnpm build-storybook`
 - Deploy command: `npx wrangler deploy`

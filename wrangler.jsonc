@@ -1,5 +1,5 @@
 // Cloudflare Workers config: serves the built Storybook as static files.
-// Intended host: ozzyos-storybook.bryanmcdowall.com (custom domain set on the Worker in Cloudflare).
+// Intended host: storybook.bryanmcdowall.com (custom domain set on the Worker in Cloudflare).
 // Build: pnpm build-storybook   Deploy: npx wrangler deploy
 {
   "name": "ozzyos-storybook",
