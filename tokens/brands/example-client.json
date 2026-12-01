@@ -1,13 +1,20 @@
 {
+  "palette": {
+    "$description": "Example client brand: replace or copy per client. Same roles as brands/ozzy.json.",
+    "$type": "color",
+    "ink": { "$value": "{color.neutral.900}" },
+    "primary": { "$value": "{color.teal.800}" },
+    "action": { "$value": "{color.teal.700}" },
+    "muted": { "$value": "{color.neutral.600}" },
+    "tertiary": { "$value": "{color.teal.700}" },
+    "muted-on-dark": { "$value": "{color.neutral.300}" },
+    "canvas": { "$value": "{color.white}" },
+    "paper": { "$value": "{color.neutral.50}" },
+    "sand": { "$value": "{color.neutral.200}" },
+    "spotlight": { "$value": "{color.amber.300}" }
+  },
   "brand": {
     "$description": "Example client brand: replace or copy per client",
-    "primary": {
-      "$type": "color",
-      "subtle": { "$value": "{color.teal.50}" }, "muted": { "$value": "{color.teal.200}" },
-      "base": { "$value": "{color.teal.700}" }, "strong": { "$value": "{color.teal.800}" },
-      "on-dark": { "$value": "{color.teal.400}" }, "on-dark-strong": { "$value": "{color.teal.300}" },
-      "dark-subtle": { "$value": "{color.teal.900}" }
-    },
     "font": {
       "heading": { "$type": "fontFamily", "$value": "{font.family.serif}" },
       "body": { "$type": "fontFamily", "$value": "{font.family.sans}" }

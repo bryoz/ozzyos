@@ -1,19 +1,31 @@
 {
   "color": {
     "$type": "color",
+    "$description": "Primitives. Never use these in UI code: consume the semantic --oz-* tokens instead.",
     "white": { "$value": "#ffffff" },
     "black": { "$value": "#000000" },
+    "midnight": { "$value": "{color.cobalt.5}", "$description": "Body text, dark hero / footer" },
+    "cobalt": {
+      "$description": "OZARIN cobalt. Step number ≈ lightness.",
+      "5": { "$value": "#0d151c" },
+      "10": { "$value": "#1d2e3d", "$description": "Brand primary" },
+      "30": { "$value": "#3d556a", "$description": "Action / focus on light" },
+      "40": { "$value": "#4c6981", "$description": "Muted text, info" },
+      "50": { "$value": "#5a7792", "$description": "Tertiary surface: cream text at large/bold sizes only (4.45:1)" },
+      "70": { "$value": "#89a0b6", "$description": "Muted text on dark" }
+    },
+    "cream": { "$value": "#fcf9f2" },
+    "paper": { "$value": "#f8efde" },
+    "sand": { "$value": "#efd6ac" },
+    "gold": { "$value": "#dca239", "$description": "Spotlight fill. Never text on light surfaces (2.2:1 on cream)." },
+    "burnt-orange": { "$value": "#ba3a00" },
+    "red": { "$value": "#b3261e" },
+    "green": { "$value": "#2e7d5b" },
     "neutral": {
       "50": { "$value": "#f8fafc" }, "100": { "$value": "#f1f5f9" }, "200": { "$value": "#e2e8f0" },
       "300": { "$value": "#cbd5e1" }, "400": { "$value": "#94a3b8" }, "500": { "$value": "#64748b" },
       "600": { "$value": "#475569" }, "700": { "$value": "#334155" }, "800": { "$value": "#1e293b" },
       "900": { "$value": "#0f172a" }, "950": { "$value": "#020617" }
-    },
-    "blue": {
-      "50": { "$value": "#eff6ff" }, "100": { "$value": "#dbeafe" }, "200": { "$value": "#bfdbfe" },
-      "300": { "$value": "#93c5fd" }, "400": { "$value": "#60a5fa" }, "500": { "$value": "#3b82f6" },
-      "600": { "$value": "#2563eb" }, "700": { "$value": "#1d4ed8" }, "800": { "$value": "#1e40af" },
-      "900": { "$value": "#1e3a8a" }
     },
     "teal": {
       "50": { "$value": "#f0fdfa" }, "100": { "$value": "#ccfbf1" }, "200": { "$value": "#99f6e4" },
@@ -21,8 +33,6 @@
       "600": { "$value": "#0d9488" }, "700": { "$value": "#0f766e" }, "800": { "$value": "#115e59" },
       "900": { "$value": "#134e4a" }
     },
-    "red":   { "300": { "$value": "#fca5a5" }, "600": { "$value": "#dc2626" }, "700": { "$value": "#b91c1c" } },
-    "green": { "300": { "$value": "#86efac" }, "600": { "$value": "#16a34a" }, "700": { "$value": "#15803d" } },
-    "amber": { "300": { "$value": "#fcd34d" }, "600": { "$value": "#d97706" }, "700": { "$value": "#b45309" } }
+    "amber": { "300": { "$value": "#fcd34d" } }
   }
 }

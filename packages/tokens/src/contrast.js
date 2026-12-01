@@ -8,25 +8,29 @@ import { DIST, MODES, brands } from './config.js';
 
 const PAIRS = [
   // [foreground, background, minimum ratio]
-  ['color.text.default', 'color.bg.default', 4.5],
-  ['color.text.muted', 'color.bg.default', 4.5],
-  ['color.text.muted', 'color.bg.subtle', 4.5],
-  ['color.text.link', 'color.bg.default', 4.5],
-  ['color.action.on-primary', 'color.action.primary', 4.5],
-  ['color.action.on-primary', 'color.action.primary-hover', 4.5],
-  ['color.status.danger', 'color.bg.default', 4.5],
-  ['color.border.strong', 'color.bg.default', 3],
-  ['color.text.default', 'color.bg.muted', 4.5],
-  ['color.text.link', 'color.bg.subtle', 4.5],
-  ['color.status.danger', 'color.bg.subtle', 4.5],
-  ['color.status.success', 'color.bg.default', 4.5],
-  ['color.status.warning', 'color.bg.default', 4.5],
-  ['color.border.strong', 'color.bg.subtle', 3],
+  ['fg.default', 'surface.bg', 4.5],
+  ['fg.default', 'surface.paper', 4.5],
+  ['fg.default', 'surface.sand', 4.5],
+  ['fg.muted', 'surface.bg', 4.5],
+  ['fg.muted', 'surface.paper', 4.5],
+  ['fg.action', 'surface.bg', 4.5],
+  ['fg.action', 'surface.paper', 4.5],
+  ['fg.action-hover', 'surface.bg', 4.5],
+  ['brand.on-primary', 'brand.primary', 4.5],
+  ['brand.on-primary', 'brand.primary-hover', 4.5],
+  ['brand.on-spotlight', 'brand.spotlight', 4.5],
+  // Tertiary surface is large/bold text only (palette rule 4).
+  ['fg.on-tertiary', 'surface.tertiary', 3],
+  ['fg.on-status', 'status.warning', 4.5],
+  ['fg.on-status', 'status.error', 4.5],
+  ['fg.on-status', 'status.success', 4.5],
+  ['fg.on-status', 'status.info', 4.5],
+  ['border.strong', 'surface.bg', 3],
+  ['border.strong', 'surface.paper', 3],
   // Focus ring must be visible against every surface it can sit on (WCAG 2.4.11 / 1.4.11).
-  ['color.focus.ring', 'color.bg.default', 3],
-  ['color.focus.ring', 'color.bg.subtle', 3],
-  ['color.focus.ring', 'color.bg.muted', 3],
-  ['color.focus.ring', 'color.bg.accent', 3],
+  ['focus', 'surface.bg', 3],
+  ['focus', 'surface.paper', 3],
+  ['focus', 'surface.sand', 3],
 ];
 
 const get = (obj, p) => p.split('.').reduce((o, k) => o?.[k], obj);

@@ -4,6 +4,8 @@ import path from 'node:path';
 import { DIST, MODES, brands, selectorFor, sourcesFor } from './config.js';
 
 const isCore = (token) => token.filePath.includes(`${path.sep}core${path.sep}`);
+/** Brand colour roles feed the semantic layer only; UI code must not reach for them. */
+const isPalette = (token) => token.path[0] === 'palette';
 
 const scopedCss = [];
 
@@ -20,7 +22,7 @@ for (const brand of brands()) {
           {
             destination: `themes/${name}.css`,
             format: 'css/variables',
-            filter: (t) => !isCore(t),
+            filter: (t) => !isCore(t) && !isPalette(t),
             options: { selector: selectorFor(brand, mode), outputReferences: false },
           },
         ],

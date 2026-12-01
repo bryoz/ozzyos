@@ -14,8 +14,8 @@
     padding: var(--oz-space-2) var(--oz-space-5);
     border: 1px solid transparent;
     border-radius: var(--oz-brand-radius-control);
-    background: var(--oz-color-action-primary);
-    color: var(--oz-color-action-on-primary);
+    background: var(--oz-brand-primary);
+    color: var(--oz-brand-on-primary);
     font: inherit;
     font-weight: var(--oz-font-weight-semibold);
     line-height: 1.2;
@@ -24,23 +24,23 @@
     transition: background-color var(--oz-motion-duration-fast) ease;
   }
 
-  .oz-button:where(:hover, [data-hovered]) { background: var(--oz-color-action-primary-hover); color: var(--oz-color-action-on-primary); }
+  .oz-button:where(:hover, [data-hovered]) { background: var(--oz-brand-primary-hover); color: var(--oz-brand-on-primary); }
   .oz-button[data-pressed] { transform: translateY(1px); }
 
   /* Plain HTML gets :focus-visible; React Aria sets data-focus-visible. Outline (not box-shadow) survives forced colours. */
-  .oz-button:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-color-focus-ring); outline-offset: 2px; }
+  .oz-button:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
 
-  .oz-button--secondary { background: transparent; color: var(--oz-color-text-default); border-color: var(--oz-color-border-strong); }
-  .oz-button--secondary:where(:hover, [data-hovered]) { background: var(--oz-color-bg-muted); color: var(--oz-color-text-default); }
+  .oz-button--secondary { background: transparent; color: var(--oz-fg-default); border-color: var(--oz-border-strong); }
+  .oz-button--secondary:where(:hover, [data-hovered]) { background: var(--oz-surface-paper); color: var(--oz-fg-default); }
 
-  .oz-button--ghost { background: transparent; color: var(--oz-color-text-link); }
-  .oz-button--ghost:where(:hover, [data-hovered]) { background: var(--oz-color-bg-accent); color: var(--oz-color-text-link-hover); }
+  .oz-button--ghost { background: transparent; color: var(--oz-fg-action); }
+  .oz-button--ghost:where(:hover, [data-hovered]) { background: var(--oz-surface-paper); color: var(--oz-fg-action-hover); }
 
   .oz-button--sm { min-height: 2.25rem; padding: var(--oz-space-1) var(--oz-space-3); font-size: var(--oz-font-size-sm); }
   .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-lg); }
   .oz-button--full { display: flex; width: 100%; }
 
-  .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled]) { opacity: 0.5; cursor: not-allowed; }
+  .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled]) { background: transparent; color: var(--oz-fg-disabled); border-color: var(--oz-fg-disabled); cursor: not-allowed; }
 
   @media (forced-colors: active) {
     .oz-button { border-color: ButtonText; }

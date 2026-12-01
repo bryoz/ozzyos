@@ -27,7 +27,8 @@ export const selectorFor = (brand, mode) => {
   const b = `[data-brand="${brand}"]`;
   const isDefault = brand === DEFAULT_BRAND;
   if (mode === 'light') return isDefault ? `:root, ${b}` : b;
-  const sel = [`${b}[data-theme="dark"]`, `${b} [data-theme="dark"]`];
-  if (isDefault) sel.unshift(':root[data-theme="dark"]', '[data-theme="dark"]:not([data-brand])');
+  // .oz-on-dark flips a light-mode region (hero, footer) to the dark tokens.
+  const sel = [`${b}[data-theme="dark"]`, `${b} [data-theme="dark"]`, `${b} .oz-on-dark`];
+  if (isDefault) sel.unshift(':root[data-theme="dark"]', '[data-theme="dark"]:not([data-brand])', '.oz-on-dark');
   return sel.join(',\n');
 };

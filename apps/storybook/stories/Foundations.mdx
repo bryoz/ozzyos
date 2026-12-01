@@ -13,3 +13,27 @@ Use the **Brand** and **Mode** toolbar buttons to preview every brand × light/d
 | Tokens | `@ozzyos/tokens` | CSS variables, JS constants, JSON |
 | Foundation CSS | `@ozzyos/css` | reset, typography, `.oz-prose`, layout, component styles (`.oz-button`) |
 | Components | `@ozzyos/react` | React components on React Aria, styled by `@ozzyos/css` |
+
+## Colour
+
+"Heavy metal. Soft edges." Midnight cobalt does the work, gold is the spotlight, cream is the background.
+Always use the semantic `--oz-*` tokens below; never hard-code hex values or use `--oz-color-*` primitives.
+
+| Role | Token |
+|---|---|
+| Page background / card | `--oz-surface-bg` / `--oz-surface-paper` |
+| Body / muted text / links | `--oz-fg-default` / `--oz-fg-muted` / `--oz-fg-action` |
+| Primary button | `--oz-brand-primary` + `--oz-brand-on-primary` |
+| Spotlight (upgrade, "new", mascot 🤘) | `--oz-brand-spotlight` + `--oz-brand-on-spotlight` |
+| Dark hero / footer | `--oz-surface-dark`, or add `.oz-on-dark` to flip every token inside |
+| Focus ring | `--oz-focus` (cobalt on light, gold on dark) |
+| Status fills | `--oz-status-{warning,error,success,info}` + `--oz-fg-on-status` |
+
+Rules (WCAG 2.x AA, enforced where possible by the contrast gate):
+
+1. Gold is never text on light surfaces (2.2:1 on cream). Use it as a fill with midnight text.
+2. Cobalt is the primary action. One gold spotlight per view.
+3. Gold never signals status. Status always pairs colour with an icon and text.
+4. `--oz-surface-tertiary` takes `--oz-fg-on-tertiary` at ≥24px or ≥18.7px bold only (4.45:1).
+5. Map third-party "primary" to `--oz-brand-primary`, never to the spotlight.
+6. `--oz-fg-disabled` is exempt from contrast and must never carry meaning.

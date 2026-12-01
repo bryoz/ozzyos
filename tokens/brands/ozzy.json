@@ -1,13 +1,20 @@
 {
+  "palette": {
+    "$description": "Brand colour roles consumed by semantic/{light,dark}.json. Not emitted as CSS: use the semantic tokens.",
+    "$type": "color",
+    "ink": { "$value": "{color.midnight}" },
+    "primary": { "$value": "{color.cobalt.10}" },
+    "action": { "$value": "{color.cobalt.30}" },
+    "muted": { "$value": "{color.cobalt.40}" },
+    "tertiary": { "$value": "{color.cobalt.50}" },
+    "muted-on-dark": { "$value": "{color.cobalt.70}" },
+    "canvas": { "$value": "{color.cream}" },
+    "paper": { "$value": "{color.paper}" },
+    "sand": { "$value": "{color.sand}" },
+    "spotlight": { "$value": "{color.gold}" }
+  },
   "brand": {
-    "$description": "OzzyOS house brand",
-    "primary": {
-      "$type": "color",
-      "subtle": { "$value": "{color.blue.50}" }, "muted": { "$value": "{color.blue.200}" },
-      "base": { "$value": "{color.blue.600}" }, "strong": { "$value": "{color.blue.700}" },
-      "on-dark": { "$value": "{color.blue.400}" }, "on-dark-strong": { "$value": "{color.blue.300}" },
-      "dark-subtle": { "$value": "{color.blue.900}" }
-    },
+    "$description": "OzzyOS house brand: heavy metal, soft edges",
     "font": {
       "heading": { "$type": "fontFamily", "$value": "{font.family.sans}" },
       "body": { "$type": "fontFamily", "$value": "{font.family.sans}" }
