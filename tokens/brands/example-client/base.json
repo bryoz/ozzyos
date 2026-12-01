@@ -1,0 +1,24 @@
+{
+  "brand": {
+    "$description": "Example client brand: replace or copy per client",
+    "font": {
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "{font.family.serif}"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.sm}"
+      },
+      "surface": {
+        "$value": "{radius.sm}"
+      }
+    }
+  }
+}

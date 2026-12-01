@@ -19,16 +19,7 @@ Use the **Brand** and **Mode** toolbar buttons to preview every brand × light/d
 "Heavy metal. Soft edges." Midnight cobalt does the work, gold is the spotlight, cream is the background.
 Always use the semantic `--oz-*` tokens below; never hard-code hex values or use `--oz-color-*` primitives.
 
-Token names describe a job, never a colour, so any brand can fill them. A brand file (`tokens/brands/<brand>.json`) sets these roles; the semantic layer maps them to light and dark:
-
-| Role | OzzyOS value |
-|---|---|
-| `background` / `background-raised` / `background-highlight` | cream / paper / sand |
-| `foreground` / `foreground-muted` / `foreground-muted-inverse` | midnight / cobalt-40 / cobalt-70 |
-| `primary` / `interactive` / `tertiary` | cobalt-10 / cobalt-30 / cobalt-50 |
-| `accent` | gold |
-| `warning` / `error` / `success` / `on-status` | burnt orange / red / green / cream |
-| `foreground-disabled` / `foreground-disabled-inverse` | 30% midnight / 30% cream |
+Token names describe a job, never a colour or a mode: light and dark define exactly the same names (a test enforces this), so any brand can fill them. A brand is a folder, `tokens/brands/<brand>/`, with `base.json` (type, radius), `light.json` and `dark.json`.
 
 | Role | Token |
 |---|---|
@@ -36,7 +27,7 @@ Token names describe a job, never a colour, so any brand can fill them. A brand 
 | Body / muted text / links | `--oz-fg-default` / `--oz-fg-muted` / `--oz-fg-action` |
 | Primary button | `--oz-brand-primary` + `--oz-brand-on-primary` |
 | Spotlight (upgrade, "new", mascot 🤘) | `--oz-brand-spotlight` + `--oz-brand-on-spotlight` |
-| Dark hero / footer | `--oz-surface-strong`, or add `.oz-on-dark` to flip every token inside |
+| Heavy band (hero, footer) | add `.oz-surface-strong`: tokens inside switch to the dark values, in either theme |
 | Focus ring | `--oz-focus` (cobalt on light, gold on dark) |
 | Status fills | `--oz-status-{warning,error,success,info}` + `--oz-fg-on-status` |
 

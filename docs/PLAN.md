@@ -19,7 +19,7 @@ Tokens and `@ozzyos/css` are framework-free. React components render documented 
 ## Architecture
 ```
 ozzyos/
-  tokens/                 DTCG JSON: core/, semantic/{light,dark}.json, brands/*.json
+  tokens/                 DTCG JSON: core/ primitives, brands/<brand>/{base,light,dark}.json
   packages/
     tokens/     @ozzyos/tokens   Style Dictionary build (CSS vars, JS, JSON)                   [done]
     css/        @ozzyos/css      reset, base, layout, prose, + per-component CSS             [partly done]
@@ -90,6 +90,14 @@ Target: **WCAG 2.2 AA** for every component and pattern. Automated tools catch r
 
 ### Component definition of done (a11y)
 Uses semantic HTML/React Aria primitive; APG keyboard pattern implemented and tested; visible focus ≥ 3:1; accessible name required by types; states exposed via ARIA; works in forced colors and reduced motion; zero axe violations in all stories/modes; docs page lists keyboard map and AT test results.
+
+## Open issues (colour)
+
+1. **Vendor primary in dark (rule 6).** Dark `--oz-brand-primary` is cream; a third-party widget that puts white text on its primary gets 1.05:1. Options: (a) cobalt primary in dark too (cream text 13.2:1, but 1.3:1 against the page); (b) cobalt-30 (7.4:1 text, 2.4:1 against the page); (c) add `--oz-brand-primary-vendor`, fixed to cobalt in both modes. Recommended: (c).
+2. **Dark theme values are unratified.** Palette v0.3 only specifies light. Dark values (midnight page, cobalt cards, cream text and primary, gold focus) were chosen in code and need design sign-off.
+3. **Palette doc and Figma are out of date.** They still use `--oz-surface-paper`, `--oz-surface-dark` and `.oz-on-dark` (now `--oz-surface-raised`, `--oz-surface-strong`, `.oz-surface-strong`) and tertiary `#5A7792` (now `#56718B`). Update OZARIN in Figma before the next token sync, or it will revert the change.
+4. **Story a11y tests not yet run on this change.** Axe-in-browser story tests need CI (the local container lacks the pinned Chromium).
+5. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
 
 ## Phases & outcomes
 - **Phase 0 — Foundations** ✅ (pipeline green; secrets/npm setup pending on your side).

@@ -2,8 +2,8 @@
   :root { color-scheme: light; }
   [data-theme="dark"] { color-scheme: dark; }
 
-  /* Dark region inside a light page (hero, footer): tokens flip to the dark set, focus ring turns gold. */
-  .oz-on-dark { color-scheme: dark; background: var(--oz-surface-bg); color: var(--oz-fg-default); }
+  /* Heavy band (hero, footer): tokens inside switch to the dark values, in either theme. */
+  .oz-surface-strong { color-scheme: dark; background: var(--oz-surface-bg); color: var(--oz-fg-default); }
 
   body {
     background: var(--oz-surface-bg);

@@ -36,16 +36,22 @@ test('default brand light theme applies at :root with the OzzyOS palette', () =>
   }
 });
 
-test('focus ring is gold on dark, including .oz-on-dark regions', () => {
+test('focus ring is gold on dark, including .oz-surface-strong regions', () => {
   const css = read('css/themes/ozzy-dark.css');
-  assert.match(css, /^\.oz-on-dark,$/m);
+  assert.match(css, /^\.oz-surface-strong,$/m);
   assert.match(css, /--oz-focus: #dca239;/);
 });
 
-test('brand roles and primitives stay out of theme scopes', () => {
-  const css = read('css/themes/ozzy-light.css');
-  assert.doesNotMatch(css, /--oz-role-/);
-  assert.doesNotMatch(css, /--oz-color-/);
+test('primitives stay out of theme scopes', () => {
+  assert.doesNotMatch(read('css/themes/ozzy-light.css'), /--oz-color-/);
+});
+
+test('every brand and mode defines the same token names', () => {
+  const names = (f) => [...read(`css/themes/${f}.css`).matchAll(/(--oz-[a-z0-9-]+):/g)].map((m) => m[1]).sort();
+  const reference = names('ozzy-light');
+  for (const f of ['ozzy-dark', 'example-client-light', 'example-client-dark']) {
+    assert.deepEqual(names(f), reference, f);
+  }
 });
 
 test('client brand overrides semantic tokens', () => {

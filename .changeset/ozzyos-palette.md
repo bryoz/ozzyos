@@ -3,4 +3,9 @@
 "@ozzyos/css": minor
 ---
 
-Adopt the OzzyOS palette (v0.3, from the OZARIN tokens). Semantic colour tokens are renamed to `--oz-surface-*`, `--oz-fg-*`, `--oz-brand-*`, `--oz-border-*`, `--oz-focus` and `--oz-status-*`; the old `--oz-color-{bg,text,action,focus,border,status}-*` names are removed. Brand files now define colour roles under `palette` (not emitted as CSS). New `.oz-on-dark` class flips tokens for dark regions in light pages.
+Adopt the OzzyOS palette (v0.3, from the OZARIN tokens).
+
+- Colour tokens are renamed by job, identical in light and dark: `--oz-surface-{bg,raised,highlight,tertiary,strong}`, `--oz-fg-*`, `--oz-border-*`, `--oz-brand-{primary,spotlight,…}`, `--oz-focus`, `--oz-status-*`. The old `--oz-color-{bg,text,action,focus,border,status}-*` names are removed.
+- Brands are folders: `tokens/brands/<brand>/{base,light,dark}.json`. `tokens/semantic/` is removed.
+- `.oz-surface-strong` switches a region (hero, footer) to the dark token values.
+- Tertiary surface is `#56718B` (was `#5A7792`) so cream text passes AA at any size.
