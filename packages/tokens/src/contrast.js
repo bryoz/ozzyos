@@ -8,28 +8,36 @@ import { DIST, MODES, brands } from './config.js';
 
 const PAIRS = [
   // [foreground, background, minimum ratio]
-  ['color.text.default', 'color.bg.default', 4.5],
-  ['color.text.muted', 'color.bg.default', 4.5],
-  ['color.text.muted', 'color.bg.subtle', 4.5],
-  ['color.text.link', 'color.bg.default', 4.5],
-  ['color.action.on-primary', 'color.action.primary', 4.5],
-  ['color.action.on-primary', 'color.action.primary-hover', 4.5],
-  ['color.status.danger', 'color.bg.default', 4.5],
-  ['color.border.strong', 'color.bg.default', 3],
-  ['color.text.default', 'color.bg.muted', 4.5],
-  ['color.text.link', 'color.bg.subtle', 4.5],
-  ['color.status.danger', 'color.bg.subtle', 4.5],
-  ['color.status.success', 'color.bg.default', 4.5],
-  ['color.status.warning', 'color.bg.default', 4.5],
-  ['color.border.strong', 'color.bg.subtle', 3],
+  ['fg.default', 'surface.bg', 4.5],
+  ['fg.default', 'surface.raised', 4.5],
+  ['fg.default', 'surface.highlight', 4.5],
+  ['fg.muted', 'surface.bg', 4.5],
+  ['fg.muted', 'surface.raised', 4.5],
+  ['fg.action', 'surface.bg', 4.5],
+  ['fg.action', 'surface.raised', 4.5],
+  ['fg.action-hover', 'surface.bg', 4.5],
+  ['brand.on-primary', 'brand.primary', 4.5],
+  ['brand.on-primary', 'brand.primary-hover', 4.5],
+  ['brand.on-spotlight', 'brand.spotlight', 4.5],
+  // Vendors choose the text on their primary, usually white (palette rule 6).
+  ['#ffffff', 'brand.primary-vendor', 4.5],
+  ['color.cream', 'brand.primary-vendor', 4.5],
+  ['fg.on-tertiary', 'surface.tertiary', 4.5],
+  // Status fills (banners, badges) with their own text colour.
+  ...['warning', 'error', 'success', 'info'].map((s) => [`status.on-${s}`, `status.${s}`, 4.5]),
+  // Status text on the page (inline validation). Warning is fill-only.
+  ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.bg', 4.5]),
+  // Warning and error must not be confused: their fills need a clear lightness gap.
+  ['status.warning', 'status.error', 3],
+  ['border.strong', 'surface.bg', 3],
+  ['border.strong', 'surface.raised', 3],
   // Focus ring must be visible against every surface it can sit on (WCAG 2.4.11 / 1.4.11).
-  ['color.focus.ring', 'color.bg.default', 3],
-  ['color.focus.ring', 'color.bg.subtle', 3],
-  ['color.focus.ring', 'color.bg.muted', 3],
-  ['color.focus.ring', 'color.bg.accent', 3],
+  ['focus', 'surface.bg', 3],
+  ['focus', 'surface.raised', 3],
+  ['focus', 'surface.highlight', 3],
 ];
 
-const get = (obj, p) => p.split('.').reduce((o, k) => o?.[k], obj);
+const get = (obj, p) => (p.startsWith('#') ? p : p.split('.').reduce((o, k) => o?.[k], obj));
 
 export function luminance(hex) {
   const n = hex.replace('#', '');

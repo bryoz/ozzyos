@@ -10,16 +10,17 @@ export const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const DEFAULT_BRAND = 'ozzy';
 export const MODES = ['light', 'dark'];
 
+/** Each brand is a folder: base.json (type, radius) plus one file per mode. Every mode defines the same token names. */
 export const brands = () =>
-  readdirSync(path.join(TOKENS, 'brands'))
-    .filter((f) => f.endsWith('.json'))
-    .map((f) => f.replace(/\.json$/, ''))
+  readdirSync(path.join(TOKENS, 'brands'), { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
     .sort((a, b) => (a === DEFAULT_BRAND ? -1 : b === DEFAULT_BRAND ? 1 : a.localeCompare(b)));
 
 export const sourcesFor = (brand, mode) => [
   path.join(TOKENS, 'core/*.json'),
-  path.join(TOKENS, `brands/${brand}.json`),
-  path.join(TOKENS, `semantic/${mode}.json`),
+  path.join(TOKENS, `brands/${brand}/base.json`),
+  path.join(TOKENS, `brands/${brand}/${mode}.json`),
 ];
 
 /** CSS selector(s) a brand × mode scope applies to. Nested scopes are supported. */
@@ -27,7 +28,8 @@ export const selectorFor = (brand, mode) => {
   const b = `[data-brand="${brand}"]`;
   const isDefault = brand === DEFAULT_BRAND;
   if (mode === 'light') return isDefault ? `:root, ${b}` : b;
-  const sel = [`${b}[data-theme="dark"]`, `${b} [data-theme="dark"]`];
-  if (isDefault) sel.unshift(':root[data-theme="dark"]', '[data-theme="dark"]:not([data-brand])');
+  // .oz-surface-strong switches a region (hero, footer) to the dark token values in either theme.
+  const sel = [`${b}[data-theme="dark"]`, `${b} [data-theme="dark"]`, `${b} .oz-surface-strong`];
+  if (isDefault) sel.unshift(':root[data-theme="dark"]', '[data-theme="dark"]:not([data-brand])', '.oz-surface-strong');
   return sel.join(',\n');
 };

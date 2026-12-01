@@ -1,0 +1,24 @@
+{
+  "brand": {
+    "$description": "OzzyOS house brand: heavy metal, soft edges",
+    "font": {
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "{font.family.sans}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.md}"
+      },
+      "surface": {
+        "$value": "{radius.lg}"
+      }
+    }
+  }
+}

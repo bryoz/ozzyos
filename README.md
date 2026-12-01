@@ -47,8 +47,8 @@ import { Button } from '@ozzyos/react';
 
 ## Add a client brand
 
-1. Copy `tokens/brands/example-client.json` → `tokens/brands/<client>.json`, change the aliases.
-2. `pnpm build`: the contrast gate fails the build if the brand breaks WCAG AA.
+1. Copy `tokens/brands/example-client/` → `tokens/brands/<client>/` and change the values in `base.json`, `light.json` and `dark.json`. Keep the token names: every mode must define the same set.
+2. `pnpm build && pnpm test`: the contrast gate fails if the brand breaks WCAG AA, and a test fails if light and dark names differ.
 3. Add the brand to the Storybook toolbar list in `apps/storybook/.storybook/preview.jsx`.
 
 ## Releasing

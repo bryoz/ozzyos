@@ -1,0 +1,126 @@
+{
+  "surface": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.cream}",
+      "$description": "Page background"
+    },
+    "raised": {
+      "$value": "{color.paper}",
+      "$description": "Card / section"
+    },
+    "highlight": {
+      "$value": "{color.sand}",
+      "$description": "Highlighted band"
+    },
+    "tertiary": {
+      "$value": "{color.cobalt.50}",
+      "$description": "Always pair with --oz-fg-on-tertiary, never --oz-fg-default"
+    },
+    "strong": {
+      "$value": "{color.midnight}",
+      "$description": "Heavy band (hero, footer). Add .oz-surface-strong to switch the tokens inside it."
+    }
+  },
+  "fg": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.midnight}"
+    },
+    "muted": {
+      "$value": "{color.cobalt.40}"
+    },
+    "action": {
+      "$value": "{color.cobalt.30}",
+      "$description": "Links"
+    },
+    "action-hover": {
+      "$value": "{color.cobalt.10}"
+    },
+    "on-tertiary": {
+      "$value": "{color.cream}"
+    },
+    "disabled": {
+      "$value": "rgba(13, 21, 28, 0.3)",
+      "$description": "Exempt from contrast; never carries meaning"
+    },
+    "error": {
+      "$value": "{color.red}",
+      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
+    },
+    "success": {
+      "$value": "{color.green}"
+    },
+    "info": {
+      "$value": "{color.cobalt.40}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.sand}",
+      "$description": "Decorative dividers"
+    },
+    "strong": {
+      "$value": "{color.cobalt.40}",
+      "$description": "Control boundaries (≥3:1)"
+    }
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.cobalt.10}",
+      "$description": "Primary action (our own components)"
+    },
+    "primary-vendor": {
+      "$value": "{color.cobalt.10}",
+      "$description": "Third-party themes' 'primary'. Same in both modes so vendor white text always passes."
+    },
+    "primary-hover": {
+      "$value": "{color.midnight}"
+    },
+    "on-primary": {
+      "$value": "{color.cream}"
+    },
+    "spotlight": {
+      "$value": "{color.gold}",
+      "$description": "One per view: upgrade, 'new', mascot. Never status, never text on light surfaces."
+    },
+    "on-spotlight": {
+      "$value": "{color.midnight}"
+    }
+  },
+  "focus": {
+    "$value": "{color.cobalt.30}",
+    "$type": "color"
+  },
+  "status": {
+    "$type": "color",
+    "$description": "Fills (banners, badges) with their on-* text. For error/success/info text on surface-bg use --oz-fg-<status>; warning is fill-only. Always pair with an icon and text.",
+    "warning": {
+      "$value": "{color.yellow}",
+      "$description": "Functional yellow, distinct from the gold spotlight. Never text on light surfaces."
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
+    },
+    "error": {
+      "$value": "{color.red}"
+    },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
+    "success": {
+      "$value": "{color.green}"
+    },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
+    "info": {
+      "$value": "{color.cobalt.40}"
+    },
+    "on-info": {
+      "$value": "{color.cream}"
+    }
+  }
+}

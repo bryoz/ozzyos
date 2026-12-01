@@ -1,0 +1,111 @@
+{
+  "surface": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.midnight}"
+    },
+    "raised": {
+      "$value": "{color.cobalt.10}"
+    },
+    "highlight": {
+      "$value": "{color.cobalt.10}"
+    },
+    "tertiary": {
+      "$value": "{color.cobalt.50}"
+    },
+    "strong": {
+      "$value": "{color.midnight}"
+    }
+  },
+  "fg": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.cream}"
+    },
+    "muted": {
+      "$value": "{color.cobalt.70}"
+    },
+    "action": {
+      "$value": "{color.cream}"
+    },
+    "action-hover": {
+      "$value": "{color.sand}"
+    },
+    "on-tertiary": {
+      "$value": "{color.cream}"
+    },
+    "disabled": {
+      "$value": "rgba(252, 249, 242, 0.3)"
+    },
+    "error": {
+      "$value": "{color.red-light}"
+    },
+    "success": {
+      "$value": "{color.green-light}"
+    },
+    "info": {
+      "$value": "{color.cobalt.70}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.cobalt.10}"
+    },
+    "strong": {
+      "$value": "{color.cobalt.70}"
+    }
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.cream}"
+    },
+    "primary-vendor": {
+      "$value": "{color.cobalt.10}"
+    },
+    "primary-hover": {
+      "$value": "{color.paper}"
+    },
+    "on-primary": {
+      "$value": "{color.midnight}"
+    },
+    "spotlight": {
+      "$value": "{color.gold}"
+    },
+    "on-spotlight": {
+      "$value": "{color.midnight}"
+    }
+  },
+  "focus": {
+    "$value": "{color.gold}",
+    "$type": "color"
+  },
+  "status": {
+    "$type": "color",
+    "warning": {
+      "$value": "{color.yellow}"
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
+    },
+    "error": {
+      "$value": "{color.red}"
+    },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
+    "success": {
+      "$value": "{color.green}"
+    },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
+    "info": {
+      "$value": "{color.cobalt.40}"
+    },
+    "on-info": {
+      "$value": "{color.cream}"
+    }
+  }
+}

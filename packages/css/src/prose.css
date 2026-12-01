@@ -9,11 +9,11 @@
   .oz-prose h4 { font-size: var(--oz-font-size-xl); }
   .oz-prose :is(ul, ol) { padding-left: 1.25em; }
   .oz-prose li + li { margin-top: 0.4em; }
-  .oz-prose blockquote { border-left: 4px solid var(--oz-color-action-primary); padding-left: var(--oz-space-4); color: var(--oz-color-text-muted); font-style: italic; }
-  .oz-prose pre { background: var(--oz-color-bg-muted); padding: var(--oz-space-4); border-radius: var(--oz-brand-radius-control); overflow-x: auto; font-size: var(--oz-font-size-sm); }
-  .oz-prose :not(pre) > code { background: var(--oz-color-bg-muted); padding: 0.1em 0.3em; border-radius: var(--oz-radius-sm); font-size: 0.9em; }
+  .oz-prose blockquote { border-left: 4px solid var(--oz-brand-primary); padding-left: var(--oz-space-4); color: var(--oz-fg-muted); font-style: italic; }
+  .oz-prose pre { background: var(--oz-surface-raised); padding: var(--oz-space-4); border-radius: var(--oz-brand-radius-control); overflow-x: auto; font-size: var(--oz-font-size-sm); }
+  .oz-prose :not(pre) > code { background: var(--oz-surface-raised); padding: 0.1em 0.3em; border-radius: var(--oz-radius-sm); font-size: 0.9em; }
   .oz-prose img { border-radius: var(--oz-brand-radius-surface); }
-  .oz-prose figcaption { margin-top: var(--oz-space-2); font-size: var(--oz-font-size-sm); color: var(--oz-color-text-muted); }
+  .oz-prose figcaption { margin-top: var(--oz-space-2); font-size: var(--oz-font-size-sm); color: var(--oz-fg-muted); }
   .oz-prose table { width: 100%; border-collapse: collapse; font-size: var(--oz-font-size-md); }
-  .oz-prose :is(th, td) { padding: var(--oz-space-2) var(--oz-space-3); border-bottom: 1px solid var(--oz-color-border-default); text-align: left; }
+  .oz-prose :is(th, td) { padding: var(--oz-space-2) var(--oz-space-3); border-bottom: 1px solid var(--oz-border-default); text-align: left; }
 }

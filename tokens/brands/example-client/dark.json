@@ -1,0 +1,111 @@
+{
+  "surface": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.900}"
+    },
+    "raised": {
+      "$value": "{color.teal.800}"
+    },
+    "highlight": {
+      "$value": "{color.teal.800}"
+    },
+    "tertiary": {
+      "$value": "{color.teal.700}"
+    },
+    "strong": {
+      "$value": "{color.neutral.900}"
+    }
+  },
+  "fg": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.white}"
+    },
+    "muted": {
+      "$value": "{color.neutral.300}"
+    },
+    "action": {
+      "$value": "{color.white}"
+    },
+    "action-hover": {
+      "$value": "{color.neutral.200}"
+    },
+    "on-tertiary": {
+      "$value": "{color.white}"
+    },
+    "disabled": {
+      "$value": "rgba(255, 255, 255, 0.3)"
+    },
+    "error": {
+      "$value": "{color.red-light}"
+    },
+    "success": {
+      "$value": "{color.green-light}"
+    },
+    "info": {
+      "$value": "{color.neutral.300}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.teal.800}"
+    },
+    "strong": {
+      "$value": "{color.neutral.300}"
+    }
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.white}"
+    },
+    "primary-vendor": {
+      "$value": "{color.teal.800}"
+    },
+    "primary-hover": {
+      "$value": "{color.neutral.50}"
+    },
+    "on-primary": {
+      "$value": "{color.neutral.900}"
+    },
+    "spotlight": {
+      "$value": "{color.amber.300}"
+    },
+    "on-spotlight": {
+      "$value": "{color.neutral.900}"
+    }
+  },
+  "focus": {
+    "$value": "{color.amber.300}",
+    "$type": "color"
+  },
+  "status": {
+    "$type": "color",
+    "warning": {
+      "$value": "{color.yellow}"
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
+    },
+    "error": {
+      "$value": "{color.red}"
+    },
+    "on-error": {
+      "$value": "{color.cream}"
+    },
+    "success": {
+      "$value": "{color.green}"
+    },
+    "on-success": {
+      "$value": "{color.cream}"
+    },
+    "info": {
+      "$value": "{color.neutral.600}"
+    },
+    "on-info": {
+      "$value": "{color.white}"
+    }
+  }
+}
