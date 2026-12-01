@@ -45,6 +45,16 @@ import { Button } from '@ozzyos/react';
 </html>
 ```
 
+## Hosted Storybook
+
+The public Storybook is served from Cloudflare Workers at `storybook.bryanmcdowall.com` (`wrangler.jsonc`). A Worker linked to this repo builds and deploys on every push to `main`, and other branches get preview URLs:
+
+- Build command: `pnpm install --frozen-lockfile && pnpm build-storybook`
+- Deploy command: `npx wrangler deploy`
+- Custom domain: set on the Worker in Cloudflare
+
+Chromatic still runs the visual tests; it isn't the public docs host.
+
 ## Add a client brand
 
 1. Copy `tokens/brands/example-client/` → `tokens/brands/<client>/` and change the values in `base.json`, `light.json` and `dark.json`. Keep the token names: every mode must define the same set.
