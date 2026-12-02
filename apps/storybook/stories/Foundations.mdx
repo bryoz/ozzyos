@@ -23,20 +23,20 @@ Token names describe a job, never a colour or a mode: light and dark define exac
 
 | Role | Token |
 |---|---|
-| Page background / card | `--oz-surface-bg` / `--oz-surface-raised` |
+| Page background / card (content sits on the card, the highest-contrast surface) | `--oz-surface-bg` / `--oz-surface-raised` |
 | Body / muted text / links | `--oz-fg-default` / `--oz-fg-muted` / `--oz-fg-action` |
 | Primary button | `--oz-brand-primary` + `--oz-brand-on-primary` |
 | Spotlight (upgrade, "new", mascot 🤘) | `--oz-brand-spotlight` + `--oz-brand-on-spotlight` |
 | Heavy band (hero, footer) | add `.oz-surface-strong`: tokens inside switch to the dark values, in either theme |
 | Focus ring | `--oz-focus` (cobalt on light, gold on dark) |
 | Status banner / badge (fill) | `--oz-status-<status>` + `--oz-status-on-<status>` |
-| Error / success / info text on `--oz-surface-bg` (inline validation) | `--oz-fg-<status>` |
+| Error / success / info text on `--oz-surface-raised` (inline validation) | `--oz-fg-<status>` |
 
 Rules (WCAG 2.x AA, enforced where possible by the contrast gate):
 
 1. Gold is never text on light surfaces (2.2:1 on cream). Use it as a fill with midnight text.
 2. Cobalt is the primary action. One gold spotlight per view.
-3. Gold never signals status. Warning is a functional yellow (`#F5C518`) with midnight text, distinct from the gold spotlight and from error red; the contrast gate keeps warning and error fills at least 3:1 apart. Warning is always a fill (banners), never text. A caution on a form field is helper text in `--oz-fg-muted`, placed beneath the label and linked with `aria-describedby`. Error, success and info can also be text on `--oz-surface-bg` via `--oz-fg-<status>`. Status always pairs colour with an icon and text.
+3. Gold never signals status. Warning is a functional yellow (`#F5C518`) with midnight text, distinct from the gold spotlight and from error red; the contrast gate keeps warning and error fills at least 3:1 apart. Warning is always a fill (banners), never text. A caution on a form field is helper text in `--oz-fg-muted`, placed beneath the label and linked with `aria-describedby`. Error, success and info can also be text on `--oz-surface-raised` via `--oz-fg-<status>`. Status always pairs colour with an icon and text.
 4. `--oz-surface-tertiary` (#56718B) always takes `--oz-fg-on-tertiary` (cream, 4.84:1) at any size. Never midnight text on it (3.6:1).
 5. Map third-party "primary" to `--oz-brand-primary-vendor`, never to `--oz-brand-primary` (cream in dark) or the spotlight. It stays cobalt in both modes, so the vendor's white text always passes.
 6. `--oz-fg-disabled` is exempt from contrast and must never carry meaning.

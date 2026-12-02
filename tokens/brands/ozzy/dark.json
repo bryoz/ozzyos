@@ -2,10 +2,10 @@
   "surface": {
     "$type": "color",
     "bg": {
-      "$value": "{color.midnight}"
+      "$value": "{color.cobalt.10}"
     },
     "raised": {
-      "$value": "{color.cobalt.10}"
+      "$value": "{color.midnight}"
     },
     "highlight": {
       "$value": "{color.cobalt.10}"

@@ -2,12 +2,12 @@
   "surface": {
     "$type": "color",
     "bg": {
-      "$value": "{color.cream}",
-      "$description": "Page background"
+      "$value": "{color.paper}",
+      "$description": "Page background, behind cards"
     },
     "raised": {
-      "$value": "{color.paper}",
-      "$description": "Card / section"
+      "$value": "{color.cream}",
+      "$description": "Cards and panels: the highest-contrast surface, where content sits"
     },
     "highlight": {
       "$value": "{color.sand}",
@@ -46,7 +46,7 @@
     },
     "error": {
       "$value": "{color.red}",
-      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
+      "$description": "Status text and icons on surface-raised (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
     },
     "success": {
       "$value": "{color.green}"

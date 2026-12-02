@@ -16,8 +16,8 @@ test('default brand light theme applies at :root with the OzzyOS palette', () =>
   const css = read('css/themes/ozzy-light.css');
   assert.match(css, /:root, \[data-brand="ozzy"\] \{/);
   for (const [name, value] of [
-    ['surface-bg', '#fcf9f2'],
-    ['surface-raised', '#f8efde'],
+    ['surface-bg', '#f8efde'],
+    ['surface-raised', '#fcf9f2'],
     ['surface-strong', '#0d151c'],
     ['fg-default', '#0d151c'],
     ['fg-muted', '#4c6981'],
