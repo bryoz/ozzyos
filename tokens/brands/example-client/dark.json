@@ -38,10 +38,10 @@
       "$value": "rgba(255, 255, 255, 0.3)"
     },
     "error": {
-      "$value": "{color.red-light}"
+      "$value": "{color.red.80}"
     },
     "success": {
-      "$value": "{color.green-light}"
+      "$value": "{color.green.80}"
     },
     "info": {
       "$value": "{color.neutral.300}"
@@ -84,22 +84,22 @@
   "status": {
     "$type": "color",
     "warning": {
-      "$value": "{color.yellow}"
+      "$value": "{color.yellow.80}"
     },
     "on-warning": {
       "$value": "{color.midnight}"
     },
     "error": {
-      "$value": "{color.red}"
+      "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.cream}"
+      "$value": "{color.sand.98}"
     },
     "success": {
-      "$value": "{color.green}"
+      "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.cream}"
+      "$value": "{color.sand.98}"
     },
     "info": {
       "$value": "{color.neutral.600}"

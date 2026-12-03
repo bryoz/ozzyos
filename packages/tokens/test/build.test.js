@@ -9,7 +9,16 @@ test('core primitives are emitted once at :root', () => {
   const css = read('css/core.css');
   assert.match(css, /:root \{/);
   assert.match(css, /--oz-color-cobalt-10: #1d2e3d;/);
-  assert.match(css, /--oz-color-gold: #dca239;/);
+  assert.match(css, /--oz-color-gold-70: #dca239;/);
+});
+
+test('every base hue is a full scale, darkest to lightest', () => {
+  const css = read('css/core.css');
+  for (const hue of ['cobalt', 'sand', 'gold', 'yellow', 'red', 'green']) {
+    for (const step of [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]) {
+      assert.match(css, new RegExp(`--oz-color-${hue}-${step}: #[0-9a-f]{6};`), `${hue}-${step}`);
+    }
+  }
 });
 
 test('default brand light theme applies at :root with the OzzyOS palette', () => {
