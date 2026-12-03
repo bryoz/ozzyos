@@ -2,15 +2,15 @@
   "surface": {
     "$type": "color",
     "bg": {
-      "$value": "{color.sand.95}",
+      "$value": "{color.stone.95}",
       "$description": "Page background, behind cards"
     },
     "raised": {
-      "$value": "{color.sand.98}",
+      "$value": "{color.white}",
       "$description": "Cards and panels: the highest-contrast surface, where content sits"
     },
     "highlight": {
-      "$value": "{color.sand.90}",
+      "$value": "{color.stone.90}",
       "$description": "Highlighted band"
     },
     "tertiary": {
@@ -38,7 +38,7 @@
       "$value": "{color.cobalt.10}"
     },
     "on-tertiary": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "disabled": {
       "$value": "rgba(13, 21, 28, 0.3)",
@@ -58,7 +58,7 @@
   "border": {
     "$type": "color",
     "default": {
-      "$value": "{color.sand.90}",
+      "$value": "{color.stone.90}",
       "$description": "Decorative dividers"
     },
     "strong": {
@@ -80,14 +80,14 @@
       "$value": "{color.midnight}"
     },
     "on-primary": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "spotlight": {
-      "$value": "{color.gold.70}",
-      "$description": "One per view: upgrade, 'new', mascot. Never status, never text on light surfaces."
+      "$value": "{color.gold.50}",
+      "$description": "One per view: upgrade, 'new', mascot. Fill with white text. Never status, never text on light surfaces."
     },
     "on-spotlight": {
-      "$value": "{color.midnight}"
+      "$value": "{color.white}"
     }
   },
   "focus": {
@@ -108,19 +108,19 @@
       "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "success": {
       "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
     },
     "on-info": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     }
   }
 }

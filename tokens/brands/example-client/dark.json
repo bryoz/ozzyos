@@ -93,13 +93,13 @@
       "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "success": {
       "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "info": {
       "$value": "{color.neutral.600}"

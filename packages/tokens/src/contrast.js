@@ -21,7 +21,7 @@ const PAIRS = [
   ['brand.on-spotlight', 'brand.spotlight', 4.5],
   // Vendors choose the text on their primary, usually white (palette rule 6).
   ['#ffffff', 'brand.primary-vendor', 4.5],
-  ['color.sand.98', 'brand.primary-vendor', 4.5],
+  ['color.stone.98', 'brand.primary-vendor', 4.5],
   ['fg.on-tertiary', 'surface.tertiary', 4.5],
   // Status fills (banners, badges) with their own text colour.
   ...['warning', 'error', 'success', 'info'].map((s) => [`status.on-${s}`, `status.${s}`, 4.5]),

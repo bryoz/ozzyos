@@ -20,22 +20,22 @@
   "fg": {
     "$type": "color",
     "default": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "muted": {
       "$value": "{color.cobalt.70}"
     },
     "action": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "action-hover": {
-      "$value": "{color.sand.90}"
+      "$value": "{color.stone.90}"
     },
     "on-tertiary": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "disabled": {
-      "$value": "rgba(252, 249, 242, 0.3)"
+      "$value": "rgba(251, 249, 247, 0.3)"
     },
     "error": {
       "$value": "{color.red.80}"
@@ -59,22 +59,22 @@
   "brand": {
     "$type": "color",
     "primary": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "primary-vendor": {
       "$value": "{color.cobalt.10}"
     },
     "primary-hover": {
-      "$value": "{color.sand.95}"
+      "$value": "{color.stone.95}"
     },
     "on-primary": {
       "$value": "{color.midnight}"
     },
     "spotlight": {
-      "$value": "{color.gold.70}"
+      "$value": "{color.gold.50}"
     },
     "on-spotlight": {
-      "$value": "{color.midnight}"
+      "$value": "{color.white}"
     }
   },
   "focus": {
@@ -93,19 +93,19 @@
       "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "success": {
       "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
     },
     "on-info": {
-      "$value": "{color.sand.98}"
+      "$value": "{color.stone.98}"
     }
   }
 }

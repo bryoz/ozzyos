@@ -54,46 +54,46 @@
         "$value": "#eff6fd"
       }
     },
-    "sand": {
-      "$description": "Warm neutral. Cream, paper and sand are anchors; other steps generated.",
+    "stone": {
+      "$description": "Near-neutral warm grey. 98, 95 and 90 are anchors; other steps generated in OKLCH.",
       "5": {
-        "$value": "#18150f"
+        "$value": "#171513"
       },
       "10": {
-        "$value": "#201b11"
+        "$value": "#1e1b18"
       },
       "20": {
-        "$value": "#382f1f"
+        "$value": "#33302c"
       },
       "30": {
-        "$value": "#52452e"
+        "$value": "#4a4642"
       },
       "40": {
-        "$value": "#6d5c3e"
+        "$value": "#625e59"
       },
       "50": {
-        "$value": "#897450"
+        "$value": "#7b7671"
       },
       "60": {
-        "$value": "#a68d64"
+        "$value": "#95908a"
       },
       "70": {
-        "$value": "#c2a87a"
+        "$value": "#b0aaa5"
       },
       "80": {
-        "$value": "#dec395"
+        "$value": "#cbc6c0"
       },
       "90": {
-        "$value": "#efd6ac",
-        "$description": "Highlight (was \"sand\")"
+        "$value": "#ded8d1",
+        "$description": "Highlight and dividers, light"
       },
       "95": {
-        "$value": "#f8efde",
-        "$description": "Page, light (was \"paper\")"
+        "$value": "#f2efec",
+        "$description": "Page, light"
       },
       "98": {
-        "$value": "#fcf9f2",
-        "$description": "Cards, light (was \"cream\")"
+        "$value": "#fbf9f7",
+        "$description": "On-colour text, dark-mode text (was cream)"
       }
     },
     "gold": {
@@ -114,14 +114,15 @@
         "$value": "#7e5703"
       },
       "50": {
-        "$value": "#9d6e0f"
+        "$value": "#976906",
+        "$description": "Spotlight fill. White text 4.84:1."
       },
       "60": {
         "$value": "#bd871b"
       },
       "70": {
         "$value": "#dca239",
-        "$description": "Spotlight. Never text on light surfaces (2.2:1 on cream)."
+        "$description": "Focus ring on dark. Never text on light surfaces."
       },
       "80": {
         "$value": "#f2be68"
