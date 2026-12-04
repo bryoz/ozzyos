@@ -20,6 +20,8 @@ export const brands = () =>
 export const sourcesFor = (brand, mode) => [
   path.join(TOKENS, 'core/*.json'),
   path.join(TOKENS, `brands/${brand}/base.json`),
+  // Text styles are shared by every brand but resolve to each brand's fonts, so they live in the theme scope.
+  path.join(TOKENS, 'text/*.json'),
   path.join(TOKENS, `brands/${brand}/${mode}.json`),
 ];
 

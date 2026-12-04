@@ -8,19 +8,21 @@
   body {
     background: var(--oz-surface-bg);
     color: var(--oz-fg-default);
-    font-family: var(--oz-brand-font-body);
-    font-size: var(--oz-font-size-md);
-    line-height: var(--oz-font-line-height-normal);
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    font-weight: var(--oz-text-body-md-weight);
+    line-height: var(--oz-text-body-md-line-height);
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--oz-brand-font-heading);
-    line-height: var(--oz-font-line-height-tight);
-    font-weight: var(--oz-font-weight-bold);
-  }
+  /* Defaults for bare headings. Components and pages should choose a style with .oz-text-* instead. */
+  h1, h2, h3, h4, h5, h6 { font-family: var(--oz-brand-font-heading); text-wrap: balance; }
+  h1 { font-size: var(--oz-text-heading-lg-size); font-weight: var(--oz-text-heading-lg-weight); line-height: var(--oz-text-heading-lg-line-height); letter-spacing: var(--oz-text-heading-lg-tracking); }
+  h2 { font-size: var(--oz-text-heading-md-size); font-weight: var(--oz-text-heading-md-weight); line-height: var(--oz-text-heading-md-line-height); letter-spacing: var(--oz-text-heading-md-tracking); }
+  h3 { font-size: var(--oz-text-heading-sm-size); font-weight: var(--oz-text-heading-sm-weight); line-height: var(--oz-text-heading-sm-line-height); }
+  h4, h5, h6 { font-size: var(--oz-text-heading-xs-size); font-weight: var(--oz-text-heading-xs-weight); line-height: var(--oz-text-heading-xs-line-height); }
   a { color: var(--oz-fg-action); text-underline-offset: 0.15em; }
   a:hover { color: var(--oz-fg-action-hover); }
   :focus-visible { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
-  code, kbd, pre { font-family: var(--oz-font-family-mono); }
+  code, kbd, pre { font-family: var(--oz-text-code-family); font-size: var(--oz-text-code-size); }
   hr { border: 0; border-top: 1px solid var(--oz-border-default); }
 }

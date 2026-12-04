@@ -16,9 +16,10 @@
     border-radius: var(--oz-brand-radius-control);
     background: var(--oz-brand-primary);
     color: var(--oz-brand-on-primary);
-    font: inherit;
-    font-weight: var(--oz-font-weight-semibold);
-    line-height: 1.2;
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
     text-decoration: none;
     cursor: pointer;
     transition: background-color var(--oz-motion-duration-fast) ease;
@@ -37,7 +38,7 @@
   .oz-button--ghost:where(:hover, [data-hovered]) { background: var(--oz-surface-raised); color: var(--oz-fg-action-hover); }
 
   .oz-button--sm { min-height: 2.25rem; padding: var(--oz-space-1) var(--oz-space-3); font-size: var(--oz-font-size-sm); }
-  .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-lg); }
+  .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-md); }
   .oz-button--full { display: flex; width: 100%; }
 
   .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled]) { background: transparent; color: var(--oz-fg-disabled); border-color: var(--oz-fg-disabled); cursor: not-allowed; }

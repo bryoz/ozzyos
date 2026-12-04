@@ -2,13 +2,21 @@
   "brand": {
     "$description": "Example client brand: replace or copy per client",
     "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "{font.family.serif}"
+      },
       "heading": {
         "$type": "fontFamily",
         "$value": "{font.family.serif}"
       },
       "body": {
         "$type": "fontFamily",
-        "$value": "{font.family.sans}"
+        "$value": "{font.family.inter}"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "{font.family.jetbrains-mono}"
       }
     },
     "radius": {
