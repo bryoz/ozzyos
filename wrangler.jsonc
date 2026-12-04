@@ -2,7 +2,7 @@
 // Intended host: storybook.bryanmcdowall.com (custom domain set on the Worker in Cloudflare).
 // Build: pnpm build-storybook   Deploy: npx wrangler deploy
 {
-  "name": "ozzyos-storybook",
+  "name": "ozzyos",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./apps/storybook/storybook-static"
