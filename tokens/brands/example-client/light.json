@@ -2,10 +2,10 @@
   "surface": {
     "$type": "color",
     "bg": {
-      "$value": "{color.white}"
+      "$value": "{color.neutral.50}"
     },
     "raised": {
-      "$value": "{color.neutral.50}"
+      "$value": "{color.white}"
     },
     "highlight": {
       "$value": "{color.neutral.200}"
@@ -38,10 +38,10 @@
       "$value": "rgba(15, 23, 42, 0.3)"
     },
     "error": {
-      "$value": "{color.red}"
+      "$value": "{color.red.40}"
     },
     "success": {
-      "$value": "{color.green}"
+      "$value": "{color.green.50}"
     },
     "info": {
       "$value": "{color.neutral.600}"
@@ -84,22 +84,22 @@
   "status": {
     "$type": "color",
     "warning": {
-      "$value": "{color.yellow}"
+      "$value": "{color.yellow.80}"
     },
     "on-warning": {
       "$value": "{color.midnight}"
     },
     "error": {
-      "$value": "{color.red}"
+      "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "success": {
-      "$value": "{color.green}"
+      "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "info": {
       "$value": "{color.neutral.600}"

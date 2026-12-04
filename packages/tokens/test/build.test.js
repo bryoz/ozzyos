@@ -9,23 +9,32 @@ test('core primitives are emitted once at :root', () => {
   const css = read('css/core.css');
   assert.match(css, /:root \{/);
   assert.match(css, /--oz-color-cobalt-10: #1d2e3d;/);
-  assert.match(css, /--oz-color-gold: #dca239;/);
+  assert.match(css, /--oz-color-gold-70: #dca239;/);
+});
+
+test('every base hue is a full scale, darkest to lightest', () => {
+  const css = read('css/core.css');
+  for (const hue of ['cobalt', 'stone', 'gold', 'yellow', 'red', 'green']) {
+    for (const step of [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95]) {
+      assert.match(css, new RegExp(`--oz-color-${hue}-${step}: #[0-9a-f]{6};`), `${hue}-${step}`);
+    }
+  }
 });
 
 test('default brand light theme applies at :root with the OzzyOS palette', () => {
   const css = read('css/themes/ozzy-light.css');
   assert.match(css, /:root, \[data-brand="ozzy"\] \{/);
   for (const [name, value] of [
-    ['surface-bg', '#fcf9f2'],
-    ['surface-raised', '#f8efde'],
+    ['surface-bg', '#f2efec'],
+    ['surface-raised', '#ffffff'],
     ['surface-strong', '#0d151c'],
     ['fg-default', '#0d151c'],
     ['fg-muted', '#4c6981'],
     ['fg-action', '#3d556a'],
     ['brand-primary', '#1d2e3d'],
-    ['brand-on-primary', '#fcf9f2'],
-    ['brand-spotlight', '#dca239'],
-    ['brand-on-spotlight', '#0d151c'],
+    ['brand-on-primary', '#fbf9f7'],
+    ['brand-spotlight', '#976906'],
+    ['brand-on-spotlight', '#ffffff'],
     ['focus', '#3d556a'],
     ['status-warning', '#f5c518'],
     ['status-error', '#b3261e'],

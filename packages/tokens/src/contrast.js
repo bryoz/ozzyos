@@ -21,12 +21,12 @@ const PAIRS = [
   ['brand.on-spotlight', 'brand.spotlight', 4.5],
   // Vendors choose the text on their primary, usually white (palette rule 6).
   ['#ffffff', 'brand.primary-vendor', 4.5],
-  ['color.cream', 'brand.primary-vendor', 4.5],
+  ['color.stone.98', 'brand.primary-vendor', 4.5],
   ['fg.on-tertiary', 'surface.tertiary', 4.5],
   // Status fills (banners, badges) with their own text colour.
   ...['warning', 'error', 'success', 'info'].map((s) => [`status.on-${s}`, `status.${s}`, 4.5]),
-  // Status text on the page (inline validation). Warning is fill-only.
-  ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.bg', 4.5]),
+  // Status text on cards, where inline validation sits. Warning is fill-only.
+  ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.raised', 4.5]),
   // Warning and error must not be confused: their fills need a clear lightness gap.
   ['status.warning', 'status.error', 3],
   ['border.strong', 'surface.bg', 3],

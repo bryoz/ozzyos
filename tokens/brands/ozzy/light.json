@@ -2,15 +2,15 @@
   "surface": {
     "$type": "color",
     "bg": {
-      "$value": "{color.cream}",
-      "$description": "Page background"
+      "$value": "{color.stone.95}",
+      "$description": "Page background, behind cards"
     },
     "raised": {
-      "$value": "{color.paper}",
-      "$description": "Card / section"
+      "$value": "{color.white}",
+      "$description": "Cards and panels: the highest-contrast surface, where content sits"
     },
     "highlight": {
-      "$value": "{color.sand}",
+      "$value": "{color.stone.90}",
       "$description": "Highlighted band"
     },
     "tertiary": {
@@ -38,18 +38,18 @@
       "$value": "{color.cobalt.10}"
     },
     "on-tertiary": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "disabled": {
       "$value": "rgba(13, 21, 28, 0.3)",
       "$description": "Exempt from contrast; never carries meaning"
     },
     "error": {
-      "$value": "{color.red}",
-      "$description": "Status text and icons on surface-bg (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
+      "$value": "{color.red.40}",
+      "$description": "Status text and icons on surface-raised (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
     },
     "success": {
-      "$value": "{color.green}"
+      "$value": "{color.green.50}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
@@ -58,7 +58,7 @@
   "border": {
     "$type": "color",
     "default": {
-      "$value": "{color.sand}",
+      "$value": "{color.stone.90}",
       "$description": "Decorative dividers"
     },
     "strong": {
@@ -80,14 +80,14 @@
       "$value": "{color.midnight}"
     },
     "on-primary": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "spotlight": {
-      "$value": "{color.gold}",
-      "$description": "One per view: upgrade, 'new', mascot. Never status, never text on light surfaces."
+      "$value": "{color.gold.50}",
+      "$description": "One per view: upgrade, 'new', mascot. Fill with white text. Never status, never text on light surfaces."
     },
     "on-spotlight": {
-      "$value": "{color.midnight}"
+      "$value": "{color.white}"
     }
   },
   "focus": {
@@ -98,29 +98,29 @@
     "$type": "color",
     "$description": "Fills (banners, badges) with their on-* text. For error/success/info text on surface-bg use --oz-fg-<status>; warning is fill-only. Always pair with an icon and text.",
     "warning": {
-      "$value": "{color.yellow}",
+      "$value": "{color.yellow.80}",
       "$description": "Functional yellow, distinct from the gold spotlight. Never text on light surfaces."
     },
     "on-warning": {
       "$value": "{color.midnight}"
     },
     "error": {
-      "$value": "{color.red}"
+      "$value": "{color.red.40}"
     },
     "on-error": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "success": {
-      "$value": "{color.green}"
+      "$value": "{color.green.50}"
     },
     "on-success": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
     },
     "on-info": {
-      "$value": "{color.cream}"
+      "$value": "{color.stone.98}"
     }
   }
 }

@@ -13,13 +13,17 @@
       "$description": "Body text, dark hero / footer"
     },
     "cobalt": {
-      "$description": "OZARIN cobalt. Step number ≈ lightness.",
+      "$description": "OZARIN cobalt. Anchors (described) are the original palette; other steps are generated between them in OKLCH.",
       "5": {
-        "$value": "#0d151c"
+        "$value": "#0d151c",
+        "$description": "Darkest. Alias: midnight"
       },
       "10": {
         "$value": "#1d2e3d",
         "$description": "Brand primary"
+      },
+      "20": {
+        "$value": "#2d4153"
       },
       "30": {
         "$value": "#3d556a",
@@ -31,31 +35,217 @@
       },
       "50": {
         "$value": "#56718b",
-        "$description": "Tertiary surface: cream text 4.84:1 at any size (was #5A7792, 4.45:1)"
+        "$description": "Tertiary surface"
+      },
+      "60": {
+        "$value": "#6f88a0"
       },
       "70": {
         "$value": "#89a0b6",
         "$description": "Muted text on dark"
+      },
+      "80": {
+        "$value": "#b4c6d8"
+      },
+      "90": {
+        "$value": "#dae7f3"
+      },
+      "95": {
+        "$value": "#eff6fd"
       }
     },
-    "cream": {
-      "$value": "#fcf9f2"
-    },
-    "paper": {
-      "$value": "#f8efde"
-    },
-    "sand": {
-      "$value": "#efd6ac"
+    "stone": {
+      "$description": "Near-neutral warm grey. 98, 95 and 90 are anchors; other steps generated in OKLCH.",
+      "5": {
+        "$value": "#171513"
+      },
+      "10": {
+        "$value": "#1e1b18"
+      },
+      "20": {
+        "$value": "#33302c"
+      },
+      "30": {
+        "$value": "#4a4642"
+      },
+      "40": {
+        "$value": "#625e59"
+      },
+      "50": {
+        "$value": "#7b7671"
+      },
+      "60": {
+        "$value": "#95908a"
+      },
+      "70": {
+        "$value": "#b0aaa5"
+      },
+      "80": {
+        "$value": "#cbc6c0"
+      },
+      "90": {
+        "$value": "#ded8d1",
+        "$description": "Highlight and dividers, light"
+      },
+      "95": {
+        "$value": "#f2efec",
+        "$description": "Page, light"
+      },
+      "98": {
+        "$value": "#fbf9f7",
+        "$description": "On-colour text, dark-mode text (was cream)"
+      }
     },
     "gold": {
-      "$value": "#dca239",
-      "$description": "Spotlight fill. Never text on light surfaces (2.2:1 on cream)."
+      "$description": "Spotlight hue.",
+      "5": {
+        "$value": "#1d1406"
+      },
+      "10": {
+        "$value": "#271901"
+      },
+      "20": {
+        "$value": "#412d06"
+      },
+      "30": {
+        "$value": "#5f4106"
+      },
+      "40": {
+        "$value": "#7e5703"
+      },
+      "50": {
+        "$value": "#976906",
+        "$description": "Spotlight fill. White text 4.84:1."
+      },
+      "60": {
+        "$value": "#bd871b"
+      },
+      "70": {
+        "$value": "#dca239",
+        "$description": "Focus ring on dark. Never text on light surfaces."
+      },
+      "80": {
+        "$value": "#f2be68"
+      },
+      "90": {
+        "$value": "#fedeac"
+      },
+      "95": {
+        "$value": "#fff2df"
+      }
+    },
+    "yellow": {
+      "$description": "Warning hue.",
+      "5": {
+        "$value": "#1b1505"
+      },
+      "10": {
+        "$value": "#241a01"
+      },
+      "20": {
+        "$value": "#3c2f04"
+      },
+      "30": {
+        "$value": "#56450b"
+      },
+      "40": {
+        "$value": "#725c15"
+      },
+      "50": {
+        "$value": "#907415"
+      },
+      "60": {
+        "$value": "#af8d12"
+      },
+      "70": {
+        "$value": "#d0a60b"
+      },
+      "80": {
+        "$value": "#f5c518",
+        "$description": "Warning fill. Midnight text only."
+      },
+      "90": {
+        "$value": "#ffe089"
+      },
+      "95": {
+        "$value": "#fff6df"
+      }
     },
     "red": {
-      "$value": "#b3261e"
+      "$description": "Error hue.",
+      "5": {
+        "$value": "#260f0c"
+      },
+      "10": {
+        "$value": "#380c09"
+      },
+      "20": {
+        "$value": "#60130e"
+      },
+      "30": {
+        "$value": "#8b1913"
+      },
+      "40": {
+        "$value": "#b3261e",
+        "$description": "Error"
+      },
+      "50": {
+        "$value": "#cf4a40"
+      },
+      "60": {
+        "$value": "#e36c63"
+      },
+      "70": {
+        "$value": "#f58f87"
+      },
+      "80": {
+        "$value": "#f4a59f",
+        "$description": "Error text on dark"
+      },
+      "90": {
+        "$value": "#fedad7"
+      },
+      "95": {
+        "$value": "#fef1ef"
+      }
     },
     "green": {
-      "$value": "#2e7d5b"
+      "$description": "Success hue.",
+      "5": {
+        "$value": "#0a1811"
+      },
+      "10": {
+        "$value": "#062015"
+      },
+      "20": {
+        "$value": "#093825"
+      },
+      "30": {
+        "$value": "#135138"
+      },
+      "40": {
+        "$value": "#216a4c"
+      },
+      "50": {
+        "$value": "#2e7d5b",
+        "$description": "Success"
+      },
+      "60": {
+        "$value": "#4ca07b"
+      },
+      "70": {
+        "$value": "#67bb96"
+      },
+      "80": {
+        "$value": "#7fd1ad",
+        "$description": "Success text on dark"
+      },
+      "90": {
+        "$value": "#bcedd6"
+      },
+      "95": {
+        "$value": "#defaec"
+      }
     },
     "neutral": {
       "50": {
@@ -128,18 +318,6 @@
       "300": {
         "$value": "#fcd34d"
       }
-    },
-    "yellow": {
-      "$value": "#f5c518",
-      "$description": "Warning fill. Midnight text only (11.3:1)."
-    },
-    "red-light": {
-      "$value": "#f4a59f",
-      "$description": "Error text on dark surfaces"
-    },
-    "green-light": {
-      "$value": "#7fd1ad",
-      "$description": "Success text on dark surfaces"
     }
   }
 }

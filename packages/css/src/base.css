@@ -3,7 +3,7 @@
   [data-theme="dark"] { color-scheme: dark; }
 
   /* Heavy band (hero, footer): tokens inside switch to the dark values, in either theme. */
-  .oz-surface-strong { color-scheme: dark; background: var(--oz-surface-bg); color: var(--oz-fg-default); }
+  .oz-surface-strong { color-scheme: dark; background: var(--oz-surface-strong); color: var(--oz-fg-default); }
 
   body {
     background: var(--oz-surface-bg);
