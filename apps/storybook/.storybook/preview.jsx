@@ -1,3 +1,7 @@
+// Fonts are the app's job, not @ozzyos/css's: load the three families the ozzy brand uses.
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import '@ozzyos/css';
 
 const BRANDS = ['ozzy', 'example-client'];

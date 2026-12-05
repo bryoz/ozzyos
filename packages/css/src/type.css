@@ -1,0 +1,123 @@
+/*
+ * Text styles. One class per semantic style; names describe size and role, not HTML level.
+ * Pick the element for hierarchy (<h1>, <h2>, <p>) and the class for looks:
+ *   <h1 class="oz-text-display-md">  <h3 class="oz-text-heading-xs">  <p class="oz-text-body-lg">
+ */
+@layer oz.base {
+  .oz-text-display-lg {
+    font-family: var(--oz-text-display-lg-family);
+    font-size: var(--oz-text-display-lg-size);
+    font-weight: var(--oz-text-display-lg-weight);
+    line-height: var(--oz-text-display-lg-line-height);
+    letter-spacing: var(--oz-text-display-lg-tracking);
+    text-transform: var(--oz-text-display-lg-case);
+  }
+
+  .oz-text-display-md {
+    font-family: var(--oz-text-display-md-family);
+    font-size: var(--oz-text-display-md-size);
+    font-weight: var(--oz-text-display-md-weight);
+    line-height: var(--oz-text-display-md-line-height);
+    letter-spacing: var(--oz-text-display-md-tracking);
+    text-transform: var(--oz-text-display-md-case);
+  }
+
+  .oz-text-heading-lg {
+    font-family: var(--oz-text-heading-lg-family);
+    font-size: var(--oz-text-heading-lg-size);
+    font-weight: var(--oz-text-heading-lg-weight);
+    line-height: var(--oz-text-heading-lg-line-height);
+    letter-spacing: var(--oz-text-heading-lg-tracking);
+    text-transform: var(--oz-text-heading-lg-case);
+  }
+
+  .oz-text-heading-md {
+    font-family: var(--oz-text-heading-md-family);
+    font-size: var(--oz-text-heading-md-size);
+    font-weight: var(--oz-text-heading-md-weight);
+    line-height: var(--oz-text-heading-md-line-height);
+    letter-spacing: var(--oz-text-heading-md-tracking);
+    text-transform: var(--oz-text-heading-md-case);
+  }
+
+  .oz-text-heading-sm {
+    font-family: var(--oz-text-heading-sm-family);
+    font-size: var(--oz-text-heading-sm-size);
+    font-weight: var(--oz-text-heading-sm-weight);
+    line-height: var(--oz-text-heading-sm-line-height);
+    letter-spacing: var(--oz-text-heading-sm-tracking);
+    text-transform: var(--oz-text-heading-sm-case);
+  }
+
+  .oz-text-heading-xs {
+    font-family: var(--oz-text-heading-xs-family);
+    font-size: var(--oz-text-heading-xs-size);
+    font-weight: var(--oz-text-heading-xs-weight);
+    line-height: var(--oz-text-heading-xs-line-height);
+    letter-spacing: var(--oz-text-heading-xs-tracking);
+    text-transform: var(--oz-text-heading-xs-case);
+  }
+
+  .oz-text-body-lg {
+    font-family: var(--oz-text-body-lg-family);
+    font-size: var(--oz-text-body-lg-size);
+    font-weight: var(--oz-text-body-lg-weight);
+    line-height: var(--oz-text-body-lg-line-height);
+    letter-spacing: var(--oz-text-body-lg-tracking);
+    text-transform: var(--oz-text-body-lg-case);
+  }
+
+  .oz-text-body-md {
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    font-weight: var(--oz-text-body-md-weight);
+    line-height: var(--oz-text-body-md-line-height);
+    letter-spacing: var(--oz-text-body-md-tracking);
+    text-transform: var(--oz-text-body-md-case);
+  }
+
+  .oz-text-body-sm {
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+    letter-spacing: var(--oz-text-body-sm-tracking);
+    text-transform: var(--oz-text-body-sm-case);
+  }
+
+  .oz-text-label-md {
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    letter-spacing: var(--oz-text-label-md-tracking);
+    text-transform: var(--oz-text-label-md-case);
+  }
+
+  .oz-text-label-sm {
+    font-family: var(--oz-text-label-sm-family);
+    font-size: var(--oz-text-label-sm-size);
+    font-weight: var(--oz-text-label-sm-weight);
+    line-height: var(--oz-text-label-sm-line-height);
+    letter-spacing: var(--oz-text-label-sm-tracking);
+    text-transform: var(--oz-text-label-sm-case);
+  }
+
+  .oz-text-overline {
+    font-family: var(--oz-text-overline-family);
+    font-size: var(--oz-text-overline-size);
+    font-weight: var(--oz-text-overline-weight);
+    line-height: var(--oz-text-overline-line-height);
+    letter-spacing: var(--oz-text-overline-tracking);
+    text-transform: var(--oz-text-overline-case);
+  }
+
+  .oz-text-code {
+    font-family: var(--oz-text-code-family);
+    font-size: var(--oz-text-code-size);
+    font-weight: var(--oz-text-code-weight);
+    line-height: var(--oz-text-code-line-height);
+    letter-spacing: var(--oz-text-code-tracking);
+    text-transform: var(--oz-text-code-case);
+  }
+}

@@ -1,0 +1,84 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+Three families with clear jobs: **Manrope** for display and headings, **Inter** for reading, interface and small uppercase labels, **JetBrains Mono** for code and token names. Each brand sets its own families in `tokens/brands/<brand>/base.json`. Apps load the fonts (for example with `@fontsource-variable/*`); `@ozzyos/css` doesn't bundle them.
+
+Text styles are named by size and role, never by HTML level. Choose the element for hierarchy and the class for looks:
+
+```html
+<h1 class="oz-text-display-md">…</h1>
+<h3 class="oz-text-heading-xs">…</h3>
+<p class="oz-text-body-lg">Preamble…</p>
+```
+
+Display and heading sizes scale with screen width between the two sizes shown (CSS `clamp()`, 390px to 1280px); the rest are fixed. Every size is in rem, so text follows the browser's font-size setting.
+
+{/* Unstyled: keep Storybook's docs styles off the specimens so the OzzyOS classes render as they will in an app. */}
+<Unstyled>
+<table style={{ width: '100%', borderCollapse: 'collapse' }}>
+  
+  <tbody>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-display-lg</code><br /><small>Manrope 800 · 40→60px · 1.05 · −2%</small><br /><small>Hero headline, one per page</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-display-lg">Heavy metal. Soft edges.</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-display-md</code><br /><small>Manrope 800 · 36→48px · 1.1 · −2%</small><br /><small>Section openers, marketing</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-display-md">Measure what users feel</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-heading-lg</code><br /><small>Manrope 800 · 30→36px · 1.15 · −1.5%</small><br /><small>Page title</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-heading-lg">How colour works in my design system</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-heading-md</code><br /><small>Manrope 700 · 24→30px · 1.2 · −1%</small><br /><small>Section heading</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-heading-md">From base to semantic</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-heading-sm</code><br /><small>Manrope 700 · 20→24px · 1.25</small><br /><small>Sub-section, card title</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-heading-sm">Status depends on context</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-heading-xs</code><br /><small>Manrope 700 · 18px · 1.3</small><br /><small>Small heading, group label</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-heading-xs">Billing details</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-body-lg</code><br /><small>Inter 400 · 18px · 1.6</small><br /><small>Preamble</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-body-lg">Content sits on white cards over a near-neutral stone page. The opening paragraph of an article.</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-body-md</code><br /><small>Inter 400 · 16px · 1.5</small><br /><small>Default UI text and article body</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-body-md">Default text for interfaces and article body copy. Share projects and history with your team.</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-body-sm</code><br /><small>Inter 400 · 14px · 1.45</small><br /><small>Helper text, captions</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-body-sm">Invoices go to this address</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-label-md</code><br /><small>Inter 600 · 14px · 1.2</small><br /><small>Buttons, field labels</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-label-md">Create workspace</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-label-sm</code><br /><small>Inter 500 · 12px · 1.2 · +1%</small><br /><small>Badges, table headers</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-label-sm">New · 4 seats left</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-overline</code><br /><small>Inter 600 · 12px · uppercase · +6%</small><br /><small>Eyebrows, section markers</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-overline">Lab · OzzyOS</span></td>
+</tr>
+<tr style={{ borderTop: '1px solid var(--oz-border-default)' }}>
+  <td style={{ width: '16rem', padding: '1rem 1.5rem 1rem 0', verticalAlign: 'top', fontFamily: 'var(--oz-text-body-sm-family)', fontSize: 'var(--oz-text-body-sm-size)', lineHeight: 1.45, color: 'var(--oz-fg-muted)' }}><code>.oz-text-code</code><br /><small>JetBrains Mono 400 · 0.9em · 1.5</small><br /><small>Code and token names</small></td>
+  <td style={{ padding: '1rem 0', verticalAlign: 'top' }}><span className="oz-text-code">var(--oz-surface-raised)</span></td>
+</tr>
+  </tbody>
+</table>
+</Unstyled>
+
+## Rules
+
+1. Running text is `body-md` (16px, line height 1.5) or larger. Use `body-lg` only for an article's opening paragraph.
+2. 14px is for helper text and labels; 12px only for short uppercase labels and badges. Tests fail the build if a style breaks this.
+3. Each style is also available as tokens (`--oz-text-<style>-family`, `-size`, `-weight`, `-line-height`, `-tracking`, `-case`) for components that can't use the class.

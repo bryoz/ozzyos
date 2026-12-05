@@ -2,13 +2,21 @@
   "brand": {
     "$description": "OzzyOS house brand: heavy metal, soft edges",
     "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "{font.family.manrope}"
+      },
       "heading": {
         "$type": "fontFamily",
-        "$value": "{font.family.sans}"
+        "$value": "{font.family.manrope}"
       },
       "body": {
         "$type": "fontFamily",
-        "$value": "{font.family.sans}"
+        "$value": "{font.family.inter}"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "{font.family.jetbrains-mono}"
       }
     },
     "radius": {

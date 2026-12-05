@@ -85,3 +85,36 @@ test('vendor primary is the same in both modes and takes white text', () => {
   assert.equal(v('ozzy-light'), v('ozzy-dark'));
   assert.ok(contrast('#ffffff', v('ozzy-dark')) >= 4.5);
 });
+
+// Typography rules (see the Typography page in Figma and Foundations/Typography in Storybook).
+const textStyles = () => JSON.parse(read('json/ozzy-light.json')).text;
+const toRem = (v) => {
+  const m = String(v).match(/^clamp\(([\d.]+)rem,/); // fluid size: check its smallest value
+  if (m) return Number(m[1]);
+  const r = String(v).match(/^([\d.]+)rem$/);
+  return r ? Number(r[1]) : null; // em values (code) scale with their context
+};
+
+test('no text style is smaller than 12px, and only short labels use 12px', () => {
+  for (const [name, s] of Object.entries(textStyles())) {
+    const rem = toRem(s.size);
+    if (rem === null) continue;
+    assert.ok(rem >= 0.75, `${name} is ${s.size}`);
+    if (rem < 0.875) assert.ok(['label-sm', 'overline'].includes(name), `${name} is below 14px`);
+  }
+});
+
+test('running text is at least 16px with line height of at least 1.5', () => {
+  const t = textStyles();
+  for (const name of ['body-md', 'body-lg']) {
+    assert.ok(toRem(t[name].size) >= 1, `${name} size`);
+    assert.ok(Number(t[name]['line-height']) >= 1.5, `${name} line height`);
+  }
+});
+
+test('display and heading sizes are fluid and stay in rem', () => {
+  const t = textStyles();
+  for (const name of ['display-lg', 'display-md', 'heading-lg', 'heading-md', 'heading-sm']) {
+    assert.match(String(t[name].size), /^clamp\([\d.]+rem, [\d.]+rem \+ [\d.]+vw, [\d.]+rem\)$/, name);
+  }
+});
