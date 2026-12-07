@@ -38,7 +38,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@ozzyos/css": "workspace:^",
+    "@ozzyos/css": "workspace:>=0.2.0 <1",
     "react": ">=18",
     "react-dom": ">=18"
   },
