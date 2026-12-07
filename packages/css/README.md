@@ -25,7 +25,7 @@ import '@ozzyos/css';
 Without a build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.3/dist/ozzyos.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.5/dist/ozzyos.css" />
 ```
 
 Individual layers are available too, e.g. `@ozzyos/css/button.css`.
