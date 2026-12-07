@@ -31,6 +31,8 @@ OzzyOS ships as three npm packages. Most apps need `@ozzyos/css`; React apps add
 | [`@ozzyos/react`](https://www.npmjs.com/package/@ozzyos/react) | Accessible React components on React Aria, styled by `@ozzyos/css` | React 18+ apps |
 | [`@ozzyos/tokens`](https://www.npmjs.com/package/@ozzyos/tokens) | The tokens alone, as CSS variables, JS and JSON | Your own CSS, charts, native apps or other tooling |
 
+The three packages share one version number and release together, so install matching versions (for example all at `0.5.x`).
+
 Docs with every component and state: [storybook.bryanmcdowall.com](https://storybook.bryanmcdowall.com/).
 
 ### 1. Install
@@ -128,7 +130,7 @@ Link the stylesheet from a CDN. Pin a version so a future major release can't ch
   <head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.3/dist/ozzyos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.5/dist/ozzyos.css" />
   </head>
   <body>
     <article class="oz-prose">…</article>
@@ -159,4 +161,4 @@ Chromatic still runs the visual tests; it isn't the public docs host.
 
 ## Releasing
 
-Add a changeset (`pnpm changeset`) in your PR. On merge, the Release workflow opens a version PR; merging that publishes to npm via trusted publishing (OIDC, with provenance). The only repository secret needed is `CHROMATIC_PROJECT_TOKEN`.
+Add a changeset (`pnpm changeset`) in your PR. Tokens, CSS and React are a fixed group in `.changeset/config.json`: any change bumps all three to the same version. On merge, the Release workflow opens a version PR; merging that publishes to npm via trusted publishing (OIDC, with provenance). The only repository secret needed is `CHROMATIC_PROJECT_TOKEN`.
