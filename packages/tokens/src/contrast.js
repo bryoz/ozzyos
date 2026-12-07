@@ -35,6 +35,24 @@ const PAIRS = [
   ['focus', 'surface.bg', 3],
   ['focus', 'surface.raised', 3],
   ['focus', 'surface.highlight', 3],
+  // Field (component tokens). Forms sit on the page or on cards, so check both.
+  ...['surface.bg', 'surface.raised'].flatMap((bg) => [
+    ['field.label.enabled', bg, 4.5],
+    ['field.description', bg, 4.5],
+    // Value state messages are text: AA for text, on every surface a form can sit on.
+    ...['error', 'success', 'information'].map((s) => [`field.value-state.${s}`, bg, 4.5]),
+    // The input's edge against the surface around it.
+    ['field.border.regular', bg, 3],
+  ]),
+  ['field.text.enabled', 'field.surface.enabled', 4.5],
+  ['field.text.enabled', 'field.surface.read-only', 4.5],
+  ['field.placeholder', 'field.surface.enabled', 4.5],
+  ['field.border.regular', 'field.surface.enabled', 3],
+  ['field.border.regular', 'field.surface.read-only', 3],
+  ['field.border.hovered', 'field.surface.enabled', 3],
+  ...['error', 'success', 'information'].map((s) => [`field.value-state.${s}`, 'field.surface.enabled', 3]),
+  ['field.focused', 'surface.bg', 3],
+  ['field.focused', 'surface.raised', 3],
 ];
 
 const get = (obj, p) => (p.startsWith('#') ? p : p.split('.').reduce((o, k) => o?.[k], obj));

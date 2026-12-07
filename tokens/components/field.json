@@ -1,0 +1,46 @@
+{
+  "field": {
+    "$description": "Shared by every text input (TextField now; TextArea, Select and ComboBox later). Pattern: field.{part}.{state}, with UI element state names. Every colour aliases a semantic token, never a base colour.",
+    "surface": {
+      "$type": "color",
+      "enabled": { "$value": "{surface.raised}", "$description": "Control state Enabled" },
+      "read-only": { "$value": "{surface.highlight}", "$description": "Control state Read only: focusable and selectable, not editable" },
+      "disabled": { "$value": "{surface.bg}", "$description": "Control state Disabled" }
+    },
+    "border": {
+      "$type": "color",
+      "regular": { "$value": "{border.strong}", "$description": "Visual state Regular. At least 3:1 against the surfaces (WCAG 1.4.11)" },
+      "hovered": { "$value": "{fg.default}", "$description": "Visual state Hovered (Enabled and Read only)" },
+      "disabled": { "$value": "{fg.disabled}", "$description": "Control state Disabled. Exempt from contrast" }
+    },
+    "value-state": {
+      "$type": "color",
+      "$description": "Border, icon and message for each value state. Neutral has no token: regular border, no message. Warning comes in a later release.",
+      "error": { "$value": "{fg.error}" },
+      "success": { "$value": "{fg.success}" },
+      "information": { "$value": "{fg.info}" }
+    },
+    "focused": { "$type": "color", "$value": "{focus}", "$description": "Focus ring: 2px with a 2px gap, as on Button" },
+    "label": {
+      "$type": "color",
+      "enabled": { "$value": "{fg.default}" },
+      "disabled": { "$value": "{fg.disabled}" }
+    },
+    "text": {
+      "$type": "color",
+      "enabled": { "$value": "{fg.default}", "$description": "The value, including Display only" },
+      "disabled": { "$value": "{fg.disabled}" }
+    },
+    "placeholder": { "$type": "color", "$value": "{fg.muted}", "$description": "Format examples only, never instructions" },
+    "description": { "$type": "color", "$value": "{fg.muted}", "$description": "Permanent hint above the input" },
+    "min-height": { "$type": "dimension", "$value": "2.75rem", "$description": "44px, the same as Button" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.3}" },
+    "radius": { "$type": "dimension", "$value": "{brand.radius.control}" },
+    "border-width": {
+      "$type": "dimension",
+      "regular": { "$value": "1px" },
+      "value-state": { "$value": "2px", "$description": "Error, Success, Information. Drawn inside, so the layout doesn't move" }
+    },
+    "gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between label, description, input and message" }
+  }
+}

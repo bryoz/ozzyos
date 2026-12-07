@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: { index: 'src/index.ts', 'button/index': 'src/button/index.tsx' },
+  entry: { index: 'src/index.ts', 'button/index': 'src/button/index.tsx', 'text-field/index': 'src/text-field/index.tsx' },
   format: ['esm'],
   dts: true,
   sourcemap: true,

@@ -17,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
-export const Disabled: Story = { args: { isDisabled: true } };
+export const Disabled: Story = { args: { controlState: 'disabled' } };
 export const AsLink: Story = { args: { href: '#', children: 'Read the docs' } as never };
 export const Sizes: Story = {
   render: () => (
@@ -46,7 +46,7 @@ export const ForcedColors: Story = {
     <div className="oz-cluster">
       <Button>Primary</Button>
       <Button variant="secondary">Secondary</Button>
-      <Button isDisabled>Disabled</Button>
+      <Button controlState="disabled">Disabled</Button>
     </div>
   ),
   parameters: { chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },

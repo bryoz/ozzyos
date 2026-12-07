@@ -49,7 +49,7 @@
       "$description": "Status text and icons on surface-raised (inline validation). Warning has no text token: banners use the --oz-status-warning fill; field cautions are helper text in --oz-fg-muted."
     },
     "success": {
-      "$value": "{color.green.50}"
+      "$value": "{color.green.40}"
     },
     "info": {
       "$value": "{color.cobalt.40}"
