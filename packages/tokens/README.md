@@ -31,6 +31,27 @@ chart.setColor(ozzy.FgAction);
 
 Use the semantic tokens (`surface`, `fg`, `border`, `brand`, `focus`, `status`, `text`). They have the same names in light and dark and in every brand. The `color.*` primitives are fixed values for building themes, not for UI code.
 
+## Figma
+
+The [OzzyOS Figma file](https://www.figma.com/design/wWcUabM90AW5QOTDJ0pNM3/OzzyOS) mirrors these tokens as variables and text styles. Code is the source of truth: change the JSON in `tokens/`, then sync Figma.
+
+| Figma | Modes | From |
+|---|---|---|
+| **Base** collection | Value | `color.*` scales and `font.*`, hidden from pickers |
+| **Color** collection | Light, Dark | Semantic colours, each an alias of a Base colour |
+| **Typography** collection | Desktop, Mobile | `text/<style>/family\|weight\|size\|line-height\|tracking`. Mobile and Desktop are the 390px and 1280px ends of the fluid sizes |
+| Text styles | | The 13 text styles, bound to the Typography variables |
+
+Every variable's code syntax is its CSS variable, so Dev Mode shows `var(--oz-…)`. Line height and tracking are in px in Figma (unitless and em in code), because Figma binds text styles to px.
+
+To sync, build the package and run the generated script in Figma:
+
+```sh
+pnpm --filter @ozzyos/tokens build   # writes dist/figma/<brand>.json and <brand>.sync.js
+```
+
+Run `dist/figma/ozzy.sync.js` in the Figma file, with the Figma MCP `use_figma` tool or a script runner plugin. It creates or updates collections, variables and text styles by name and never deletes. The result lists anything in Figma that's no longer in the tokens (`notInTokens`), for a person to remove.
+
 ## Links
 
 - Token guide and how to add a brand: [github.com/bryoz/ozzyos](https://github.com/bryoz/ozzyos#getting-started)
