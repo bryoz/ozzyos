@@ -2,7 +2,9 @@
  * .oz-button — single source of button styling.
  * Works on plain HTML (<a class="oz-button">, <button class="oz-button">) and on
  * @ozzyos/react <Button>, which adds React Aria state attributes (data-hovered,
- * data-pressed, data-focus-visible, data-disabled).
+ * data-pressed, data-focus-visible, data-disabled) plus data-control-state.
+ * States follow the UI element state model: control state (enabled, disabled),
+ * visual state (regular, hovered, pressed) and focused.
  */
 @layer oz.components {
   .oz-button {
@@ -41,10 +43,10 @@
   .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-md); }
   .oz-button--full { display: flex; width: 100%; }
 
-  .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled]) { background: transparent; color: var(--oz-fg-disabled); border-color: var(--oz-fg-disabled); cursor: not-allowed; }
+  .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled], [data-control-state="disabled"]) { background: transparent; color: var(--oz-fg-disabled); border-color: var(--oz-fg-disabled); cursor: not-allowed; }
 
   @media (forced-colors: active) {
     .oz-button { border-color: ButtonText; }
-    .oz-button:where(:disabled, [data-disabled]) { color: GrayText; border-color: GrayText; }
+    .oz-button:where(:disabled, [data-disabled], [data-control-state="disabled"]) { color: GrayText; border-color: GrayText; }
   }
 }

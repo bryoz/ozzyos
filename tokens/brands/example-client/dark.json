@@ -38,7 +38,7 @@
       "$value": "rgba(255, 255, 255, 0.3)"
     },
     "error": {
-      "$value": "{color.red.80}"
+      "$value": "{color.red.90}"
     },
     "success": {
       "$value": "{color.green.80}"

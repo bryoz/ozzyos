@@ -1,0 +1,133 @@
+/*
+ * .oz-field: label, description, input and value state message for text inputs.
+ * Works on plain HTML and on @ozzyos/react <TextField>.
+ *
+ * States follow the UI element state model (see Storybook › Foundations › UI element states):
+ *   control state  data-control-state="enabled | disabled | read-only | display-only"
+ *   value state    data-value-state="neutral | error"
+ *   visual state   :hover / data-hovered (React Aria)
+ *   focused        :focus / data-focused (React Aria)
+ * Plain HTML can rely on input:disabled and input[readonly] instead of data-control-state.
+ *
+ * Permanent text (label, description) sits above the input; the temporary value state
+ * message sits below it, so a message appearing never moves the input.
+ */
+@layer oz.components {
+  .oz-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-field-gap);
+    min-width: 0;
+  }
+
+  .oz-field__label {
+    color: var(--oz-field-label-enabled);
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+  }
+
+  /* "(optional)" after the label: required = false. */
+  .oz-field__optional {
+    color: var(--oz-field-description);
+    font-weight: var(--oz-text-body-sm-weight);
+  }
+
+  .oz-field__description,
+  .oz-field__message {
+    margin: 0;
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+  .oz-field__description { color: var(--oz-field-description); }
+
+  .oz-field__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--oz-field-min-height);
+    padding-inline: var(--oz-field-padding-inline);
+    border: var(--oz-field-border-width-regular) solid var(--oz-field-border-regular);
+    border-radius: var(--oz-field-radius);
+    background: var(--oz-field-surface-enabled);
+    color: var(--oz-field-text-enabled);
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    font-weight: var(--oz-text-body-md-weight);
+    line-height: var(--oz-text-body-md-line-height);
+    transition: border-color var(--oz-motion-duration-fast) ease;
+  }
+  .oz-field__input::placeholder { color: var(--oz-field-placeholder); opacity: 1; }
+
+  /* Visual state: hovered (Enabled and Read only). */
+  .oz-field__input:where(:hover, [data-hovered]) { border-color: var(--oz-field-border-hovered); }
+
+  /* Focused. Text inputs show the ring on every focus, not just keyboard focus: people need to see where they are typing. */
+  .oz-field__input:where(:focus, [data-focused]) {
+    outline: 2px solid var(--oz-field-focused);
+    outline-offset: 2px;
+  }
+
+  /* Value states: 2px in the state colour, drawn inside (border + inset shadow) so nothing moves. */
+  .oz-field:where([data-value-state="error"]) { --oz-field-state-color: var(--oz-field-value-state-error); }
+
+  .oz-field:where([data-value-state="error"]) .oz-field__input {
+    border-color: var(--oz-field-state-color);
+    box-shadow: inset 0 0 0 calc(var(--oz-field-border-width-value-state) - var(--oz-field-border-width-regular)) var(--oz-field-state-color);
+  }
+
+  .oz-field__message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--oz-space-2);
+    color: var(--oz-field-state-color);
+  }
+
+  .oz-field__icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+
+    /* Centre the icon on the first line of text. */
+    margin-block-start: calc((var(--oz-text-body-sm-line-height) * 1em - 1rem) / 2);
+  }
+
+  /* Control state: read only. */
+  .oz-field:where([data-control-state="read-only"]) .oz-field__input,
+  .oz-field__input[readonly] {
+    background: var(--oz-field-surface-read-only);
+  }
+
+  /* Control state: disabled. The description keeps its colour: it may explain why the field is disabled, and it must stay readable. */
+  .oz-field:where([data-control-state="disabled"]) .oz-field__input,
+  .oz-field__input:disabled {
+    background: var(--oz-field-surface-disabled);
+    border-color: var(--oz-field-border-disabled);
+    color: var(--oz-field-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .oz-field:where([data-control-state="disabled"]) :where(.oz-field__label, .oz-field__optional) {
+    color: var(--oz-field-label-disabled);
+  }
+
+  /* Control state: display only. Label and value as text, optimised for reading. */
+  .oz-field__value {
+    margin: 0;
+    color: var(--oz-field-text-enabled);
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    line-height: var(--oz-text-body-md-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  @media (forced-colors: active) {
+    .oz-field__input { border-color: FieldText; }
+
+    .oz-field:where([data-control-state="disabled"]) .oz-field__input,
+    .oz-field__input:disabled { border-color: GrayText; color: GrayText; }
+    .oz-field:where([data-control-state="disabled"]) :where(.oz-field__label) { color: GrayText; }
+  }
+}

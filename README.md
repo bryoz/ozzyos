@@ -83,11 +83,14 @@ OzzyOS doesn't switch themes on its own. To follow the operating system, set the
 ### 4. Use components and tokens
 
 ```tsx
-import { Button } from '@ozzyos/react';
+import { Button, TextField } from '@ozzyos/react';
 
 <Button onPress={save}>Save</Button>
 <Button variant="secondary" href="/docs">Read the docs</Button>
+<TextField label="Email address" isRequired valueState="error" valueStateMessage="Enter a valid email address" />
 ```
+
+Components describe their state with one model (control, value, visual and additional states) and the same names in Figma, props, `data-*` attributes and tokens: see *Foundations › UI element states* in the docs.
 
 In your own CSS, use the semantic tokens. They are named by job and work in every brand and theme:
 

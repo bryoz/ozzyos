@@ -26,7 +26,22 @@ export function Actions() {
 - Every component requires an accessible name; TypeScript enforces it (an icon-only button must have `aria-label`).
 - Set the brand and theme on `<html>`: `data-brand="ozzy" data-theme="light"`.
 
-Components: `Button` (`variant`: `primary` | `secondary` | `ghost`, `size`: `sm` | `md` | `lg`, `fullWidth`, or `href` to render a link). More are on the way; see the docs for every state.
+Components:
+
+- `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
+- `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
+
+```tsx
+<TextField
+  label="Email address"
+  description="We'll only use this to send your receipt."
+  isRequired
+  valueState={error ? 'error' : 'neutral'}
+  valueStateMessage={error}
+/>
+```
+
+States follow one model in every component: control, value, visual and additional states, with the same names in Figma, props, `data-*` attributes and tokens. See *Foundations › UI element states* in the docs.
 
 ## Fonts
 

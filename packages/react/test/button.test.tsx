@@ -30,13 +30,26 @@ describe('Button', () => {
 
   it('does not activate or take focus when disabled', async () => {
     const onPress = vi.fn();
-    render(<Button isDisabled onPress={onPress}>Go</Button>);
+    render(<Button controlState="disabled" onPress={onPress}>Go</Button>);
     const btn = screen.getByRole('button');
     expect((btn as HTMLButtonElement).disabled).toBe(true);
     await userEvent.tab();
     expect(btn).not.toBe(document.activeElement);
     await userEvent.click(btn);
     expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('exposes the control state as a data attribute', () => {
+    render(<><Button>On</Button><Button controlState="disabled">Off</Button></>);
+    expect(screen.getByRole('button', { name: 'On' }).getAttribute('data-control-state')).toBe('enabled');
+    expect(screen.getByRole('button', { name: 'Off' }).getAttribute('data-control-state')).toBe('disabled');
+  });
+
+  it('still accepts the deprecated isDisabled prop', () => {
+    render(<Button isDisabled>Old</Button>);
+    const btn = screen.getByRole('button') as HTMLButtonElement;
+    expect(btn.disabled).toBe(true);
+    expect(btn.getAttribute('data-control-state')).toBe('disabled');
   });
 
   it('renders a link when href is set', () => {
@@ -57,7 +70,7 @@ describe('Button', () => {
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
         <Button variant="ghost">Ghost</Button>
-        <Button isDisabled>Disabled</Button>
+        <Button controlState="disabled">Disabled</Button>
         <Button href="#x">Link</Button>
         <Button aria-label="Close"><svg aria-hidden="true" /></Button>
       </div>

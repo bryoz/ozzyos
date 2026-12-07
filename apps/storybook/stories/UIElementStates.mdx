@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/UI element states" />
+
+# UI element states
+
+OzzyOS describes every component's state with the model from the SAP Fiori Design Guidelines for Web (v1.84, *UI Element States*). There are four types of state. A component has at most one control state, one value state and one visual state at a time; additional states combine with them.
+
+| Type | States | Set by | Rule |
+|---|---|---|---|
+| Control | Enabled · Disabled · Hidden · Read only · Display only · Value help only | The app | One at a time. The most restrictive wins. |
+| Value | Neutral · Error (Warning, Success, Information: later release) | The app, after validation | Input elements only. One at a time. The most severe wins. |
+| Visual | Regular · Hovered · Pressed | The component, from the pointer | One at a time. The most interaction wins. |
+| Additional | Focused · Selected · Required | Focus: the browser. Selected, Required: the app | Combine within the rules below. |
+
+## Control states
+
+| State | Visible | Focusable | Editable | Use when |
+|---|---|---|---|---|
+| Enabled | Yes | Yes | Yes | The default. Also keep an element enabled when users wouldn't know how to enable it, and explain with a message if it's used wrongly. |
+| Disabled | Yes | No | No | It can't be used right now and it's obvious how to enable it. Not when its value counts on submit: use Read only. |
+| Hidden | No | No | No | It can never be used (no permission) or isn't available in this mode. Don't render it. |
+| Read only | Yes | Yes | No | Edit mode, the value can't change right now, but it must stay readable and counts on submit. |
+| Display only | Yes | No | No | Display mode, or a value that is never editable (a generated ID). Shown as text, in full. |
+| Value help only | Yes | Yes | Via a dialog | Values must be picked from a value help. Not used by TextField. |
+
+## Value states
+
+| State | Meaning | Blocks finishing? | Token |
+|---|---|---|---|
+| Neutral | Not validated yet, or validated without issues. The default. | No | none |
+| Error | Validation failed and must be fixed to continue. | Yes | `--oz-field-value-state-error` |
+| Success | Validated without issues, and users need to know. Otherwise use a toast. | No | later release |
+| Information | Draws attention to something useful, such as a recommendation. | No | later release |
+
+Each value state pairs its colour with an icon and a message, so colour is never the only cue. Messages are temporary and appear below the input; descriptions are permanent and sit above it.
+
+## Combining states
+
+Precedence within a type, first wins:
+
+- **Control (edit mode):** Hidden → Disabled → Display only → Read only → Value help only → Enabled
+- **Visual:** Pressed → Hovered → Toggled → Regular
+- **Value:** Error → Warning → Success → Information → Neutral (SAP's list omits Information; OzzyOS ranks it above Neutral)
+
+| Control state | Visual | Value | Focused | Selected | Required |
+|---|---|---|---|---|---|
+| Enabled | All | All | Yes | Yes | Yes |
+| Value help only | All | No | Yes | — | Yes |
+| Read only | Hovered, Pressed (toggle) | No | Yes | Yes | No |
+| Display only | Pressed (toggle) | No | No | Yes | No |
+| Disabled | No | No | No | No | No |
+| Hidden | No | No | No | No | No |
+
+Components enforce this: `TextField` ignores `valueState` unless `controlState` is `enabled`.
+
+## Naming
+
+The same words everywhere; only the casing changes with the medium.
+
+| Concept | Figma property | React prop | DOM / CSS | Token |
+|---|---|---|---|---|
+| Control state | `Control state = Read only` | `controlState="readOnly"` | `data-control-state="read-only"` | `field.surface.read-only` |
+| Value state | `Value state = Error` | `valueState="error"` | `data-value-state="error"` | `field.value-state.error` |
+| Value state message | `Value state message` | `valueStateMessage` | linked with `aria-describedby` | `field.value-state.error` |
+| Visual state | `Visual state = Hovered` | set by the component | `data-hovered`, `data-pressed` | `field.border.hovered` |
+| Focused | `Focused = true` | set by the browser | `data-focused`, `data-focus-visible` | `field.focused` |
+| Required | `Required = true` | `isRequired` | `aria-required` | none |
+
+A type with one state at a time is a single prop, so two control states can't be set at once. Visual and focus attributes come from React Aria, which already uses these words.
+
+*Source: SAP Fiori Design Guidelines for Web, v1.84 › Foundations › Best Practices › UI Elements › UI Element States. Definitions paraphrased.*

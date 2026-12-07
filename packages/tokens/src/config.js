@@ -10,7 +10,8 @@ export const DIST = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const DEFAULT_BRAND = 'ozzy';
 export const MODES = ['light', 'dark'];
 
-/** Each brand is a folder: base.json (type, radius) plus one file per mode. Every mode defines the same token names. */
+/** Each brand is a folder: base.json (type, radius) plus one file per mode. Every mode defines the same token names.
+ * Component tokens (tokens/components) are shared by every brand. */
 export const brands = () =>
   readdirSync(path.join(TOKENS, 'brands'), { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -23,6 +24,8 @@ export const sourcesFor = (brand, mode) => [
   // Text styles are shared by every brand but resolve to each brand's fonts, so they live in the theme scope.
   path.join(TOKENS, 'text/*.json'),
   path.join(TOKENS, `brands/${brand}/${mode}.json`),
+  // Component tokens alias semantic tokens, so they resolve per brand × mode like them.
+  path.join(TOKENS, 'components/*.json'),
 ];
 
 /** CSS selector(s) a brand × mode scope applies to. Nested scopes are supported. */
