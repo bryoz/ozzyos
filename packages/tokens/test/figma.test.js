@@ -15,6 +15,17 @@ for (const brand of brands()) {
     for (const a of aliases) assert.ok(base.has(a), `${a} is not in Base`);
   });
 
+  test(`figma/${brand}: component tokens alias Color or Base`, () => {
+    const data = figmaData(brand);
+    const names = { color: new Set(data.color.map((v) => v.name)), base: new Set(data.base.map((v) => v.name)) };
+    assert.ok(data.component.some((v) => v.name === 'field/surface/read-only'));
+    for (const v of data.component) {
+      if (v.type === 'COLOR') assert.equal(v.value.collection, 'color', `${v.name} must alias a semantic colour`);
+      if (v.value.alias) assert.ok(names[v.value.collection].has(v.value.alias), `${v.name} → ${v.value.alias} missing`);
+      else assert.equal(typeof v.value.value, 'number');
+    }
+  });
+
   test(`figma/${brand}: colours and text styles match the tokens`, () => {
     const data = figmaData(brand);
     assert.ok(data.color.length > 0);

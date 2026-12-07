@@ -92,6 +92,24 @@ for (const t of DATA.color) {
 }
 finish(color);
 
+// ---- Component: per-component tokens, one mode. Colours alias Color, so they follow its mode. ----
+const component = await collection(DATA.collections.component, ['Value']);
+for (const t of DATA.component || []) {
+  const v = variable(component, t.name, t.type);
+  let value = t.value.value;
+  if (t.value.alias) {
+    const from = t.value.collection === 'color' ? color : base;
+    const target = from.vars.get(t.value.alias);
+    if (!target) throw new Error(`${t.name}: ${from.c.name}/${t.value.alias} missing`);
+    value = figma.variables.createVariableAlias(target);
+  }
+  v.setValueForMode(component.modes.Value, value);
+  v.scopes = t.scopes;
+  v.setVariableCodeSyntax('WEB', `var(${t.css})`);
+  v.description = t.description || (t.value.alias ? `Alias of ${t.value.alias}` : '');
+}
+finish(component);
+
 // ---- Typography: per text style, Desktop and Mobile ----
 const typo = await collection(DATA.collections.typography.name, DATA.collections.typography.modes);
 const fonts = await figma.listAvailableFontsAsync();
