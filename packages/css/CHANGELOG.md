@@ -1,5 +1,18 @@
 # @ozzyos/css
 
+## 0.5.0
+
+### Minor Changes
+
+- One version for the whole system. Tokens, CSS and React now release together under a single version number, starting at 0.5.0, so "OzzyOS 0.5.0" means the same thing in every package. No change to the CSS since 0.3.1.
+
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [e696794]
+  - @ozzyos/tokens@0.5.0
+
 ## 0.3.0
 
 ### Minor Changes
