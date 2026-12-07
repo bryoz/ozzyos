@@ -30,6 +30,7 @@ Components:
 
 - `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
 - `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
+- `TextArea`: the same props as `TextField`, plus `rows` (default 3, minimum 2). Drag to resize vertically while editable. State a length limit in `description` and check it on submit.
 
 ```tsx
 <TextField
