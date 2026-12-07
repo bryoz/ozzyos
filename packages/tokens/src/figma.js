@@ -1,0 +1,159 @@
+// Builds the data Figma needs to mirror the tokens: dist/figma/<brand>.json, plus
+// dist/figma/<brand>.sync.js, a ready-to-run Figma Plugin API script (data + figma/sync.js).
+// Code is the source of truth; Figma is a reference that this keeps in step.
+// See packages/tokens/README.md ("Figma") for how to run it.
+
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DIST, TOKENS, brands } from './config.js';
+
+const read = (p) => JSON.parse(readFileSync(path.join(TOKENS, p), 'utf8'));
+
+/** DTCG tree → { 'a.b.c': token } */
+const flatten = (node, prefix = []) =>
+  Object.entries(node).reduce((out, [key, value]) => {
+    if (key.startsWith('$') || typeof value !== 'object' || value === null) return out;
+    const p = [...prefix, key];
+    return '$value' in value ? { ...out, [p.join('.')]: value } : { ...out, ...flatten(value, p) };
+  }, {});
+
+const refOf = (v) => (typeof v === 'string' && /^\{[^}]+\}$/.test(v) ? v.slice(1, -1) : null);
+const css = (dotted) => `--oz-${dotted.replace(/\./g, '-')}`;
+const remPx = (v) => parseFloat(v) * 16;
+
+const color = flatten(read('core/color.json'));
+const typography = flatten(read('core/typography.json'));
+const textStyles = read('text/styles.json').text;
+
+const colorScopes = (name) => {
+  const [group] = name.split('.');
+  const leaf = name.split('.').pop();
+  if (leaf.startsWith('on-')) return ['TEXT_FILL', 'SHAPE_FILL'];
+  if (group === 'surface' || group === 'status') return ['FRAME_FILL', 'SHAPE_FILL'];
+  if (group === 'fg') return ['TEXT_FILL', 'SHAPE_FILL'];
+  if (group === 'border') return ['STROKE_COLOR'];
+  if (group === 'focus') return ['STROKE_COLOR', 'EFFECT_COLOR'];
+  return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
+};
+
+/** Figma variable value: an alias to a Base variable, a hex string, or rgba. */
+const colorValue = (v) => {
+  const ref = refOf(v);
+  if (ref) {
+    if (!ref.startsWith('color.')) throw new Error(`Semantic colour must reference a core colour: ${v}`);
+    return { alias: ref.replace(/\./g, '/') };
+  }
+  return { color: v };
+};
+
+/** Fluid clamp(min, …, max) → Mobile (390px) and Desktop (1280px) px; fixed sizes are the same in both. */
+const sizePx = (value) => {
+  const clamp = /^clamp\(\s*([\d.]+)rem\s*,.*,\s*([\d.]+)rem\s*\)$/.exec(value);
+  if (clamp) return { Desktop: remPx(clamp[2]), Mobile: remPx(clamp[1]) };
+  const ref = refOf(value);
+  const px = ref ? remPx(typography[ref].$value) : value.endsWith('em') ? parseFloat(value) * 16 : remPx(value);
+  return { Desktop: px, Mobile: px };
+};
+
+export function figmaData(brand) {
+  const base = flatten(read(`brands/${brand}/base.json`));
+  const light = flatten(read(`brands/${brand}/light.json`));
+  const dark = flatten(read(`brands/${brand}/dark.json`));
+
+  // Semantic colours, Light and Dark.
+  const semantic = Object.keys(light)
+    .filter((k) => light[k].$type === 'color' || refOf(light[k].$value)?.startsWith('color.') || /^(#|rgba?\()/.test(light[k].$value))
+    .map((k) => ({
+      name: k.replace(/\./g, '/'),
+      css: css(k),
+      scopes: colorScopes(k),
+      description: light[k].$description ?? '',
+      values: { Light: colorValue(light[k].$value), Dark: colorValue(dark[k].$value) },
+    }));
+
+  // Base colours: every scale the brand's semantic tokens use, plus white and black.
+  const used = new Set(['white', 'black']);
+  for (const s of semantic) for (const v of Object.values(s.values)) if (v.alias) used.add(v.alias.split('/')[1]);
+  // Follow aliases inside Base too (midnight → cobalt), until nothing new is added.
+  for (let size = 0; size !== used.size; ) {
+    size = used.size;
+    for (const [k, t] of Object.entries(color)) if (used.has(k.split('.')[1]) && refOf(t.$value)) used.add(refOf(t.$value).split('.')[1]);
+  }
+  const baseColors = Object.entries(color)
+    .filter(([k]) => used.has(k.split('.')[1]))
+    .map(([k, t]) => ({
+      name: k.replace(/\./g, '/'),
+      css: css(k),
+      type: 'COLOR',
+      value: refOf(t.$value) ? { alias: refOf(t.$value).replace(/\./g, '/') } : { color: t.$value },
+      description: t.$description ?? '',
+    }));
+
+  // Base type: the brand's families, the size scale (px) and weights.
+  const brandFont = Object.fromEntries(
+    Object.entries(base).filter(([k]) => k.startsWith('brand.font.')).map(([k, t]) => [k.split('.').pop(), refOf(t.$value)]),
+  );
+  const families = [...new Set(Object.values(brandFont))];
+  const baseType = [
+    ...families.map((k) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'STRING', value: typography[k].$value[0] })),
+    ...Object.entries(typography)
+      .filter(([k]) => k.startsWith('font.size.'))
+      .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: remPx(t.$value) })),
+    ...Object.entries(typography)
+      .filter(([k]) => k.startsWith('font.weight.'))
+      .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: t.$value })),
+  ];
+  const sizeByPx = Object.fromEntries(baseType.filter((v) => v.name.startsWith('font/size/')).map((v) => [v.value, v.name]));
+
+  // Text styles: one set of variables per style, Desktop and Mobile.
+  const styles = Object.entries(textStyles)
+    .filter(([k]) => !k.startsWith('$'))
+    .map(([name, s]) => {
+      const family = brandFont[refOf(s.family.$value).split('.').pop()];
+      const weightRef = refOf(s.weight.$value);
+      const weight = weightRef ? typography[weightRef].$value : s.weight.$value;
+      const lhRef = refOf(s['line-height'].$value);
+      const lineHeight = lhRef ? typography[lhRef].$value : Number(s['line-height'].$value);
+      const tracking = parseFloat(s.tracking.$value) || 0; // em
+      const size = sizePx(s.size.$value);
+      const round = (n) => Math.round(n * 1000) / 1000;
+      const perMode = (fn) => ({ Desktop: fn(size.Desktop), Mobile: fn(size.Mobile) });
+      return {
+        name,
+        description: s.$description ?? '',
+        uppercase: s.case.$value === 'uppercase',
+        family: { alias: family.replace(/\./g, '/'), fontFamily: typography[family].$value[0] },
+        weight: weightRef ? { alias: weightRef.replace(/\./g, '/'), value: weight } : { value: weight },
+        size: perMode((px) => (sizeByPx[px] ? { alias: sizeByPx[px], value: px } : { value: px })),
+        lineHeight: perMode((px) => round(px * lineHeight)),
+        tracking: perMode((px) => round(px * tracking)),
+        css: `--oz-text-${name}-`,
+      };
+    });
+
+  return {
+    brand,
+    collections: {
+      base: 'Base',
+      color: { name: 'Color', modes: ['Light', 'Dark'] },
+      typography: { name: 'Typography', modes: ['Desktop', 'Mobile'] },
+    },
+    base: [...baseColors, ...baseType],
+    color: semantic,
+    styles,
+  };
+}
+
+// Run directly: write dist/figma/*.json and *.sync.js.
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const out = path.join(DIST, 'figma');
+  mkdirSync(out, { recursive: true });
+  const sync = readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../figma/sync.js'), 'utf8');
+  for (const brand of brands()) {
+    const data = figmaData(brand);
+    writeFileSync(path.join(out, `${brand}.json`), JSON.stringify(data, null, 2) + '\n');
+    writeFileSync(path.join(out, `${brand}.sync.js`), `const DATA = ${JSON.stringify(data)};\n${sync}`);
+    console.log(`figma/${brand}: ${data.base.length} base, ${data.color.length} colour, ${data.styles.length} text styles`);
+  }
+}

@@ -26,8 +26,9 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "node src/build.js && node src/contrast.js",
-    "test": "node --test test/*.test.js"
+    "build": "node src/build.js && node src/contrast.js && node src/figma.js",
+    "test": "node --test test/*.test.js",
+    "figma": "node src/figma.js"
   },
   "devDependencies": {
     "style-dictionary": "^5.0.0"
