@@ -7,10 +7,20 @@ import '@ozzyos/css';
 const BRANDS = ['ozzy', 'example-client'];
 
 /** Applies brand + mode attributes to <html>, mirroring how sites consume the tokens. */
-const withTheme = (Story, { globals }) => {
+const withTheme = (Story, { globals, viewMode }) => {
   const el = document.documentElement;
   el.dataset.brand = globals.brand ?? 'ozzy';
   el.dataset.theme = globals.theme ?? 'light';
+  // On docs pages each story sits in Storybook's own (white) preview block, not on <body>,
+  // so give it the theme's page background and text colour, as a real page would have.
+  // The negative margin cancels the preview block's own padding (30px 20px), so no white edge shows.
+  if (viewMode === 'docs') {
+    return (
+      <div style={{ background: 'var(--oz-surface-bg)', color: 'var(--oz-fg-default)', padding: '30px 20px', margin: '-30px -20px', colorScheme: globals.theme === 'dark' ? 'dark' : 'light' }}>
+        <Story />
+      </div>
+    );
+  }
   return <Story />;
 };
 
