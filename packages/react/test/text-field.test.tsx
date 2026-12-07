@@ -47,13 +47,6 @@ describe('TextField', () => {
     expect(field.getAttribute('data-value-state')).toBe('error');
   });
 
-  it('marks information without making the field invalid', () => {
-    render(<TextField label="Email" valueState="information" valueStateMessage="Verified." isRequired />);
-    const input = screen.getByRole('textbox');
-    expect(input.hasAttribute('aria-invalid')).toBe(false);
-    expect(describedBy(input)).toEqual(['Verified.']);
-  });
-
   it('ignores value states unless the control state is enabled', () => {
     render(<TextField label="Email" controlState="readOnly" valueState="error" valueStateMessage="Nope" isRequired />);
     const input = screen.getByRole('textbox');
@@ -101,7 +94,6 @@ describe('TextField', () => {
         <TextField label="Read only" controlState="readOnly" defaultValue="x" />
         <TextField label="Display only" controlState="displayOnly" value="x" />
         <TextField label="Error" valueState="error" valueStateMessage="Fix this" />
-        <TextField label="Information" valueState="information" valueStateMessage="Note" />
       </form>,
     );
     await expectNoAxeViolations(container);

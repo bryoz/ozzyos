@@ -15,8 +15,8 @@
  */
 export type ControlState = 'enabled' | 'disabled' | 'readOnly' | 'displayOnly';
 
-/** Warning and Success come in a later release. */
-export type ValueState = 'neutral' | 'error' | 'information';
+/** Warning, Success and Information come in a later release. */
+export type ValueState = 'neutral' | 'error';
 
 /** `readOnly` → `read-only`, for data attributes and token names. */
 export const kebab = (state: string) => state.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);

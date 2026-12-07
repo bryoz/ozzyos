@@ -29,7 +29,6 @@ export type TextFieldProps = Omit<
 
 const icons: Record<Exclude<ValueState, 'neutral'>, ReactNode> = {
   error: <path d="M8 4.5v4M8 11h.01" />,
-  information: <path d="M8 7.5V11M8 5h.01" />,
 };
 
 function StateIcon({ state }: { state: Exclude<ValueState, 'neutral'> }) {

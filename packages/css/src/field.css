@@ -4,7 +4,7 @@
  *
  * States follow the UI element state model (see Storybook › Foundations › UI element states):
  *   control state  data-control-state="enabled | disabled | read-only | display-only"
- *   value state    data-value-state="neutral | error | information"
+ *   value state    data-value-state="neutral | error"
  *   visual state   :hover / data-hovered (React Aria)
  *   focused        :focus / data-focused (React Aria)
  * Plain HTML can rely on input:disabled and input[readonly] instead of data-control-state.
@@ -72,9 +72,8 @@
 
   /* Value states: 2px in the state colour, drawn inside (border + inset shadow) so nothing moves. */
   .oz-field:where([data-value-state="error"]) { --oz-field-state-color: var(--oz-field-value-state-error); }
-  .oz-field:where([data-value-state="information"]) { --oz-field-state-color: var(--oz-field-value-state-information); }
 
-  .oz-field:where([data-value-state="error"], [data-value-state="information"]) .oz-field__input {
+  .oz-field:where([data-value-state="error"]) .oz-field__input {
     border-color: var(--oz-field-state-color);
     box-shadow: inset 0 0 0 calc(var(--oz-field-border-width-value-state) - var(--oz-field-border-width-regular)) var(--oz-field-state-color);
   }

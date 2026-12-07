@@ -29,7 +29,7 @@ export function Actions() {
 Components:
 
 - `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
-- `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error` | `information`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
+- `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
 
 ```tsx
 <TextField

@@ -9,7 +9,7 @@ OzzyOS describes every component's state with the model from the SAP Fiori Desig
 | Type | States | Set by | Rule |
 |---|---|---|---|
 | Control | Enabled · Disabled · Hidden · Read only · Display only · Value help only | The app | One at a time. The most restrictive wins. |
-| Value | Neutral · Error · Information (Warning, Success: later release) | The app, after validation | Input elements only. One at a time. The most severe wins. |
+| Value | Neutral · Error (Warning, Success, Information: later release) | The app, after validation | Input elements only. One at a time. The most severe wins. |
 | Visual | Regular · Hovered · Pressed | The component, from the pointer | One at a time. The most interaction wins. |
 | Additional | Focused · Selected · Required | Focus: the browser. Selected, Required: the app | Combine within the rules below. |
 
@@ -31,7 +31,7 @@ OzzyOS describes every component's state with the model from the SAP Fiori Desig
 | Neutral | Not validated yet, or validated without issues. The default. | No | none |
 | Error | Validation failed and must be fixed to continue. | Yes | `--oz-field-value-state-error` |
 | Success | Validated without issues, and users need to know. Otherwise use a toast. | No | later release |
-| Information | Draws attention to something useful, such as a recommendation. | No | `--oz-field-value-state-information` |
+| Information | Draws attention to something useful, such as a recommendation. | No | later release |
 
 Each value state pairs its colour with an icon and a message, so colour is never the only cue. Messages are temporary and appear below the input; descriptions are permanent and sit above it.
 
