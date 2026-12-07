@@ -41,7 +41,7 @@
       "$value": "{color.red.90}"
     },
     "success": {
-      "$value": "{color.green.90}"
+      "$value": "{color.green.80}"
     },
     "info": {
       "$value": "{color.neutral.300}"

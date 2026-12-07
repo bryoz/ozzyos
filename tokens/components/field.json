@@ -15,9 +15,8 @@
     },
     "value-state": {
       "$type": "color",
-      "$description": "Border, icon and message for each value state. Neutral has no token: regular border, no message. Warning comes in a later release.",
+      "$description": "Border, icon and message for each value state. Neutral has no token: regular border, no message. Warning and Success come in a later release.",
       "error": { "$value": "{fg.error}" },
-      "success": { "$value": "{fg.success}" },
       "information": { "$value": "{fg.info}" }
     },
     "focused": { "$type": "color", "$value": "{focus}", "$description": "Focus ring: 2px with a 2px gap, as on Button" },
@@ -39,7 +38,7 @@
     "border-width": {
       "$type": "dimension",
       "regular": { "$value": "1px" },
-      "value-state": { "$value": "2px", "$description": "Error, Success, Information. Drawn inside, so the layout doesn't move" }
+      "value-state": { "$value": "2px", "$description": "Error, Information. Drawn inside, so the layout doesn't move" }
     },
     "gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between label, description, input and message" }
   }

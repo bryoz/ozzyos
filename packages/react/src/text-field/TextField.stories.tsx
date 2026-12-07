@@ -15,7 +15,7 @@ const meta = {
   },
   argTypes: {
     controlState: { control: 'inline-radio', options: ['enabled', 'disabled', 'readOnly', 'displayOnly'] },
-    valueState: { control: 'inline-radio', options: ['neutral', 'error', 'success', 'information'] },
+    valueState: { control: 'inline-radio', options: ['neutral', 'error', 'information'] },
   },
   // Single fields at a realistic width; grid stories set parameters.wide.
   decorators: [(Story, { parameters }) => <div style={{ maxWidth: parameters.wide ? '64rem' : '22rem' }}><Story /></div>],
@@ -42,7 +42,7 @@ export const ControlStates: Story = {
   ),
 };
 
-/** Value state: the result of validation, shown below the input. Warning comes in a later release. */
+/** Value state: the result of validation, shown below the input. Warning and Success come in a later release. */
 export const ValueStates: Story = {
   parameters: { wide: true },
   render: (args) => (
@@ -50,7 +50,6 @@ export const ValueStates: Story = {
       <TextField {...args} label="Neutral" defaultValue="sam@dowlsoft.com" />
       <TextField {...args} label="Error" defaultValue="sam@dowlsoft" valueState="error"
         valueStateMessage="Enter an email address in the correct format, like name@example.com" />
-      <TextField {...args} label="Success" defaultValue="sam@dowlsoft.com" valueState="success" valueStateMessage="Email address verified." />
       <TextField {...args} label="Information" defaultValue="sam@dowlsoft.com" valueState="information"
         valueStateMessage="We’ll send a sign-in link to this address." />
     </div>
@@ -85,7 +84,6 @@ export const AllStates: Story = {
       <TextField {...args} label="Read only" controlState="readOnly" defaultValue="sam@dowlsoft.com" />
       <TextField {...args} label="Display only" controlState="displayOnly" value="sam@dowlsoft.com" />
       <TextField {...args} label="Error" defaultValue="sam@dowlsoft" valueState="error" valueStateMessage="Enter a valid email address." />
-      <TextField {...args} label="Success" defaultValue="sam@dowlsoft.com" valueState="success" valueStateMessage="Verified." />
       <TextField {...args} label="Information" defaultValue="sam@dowlsoft.com" valueState="information" valueStateMessage="We’ll send a link." />
       <TextField {...args} label="Phone" isRequired={false} description={undefined} />
     </div>
