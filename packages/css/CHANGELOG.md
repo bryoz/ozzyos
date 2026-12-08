@@ -1,5 +1,17 @@
 # @ozzyos/css
 
+## 0.7.0
+
+### Minor Changes
+
+- 7ed91b7: TextArea: a multi-line text input with the same label, description, value state message and UI element states as TextField. Starts at 3 rows (never fewer than 2) and can be dragged taller while editable. New token `field.padding-block`. Display only keeps line breaks in TextField and TextArea.
+
+### Patch Changes
+
+- Updated dependencies [932efe1]
+- Updated dependencies [7ed91b7]
+  - @ozzyos/tokens@0.7.0
+
 ## 0.6.0
 
 ### Minor Changes
