@@ -34,10 +34,10 @@
   .oz-button:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
 
   .oz-button--secondary { background: transparent; color: var(--oz-fg-default); border-color: var(--oz-border-strong); }
-  .oz-button--secondary:where(:hover, [data-hovered]) { background: var(--oz-surface-raised); color: var(--oz-fg-default); }
+  .oz-button--secondary:where(:hover, [data-hovered]) { background: var(--oz-button-surface-hovered); color: var(--oz-fg-default); }
 
   .oz-button--ghost { background: transparent; color: var(--oz-fg-action); }
-  .oz-button--ghost:where(:hover, [data-hovered]) { background: var(--oz-surface-raised); color: var(--oz-fg-action-hover); }
+  .oz-button--ghost:where(:hover, [data-hovered]) { background: var(--oz-button-surface-hovered); color: var(--oz-fg-action-hover); }
 
   .oz-button--sm { min-height: 2.25rem; padding: var(--oz-space-1) var(--oz-space-3); font-size: var(--oz-font-size-sm); }
   .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-md); }

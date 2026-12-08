@@ -10,6 +10,10 @@
     "highlight": {
       "$value": "{color.teal.800}"
     },
+    "hover": {
+      "$value": "rgba(255, 255, 255, 0.1)",
+      "$description": "Hover layer for quiet controls (secondary and ghost buttons): fg.default at low opacity, so it shows on any surface"
+    },
     "tertiary": {
       "$value": "{color.teal.700}"
     },

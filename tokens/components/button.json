@@ -1,0 +1,9 @@
+{
+  "button": {
+    "$description": "Button component tokens. Only what Button can't take straight from semantic tokens; the rest (brand.primary, fg.action, border.strong…) is used directly.",
+    "surface": {
+      "$type": "color",
+      "hovered": { "$value": "{surface.hover}", "$description": "Secondary and ghost, Visual state Hovered. Translucent, so it shows on the page and on cards" }
+    }
+  }
+}
