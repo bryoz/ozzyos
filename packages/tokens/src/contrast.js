@@ -53,9 +53,36 @@ const PAIRS = [
   ['field.value-state.error', 'field.surface.enabled', 3],
   ['field.focused', 'surface.bg', 3],
   ['field.focused', 'surface.raised', 3],
+  // Button hover is a translucent layer: check the label on it over each surface a button sits on.
+  ...['surface.bg', 'surface.raised'].flatMap((bg) => [
+    ['fg.default', `button.surface.hovered over ${bg}`, 4.5],
+    ['fg.action-hover', `button.surface.hovered over ${bg}`, 4.5],
+  ]),
 ];
 
-const get = (obj, p) => (p.startsWith('#') ? p : p.split('.').reduce((o, k) => o?.[k], obj));
+const lookup = (obj, p) => (p.startsWith('#') ? p : p.split('.').reduce((o, k) => o?.[k], obj));
+
+const toHex = (r, g, b) => '#' + [r, g, b].map((c) => Math.round(c).toString(16).padStart(2, '0')).join('');
+
+/** '#rrggbbaa' or 'rgba(r, g, b, a)' → [r, g, b, a]. */
+const rgbaOf = (c) => {
+  const m = /^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/.exec(c);
+  if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+  const n = c.replace('#', '');
+  return [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16)).concat(n.length === 8 ? parseInt(n.slice(6), 16) / 255 : 1);
+};
+
+/** 'a over b': composite a translucent colour over an opaque one, as the browser paints it. */
+export function over(top, base) {
+  const [r, g, b, a] = rgbaOf(top);
+  const [br, bg, bb] = rgbaOf(base);
+  return toHex(a * r + (1 - a) * br, a * g + (1 - a) * bg, a * b + (1 - a) * bb);
+}
+
+const get = (obj, p) => {
+  const [top, base] = p.split(' over ');
+  return base ? over(lookup(obj, top), lookup(obj, base)) : lookup(obj, p);
+};
 
 export function luminance(hex) {
   const n = hex.replace('#', '');

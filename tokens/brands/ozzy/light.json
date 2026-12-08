@@ -13,6 +13,10 @@
       "$value": "{color.stone.90}",
       "$description": "Highlighted band"
     },
+    "hover": {
+      "$value": "rgba(13, 21, 28, 0.08)",
+      "$description": "Hover layer for quiet controls (secondary and ghost buttons): fg.default at low opacity, so it shows on any surface"
+    },
     "tertiary": {
       "$value": "{color.cobalt.50}",
       "$description": "Always pair with --oz-fg-on-tertiary, never --oz-fg-default"

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { contrast } from '../src/contrast.js';
+import { contrast, over } from '../src/contrast.js';
 
 const read = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
 
@@ -67,6 +67,12 @@ test('every brand and mode defines the same token names', () => {
 test('client brand overrides semantic tokens', () => {
   const css = read('css/themes/example-client-light.css');
   assert.match(css, /--oz-brand-primary: #115e59;/);
+});
+
+test('over composites a translucent colour onto a surface', () => {
+  assert.equal(over('rgba(0, 0, 0, 0.5)', '#ffffff'), '#808080');
+  assert.equal(over('#00000080', '#ffffff'), '#7f7f7f');
+  assert.equal(over('#123456', '#ffffff'), '#123456');
 });
 
 test('contrast helper matches known values', () => {
