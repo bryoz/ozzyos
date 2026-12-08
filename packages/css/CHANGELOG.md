@@ -1,5 +1,13 @@
 # @ozzyos/css
 
+## 0.7.1
+
+### Patch Changes
+
+- 3881018: Secondary and ghost buttons show their hover on cards. The hover background was `surface.raised`, the same colour as a card; it's now `button.surface.hovered`, a translucent layer (new semantic token `surface.hover`) that shows on any surface. The contrast gate checks button labels on that layer over the page and over cards.
+- Updated dependencies [3881018]
+  - @ozzyos/tokens@0.7.1
+
 ## 0.7.0
 
 ### Minor Changes
