@@ -3,7 +3,7 @@
 // Code is the source of truth; Figma is a reference that this keeps in step.
 // See packages/tokens/README.md ("Figma") for how to run it.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIST, TOKENS, brands } from './config.js';
@@ -18,13 +18,46 @@ const flatten = (node, prefix = []) =>
     return '$value' in value ? { ...out, [p.join('.')]: value } : { ...out, ...flatten(value, p) };
   }, {});
 
+/** Like flatten, but each token carries the nearest $type (DTCG group types are inherited). */
+const typed = (node, prefix = [], type) =>
+  Object.entries(node).reduce((out, [key, value]) => {
+    if (key.startsWith('$') || typeof value !== 'object' || value === null) return out;
+    const p = [...prefix, key];
+    const t = value.$type ?? type;
+    return '$value' in value ? { ...out, [p.join('.')]: { ...value, $type: t } } : { ...out, ...typed(value, p, t) };
+  }, {});
+
 const refOf = (v) => (typeof v === 'string' && /^\{[^}]+\}$/.test(v) ? v.slice(1, -1) : null);
 const css = (dotted) => `--oz-${dotted.replace(/\./g, '-')}`;
 const remPx = (v) => parseFloat(v) * 16;
 
 const color = flatten(read('core/color.json'));
 const typography = flatten(read('core/typography.json'));
+const dimension = flatten(read('core/dimension.json'));
 const textStyles = read('text/styles.json').text;
+const components = Object.assign(
+  {},
+  ...readdirSync(path.join(TOKENS, 'components'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => typed(read(`components/${f}`))),
+);
+/** '0.75rem' | '2px' → px */
+const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
+
+/** Figma scopes for a component token, from its part name (field.border.regular → border). */
+const componentScopes = (name, type) => {
+  const part = name.split('.')[1];
+  if (type === 'FLOAT') {
+    if (part === 'min-height') return ['WIDTH_HEIGHT'];
+    if (part === 'radius') return ['CORNER_RADIUS'];
+    if (part === 'border-width') return ['STROKE_FLOAT'];
+    return ['GAP'];
+  }
+  if (part === 'surface') return ['FRAME_FILL', 'SHAPE_FILL'];
+  if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
+  if (part === 'value-state') return ['STROKE_COLOR', 'TEXT_FILL', 'SHAPE_FILL'];
+  return ['TEXT_FILL'];
+};
 
 const colorScopes = (name) => {
   const [group] = name.split('.');
@@ -104,6 +137,10 @@ export function figmaData(brand) {
       .filter(([k]) => k.startsWith('font.weight.'))
       .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: t.$value })),
   ];
+  // Base dimensions: the space and radius scales (px), for component tokens to alias.
+  const baseDimension = Object.entries(dimension)
+    .filter(([k]) => k.startsWith('space.') || k.startsWith('radius.'))
+    .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: px(t.$value), description: t.$description ?? '' }));
   const sizeByPx = Object.fromEntries(baseType.filter((v) => v.name.startsWith('font/size/')).map((v) => [v.value, v.name]));
 
   // Text styles: one set of variables per style, Desktop and Mobile.
@@ -132,15 +169,35 @@ export function figmaData(brand) {
       };
     });
 
+  // Component tokens: one mode. Colours alias Color variables (so they follow Light and Dark);
+  // dimensions alias Base, or hold a px value.
+  const colorNames = new Set(semantic.map((v) => v.name));
+  const component = Object.entries(components).map(([k, t]) => {
+    const type = t.$type === 'color' ? 'COLOR' : 'FLOAT';
+    let ref = refOf(t.$value);
+    if (ref?.startsWith('brand.')) ref = refOf(base[ref].$value); // brand.radius.control → radius.md
+    let value;
+    if (type === 'COLOR') {
+      if (!ref || !colorNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component colour must reference a semantic colour: ${k} = ${t.$value}`);
+      value = { alias: ref.replace(/\./g, '/'), collection: 'color' };
+    } else if (ref) {
+      if (!dimension[ref]) throw new Error(`Component dimension must reference space or radius: ${k} = ${t.$value}`);
+      value = { alias: ref.replace(/\./g, '/'), collection: 'base' };
+    } else value = { value: px(t.$value) };
+    return { name: k.replace(/\./g, '/'), css: css(k), type, scopes: componentScopes(k, type), description: t.$description ?? '', value };
+  });
+
   return {
     brand,
     collections: {
       base: 'Base',
       color: { name: 'Color', modes: ['Light', 'Dark'] },
       typography: { name: 'Typography', modes: ['Desktop', 'Mobile'] },
+      component: 'Component',
     },
-    base: [...baseColors, ...baseType],
+    base: [...baseColors, ...baseType, ...baseDimension],
     color: semantic,
+    component,
     styles,
   };
 }
@@ -154,6 +211,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const data = figmaData(brand);
     writeFileSync(path.join(out, `${brand}.json`), JSON.stringify(data, null, 2) + '\n');
     writeFileSync(path.join(out, `${brand}.sync.js`), `const DATA = ${JSON.stringify(data)};\n${sync}`);
-    console.log(`figma/${brand}: ${data.base.length} base, ${data.color.length} colour, ${data.styles.length} text styles`);
+    console.log(`figma/${brand}: ${data.base.length} base, ${data.color.length} colour, ${data.component.length} component, ${data.styles.length} text styles`);
   }
 }

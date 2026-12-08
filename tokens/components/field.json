@@ -31,8 +31,9 @@
     },
     "placeholder": { "$type": "color", "$value": "{fg.muted}", "$description": "Format examples only, never instructions" },
     "description": { "$type": "color", "$value": "{fg.muted}", "$description": "Permanent hint above the input" },
-    "min-height": { "$type": "dimension", "$value": "2.75rem", "$description": "44px, the same as Button" },
+    "min-height": { "$type": "dimension", "$value": "2.75rem", "$description": "44px, the same as Button. Single-line inputs only: TextArea height comes from rows" },
     "padding-inline": { "$type": "dimension", "$value": "{space.3}" },
+    "padding-block": { "$type": "dimension", "$value": "{space.2}", "$description": "Top and bottom padding in multi-line inputs (TextArea). Single-line inputs centre their text in the min height instead" },
     "radius": { "$type": "dimension", "$value": "{brand.radius.control}" },
     "border-width": {
       "$type": "dimension",

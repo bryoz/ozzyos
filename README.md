@@ -83,7 +83,7 @@ OzzyOS doesn't switch themes on its own. To follow the operating system, set the
 ### 4. Use components and tokens
 
 ```tsx
-import { Button, TextField } from '@ozzyos/react';
+import { Button, TextArea, TextField } from '@ozzyos/react';
 
 <Button onPress={save}>Save</Button>
 <Button variant="secondary" href="/docs">Read the docs</Button>

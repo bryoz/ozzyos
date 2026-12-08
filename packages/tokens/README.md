@@ -37,9 +37,10 @@ The [OzzyOS Figma file](https://www.figma.com/design/wWcUabM90AW5QOTDJ0pNM3/Ozzy
 
 | Figma | Modes | From |
 |---|---|---|
-| **Base** collection | Value | `color.*` scales and `font.*`, hidden from pickers |
+| **Base** collection | Value | `color.*` scales, `font.*`, `space.*` and `radius.*`, hidden from pickers |
 | **Color** collection | Light, Dark | Semantic colours, each an alias of a Base colour |
 | **Typography** collection | Desktop, Mobile | `text/<style>/family\|weight\|size\|line-height\|tracking`. Mobile and Desktop are the 390px and 1280px ends of the fluid sizes |
+| **Component** collection | Value | Component tokens (`field/*`). Colours alias Color variables, so they follow the frame's Light or Dark mode; sizes alias Base or hold px |
 | Text styles | | The 13 text styles, bound to the Typography variables |
 
 Every variable's code syntax is its CSS variable, so Dev Mode shows `var(--oz-…)`. Line height and tracking are in px in Figma (unitless and em in code), because Figma binds text styles to px.

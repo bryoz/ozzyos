@@ -1,6 +1,6 @@
 /*
  * .oz-field: label, description, input and value state message for text inputs.
- * Works on plain HTML and on @ozzyos/react <TextField>.
+ * Works on plain HTML and on @ozzyos/react <TextField> and <TextArea> (a textarea.oz-field__input).
  *
  * States follow the UI element state model (see Storybook › Foundations › UI element states):
  *   control state  data-control-state="enabled | disabled | read-only | display-only"
@@ -59,6 +59,21 @@
     line-height: var(--oz-text-body-md-line-height);
     transition: border-color var(--oz-motion-duration-fast) ease;
   }
+
+  /* Multi-line (TextArea): height from rows, padding above and below, drag taller only. */
+  textarea.oz-field__input {
+    display: block;
+    min-height: auto;
+    padding-block: var(--oz-field-padding-block);
+    resize: vertical;
+  }
+
+  /* Not editable, so not resizable. */
+  .oz-field:where([data-control-state="disabled"], [data-control-state="read-only"]) textarea.oz-field__input,
+  textarea.oz-field__input:where(:disabled, [readonly]) {
+    resize: none;
+  }
+
   .oz-field__input::placeholder { color: var(--oz-field-placeholder); opacity: 1; }
 
   /* Visual state: hovered (Enabled and Read only). */
@@ -121,6 +136,7 @@
     font-size: var(--oz-text-body-md-size);
     line-height: var(--oz-text-body-md-line-height);
     overflow-wrap: anywhere;
+    white-space: pre-line; /* Keeps line breaks from TextArea values. */
   }
 
   @media (forced-colors: active) {
