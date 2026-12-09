@@ -53,6 +53,11 @@ const PAIRS = [
   ['field.value-state.error', 'field.surface.enabled', 3],
   ['field.focused', 'surface.bg', 3],
   ['field.focused', 'surface.raised', 3],
+  // Choice (Checkbox, Radio): a selected control is a UI component (3:1) on every surface, and so is its mark.
+  ...['surface.bg', 'surface.raised'].map((bg) => ['choice.surface.selected', bg, 3]),
+  ['choice.mark.selected', 'choice.surface.selected', 3],
+  ['choice.mark.selected', 'choice.surface.selected-hovered', 3],
+  ['choice.mark.read-only', 'field.surface.read-only', 3],
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],

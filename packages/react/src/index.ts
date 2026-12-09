@@ -5,3 +5,7 @@ export type { TextFieldProps } from './text-field/index.js';
 export { TextArea } from './text-area/index.js';
 export type { TextAreaProps } from './text-area/index.js';
 export type { ControlState, ValueState } from './states.js';
+export { Checkbox, CheckboxGroup } from './checkbox/index.js';
+export type { CheckboxProps, CheckboxGroupProps } from './checkbox/index.js';
+export { Radio, RadioGroup } from './radio/index.js';
+export type { RadioProps, RadioGroupProps } from './radio/index.js';

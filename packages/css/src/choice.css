@@ -1,0 +1,196 @@
+/*
+ * .oz-choice: one checkbox or radio with its label. .oz-choice-group: a set of them, laid out as a
+ * field (.oz-field): legend and description above, options, value state message below.
+ * Works on @ozzyos/react <Checkbox>, <CheckboxGroup>, <RadioGroup> and on plain HTML:
+ *
+ *   <label class="oz-choice">
+ *     <input class="oz-choice__input" type="checkbox">
+ *     <span class="oz-choice__control" aria-hidden="true">
+ *       <svg class="oz-choice__mark" viewBox="0 0 20 20">
+ *         <path class="oz-choice__check" d="M5 10.5 8.5 14 15 6.5"/><path class="oz-choice__dash" d="M5 10h10"/>
+ *       </svg>
+ *     </span>
+ *     <span class="oz-choice__text"><span class="oz-choice__label">Email</span></span>
+ *   </label>
+ *
+ * A radio adds .oz-choice--radio and draws <circle class="oz-choice__dot" cx="10" cy="10" r="4"/> instead.
+ *
+ * States (UI element state model). React Aria sets the data attributes; plain HTML matches the input:
+ *   selected       [data-selected]       / input:checked
+ *   indeterminate  [data-indeterminate]  / input:indeterminate   (checkbox only)
+ *   control state  [data-disabled]       / input:disabled;  [data-readonly] (React Aria only)
+ *   value state    [data-invalid]        / input[aria-invalid="true"]
+ *   visual state   :hover / [data-hovered]
+ *   focused        [data-focus-visible]  / input:focus-visible   (keyboard only, as on Button)
+ */
+@layer oz.components {
+  /* Options stack by default; horizontal for two or three short options only. */
+  .oz-choice-group__options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .oz-choice-group:where([data-orientation="horizontal"]) .oz-choice-group__options {
+    flex-flow: row wrap;
+    column-gap: var(--oz-space-6);
+  }
+
+  /* The whole row is the target: 44px tall, the same as a field. */
+  .oz-choice {
+    --oz-choice-row: var(--oz-field-min-height);
+    --oz-choice-line: calc(var(--oz-text-body-md-line-height) * var(--oz-text-body-md-size));
+
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--oz-choice-gap);
+    min-height: var(--oz-choice-row);
+    padding-block: max(0px, (var(--oz-choice-row) - var(--oz-choice-line)) / 2);
+    box-sizing: border-box;
+    color: var(--oz-field-text-enabled);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Plain HTML: keep the native input for assistive tech, draw the control instead. */
+  .oz-choice__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* 20px box, centred on the first line of the label. */
+  .oz-choice__control {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--oz-choice-size);
+    height: var(--oz-choice-size);
+    margin-block-start: calc((var(--oz-choice-line) - var(--oz-choice-size)) / 2);
+    border: var(--oz-choice-border-width) solid var(--oz-field-border-regular);
+    border-radius: var(--oz-choice-radius);
+    background: var(--oz-field-surface-enabled);
+    color: var(--oz-choice-mark-selected);
+    transition: background-color var(--oz-motion-duration-fast) ease, border-color var(--oz-motion-duration-fast) ease;
+  }
+  .oz-choice--radio .oz-choice__control { border-radius: 50%; }
+
+  /* The mark covers the whole box, border included, so its coordinates match the Figma 20px grid. */
+  .oz-choice__mark {
+    position: absolute;
+    inset: calc(-1 * var(--oz-choice-border-width));
+    width: var(--oz-choice-size);
+    height: var(--oz-choice-size);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    visibility: hidden;
+  }
+  .oz-choice__dot { fill: currentColor; stroke: none; }
+  .oz-choice__dash { display: none; }
+
+  .oz-choice__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-space-1);
+    min-width: 0;
+  }
+
+  .oz-choice__label {
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    font-weight: var(--oz-text-body-md-weight);
+    line-height: var(--oz-text-body-md-line-height);
+  }
+
+  .oz-choice__description {
+    color: var(--oz-field-description);
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+
+  /* Visual state: hovered. */
+  .oz-choice:where(:hover, [data-hovered]) .oz-choice__control { border-color: var(--oz-field-border-hovered); }
+
+  /* Selected (checked, indeterminate): filled, with the mark. */
+  .oz-choice:where([data-selected], [data-indeterminate], :has(> .oz-choice__input:checked), :has(> .oz-choice__input:indeterminate)) .oz-choice__control {
+    border-color: var(--oz-choice-surface-selected);
+    background: var(--oz-choice-surface-selected);
+  }
+
+  .oz-choice:where([data-selected], [data-indeterminate], :has(> .oz-choice__input:checked), :has(> .oz-choice__input:indeterminate)) .oz-choice__mark {
+    visibility: visible;
+  }
+
+  .oz-choice:where([data-selected], [data-indeterminate], :has(> .oz-choice__input:checked), :has(> .oz-choice__input:indeterminate)):where(:hover, [data-hovered]) .oz-choice__control {
+    border-color: var(--oz-choice-surface-selected-hovered);
+    background: var(--oz-choice-surface-selected-hovered);
+  }
+  .oz-choice:where([data-indeterminate], :has(> .oz-choice__input:indeterminate)) .oz-choice__check { display: none; }
+  .oz-choice:where([data-indeterminate], :has(> .oz-choice__input:indeterminate)) .oz-choice__dash { display: inline; }
+
+  /* Focused: keyboard only, as on Button. Outline survives forced colours. */
+  .oz-choice:where([data-focus-visible], :has(> .oz-choice__input:focus-visible)) .oz-choice__control {
+    outline: 2px solid var(--oz-field-focused);
+    outline-offset: 2px;
+  }
+
+  /* Value state: error. Unselected controls take the error border; selected ones keep their fill. */
+  .oz-choice:where([data-invalid], :has(> .oz-choice__input[aria-invalid="true"])):not([data-selected], [data-indeterminate], :has(> .oz-choice__input:checked)) .oz-choice__control {
+    border-color: var(--oz-field-value-state-error);
+  }
+
+  /* Control state: read only. Focusable, not changeable: neutral fill, default-colour mark. */
+  .oz-choice:where([data-readonly]) { cursor: default; }
+
+  .oz-choice:where([data-readonly]) .oz-choice__control,
+  .oz-choice:where([data-readonly]):where(:hover, [data-hovered], [data-selected], [data-indeterminate]) .oz-choice__control {
+    border-color: var(--oz-field-border-regular);
+    background: var(--oz-field-surface-read-only);
+    color: var(--oz-choice-mark-read-only);
+  }
+
+  /* Control state: disabled. */
+  .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) { color: var(--oz-field-text-disabled); cursor: not-allowed; }
+
+  .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__control,
+  .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)):where(:hover, [data-hovered], [data-selected], [data-indeterminate], :has(> .oz-choice__input:checked)) .oz-choice__control {
+    border-color: var(--oz-field-border-disabled);
+    background: var(--oz-field-surface-disabled);
+    color: var(--oz-field-text-disabled);
+  }
+
+  /* A standalone checkbox (accept terms) with its own message below it. */
+  .oz-choice-single {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-field-gap);
+  }
+
+  /* Display only: the selected labels as text. */
+  .oz-choice-group__values {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (forced-colors: active) {
+    .oz-choice__control { border-color: ButtonText; background: Canvas; }
+
+    .oz-choice:where([data-selected], [data-indeterminate], :has(> .oz-choice__input:checked), :has(> .oz-choice__input:indeterminate)) .oz-choice__control {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+    .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) { color: GrayText; }
+    .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__control { border-color: GrayText; color: GrayText; }
+  }
+}

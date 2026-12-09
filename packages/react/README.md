@@ -31,6 +31,8 @@ Components:
 - `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
 - `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
 - `TextArea`: the same props as `TextField`, plus `rows` (default 3, minimum 2). Drag to resize vertically while editable. State a length limit in `description` and check it on submit.
+- `CheckboxGroup` with `Checkbox` options, and `RadioGroup` with `Radio` options: the same group props as `TextField` (`label` is the legend), plus `orientation` (`vertical` default, `horizontal` for two or three short options). The group owns the value state message. Options take `value`, a label as children, an optional `description`, and `controlState="disabled"` to disable one option. Display only shows the selected labels as text.
+- `Checkbox` on its own is a single yes/no (accept terms) with its own `valueState` and `valueStateMessage`. `isIndeterminate` is only for a "select all" parent.
 
 ```tsx
 <TextField
@@ -40,6 +42,13 @@ Components:
   valueState={error ? 'error' : 'neutral'}
   valueStateMessage={error}
 />
+```
+
+```tsx
+<RadioGroup label="Delivery speed" isRequired>
+  <Radio value="standard" description="3–5 working days. Free.">Standard</Radio>
+  <Radio value="express">Express</Radio>
+</RadioGroup>
 ```
 
 States follow one model in every component: control, value, visual and additional states, with the same names in Figma, props, `data-*` attributes and tokens. See *Foundations › UI element states* in the docs.

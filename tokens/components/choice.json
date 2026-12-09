@@ -1,0 +1,20 @@
+{
+  "choice": {
+    "$description": "Checkbox and Radio, shared. Only what a field doesn't have: unselected surface, borders, disabled, read only, error, focus and all the text use field/* unchanged.",
+    "size": { "$type": "dimension", "$value": "1.25rem", "$description": "20px control box. Sits in a 24px slot, in a 44px row: the whole row is the target" },
+    "gap": { "$type": "dimension", "$value": "{space.3}", "$description": "Control to label" },
+    "border-width": { "$type": "dimension", "$value": "2px", "$description": "Heavier than a field's 1px so a 20px box reads at a glance. Same width as field.border-width.value-state" },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Checkbox only; a radio is always round" },
+    "surface": {
+      "$type": "color",
+      "selected": { "$value": "{brand.primary}", "$description": "Fill and border when checked, indeterminate or selected" },
+      "selected-hovered": { "$value": "{brand.primary-hover}", "$description": "Selected, Visual state Hovered" }
+    },
+    "mark": {
+      "$type": "color",
+      "$description": "Check, dash and dot",
+      "selected": { "$value": "{brand.on-primary}", "$description": "On a selected control" },
+      "read-only": { "$value": "{fg.default}", "$description": "On the neutral read only fill" }
+    }
+  }
+}
