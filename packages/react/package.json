@@ -38,6 +38,14 @@
       "types": "./dist/text-area/index.d.ts",
       "import": "./dist/text-area/index.js"
     },
+    "./checkbox": {
+      "types": "./dist/checkbox/index.d.ts",
+      "import": "./dist/checkbox/index.js"
+    },
+    "./radio": {
+      "types": "./dist/radio/index.d.ts",
+      "import": "./dist/radio/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

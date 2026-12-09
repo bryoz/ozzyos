@@ -1,0 +1,100 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
+import { Radio, RadioGroup } from './index.js';
+
+const meta = {
+  title: 'Components/RadioGroup',
+  component: RadioGroup,
+  args: {
+    label: 'Delivery speed',
+    isRequired: true,
+    controlState: 'enabled',
+    valueState: 'neutral',
+    orientation: 'vertical',
+    children: null,
+  },
+  argTypes: {
+    controlState: { control: 'inline-radio', options: ['enabled', 'disabled', 'readOnly', 'displayOnly'] },
+    valueState: { control: 'inline-radio', options: ['neutral', 'error'] },
+    orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] },
+  },
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Radio value="standard">Standard</Radio>
+      <Radio value="express">Express</Radio>
+    </RadioGroup>
+  ),
+  decorators: [(Story, { parameters }) => <div style={{ maxWidth: parameters.wide ? '64rem' : '28rem' }}><Story /></div>],
+} satisfies Meta<typeof RadioGroup>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(14rem, 1fr))', gap: '2rem 1.5rem', alignItems: 'start' } as const;
+const Options = () => (
+  <>
+    <Radio value="standard">Standard</Radio>
+    <Radio value="express">Express</Radio>
+  </>
+);
+
+/** Nothing preselected: people choose, rather than submit a default they never saw. */
+export const Default: Story = {};
+
+/** Preselect only a safe default. */
+export const SafeDefault: Story = { args: { defaultValue: 'standard' } };
+
+export const WithError: Story = { args: { valueState: 'error', valueStateMessage: 'Choose a delivery speed' } };
+
+/** Horizontal only for two or three short options. */
+export const Horizontal: Story = {
+  args: { label: 'Is this a gift?', orientation: 'horizontal' },
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Radio value="yes">Yes</Radio>
+      <Radio value="no">No</Radio>
+    </RadioGroup>
+  ),
+};
+
+export const WithDescriptions: Story = {
+  render: (args) => (
+    <RadioGroup {...args}>
+      <Radio value="standard" description="3–5 working days. Free.">Standard</Radio>
+      <Radio value="express" description="Next working day if ordered by 2pm. £4.95.">Express</Radio>
+    </RadioGroup>
+  ),
+};
+
+/** One tab stop for the group; arrow keys move and select. */
+export const KeyboardFocus: Story = {
+  args: { defaultValue: 'standard' },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.tab();
+    await expect(canvas.getByRole('radio', { name: 'Standard' })).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(canvas.getByRole('radio', { name: 'Express' })).toBeChecked();
+  },
+};
+
+/** Every state in every brand and mode, for visual review. */
+export const AllStates: Story = {
+  parameters: { wide: true, chromatic: { modes: allModes } },
+  render: (args) => (
+    <div style={grid}>
+      <RadioGroup {...args} label="Enabled" defaultValue="standard"><Options /></RadioGroup>
+      <RadioGroup {...args} label="Disabled" controlState="disabled" defaultValue="standard"><Options /></RadioGroup>
+      <RadioGroup {...args} label="Read only" controlState="readOnly" defaultValue="standard"><Options /></RadioGroup>
+      <RadioGroup {...args} label="Display only" controlState="displayOnly" value="standard"><Options /></RadioGroup>
+      <RadioGroup {...args} label="Error" valueState="error" valueStateMessage="Choose a delivery speed"><Options /></RadioGroup>
+      <RadioGroup {...args} label="Optional" isRequired={false}><Options /></RadioGroup>
+    </div>
+  ),
+};
+
+/** Windows High Contrast: Chromatic snapshots this story with forced colours active. */
+export const ForcedColors: Story = {
+  ...AllStates,
+  parameters: { wide: true, chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+};

@@ -1,6 +1,6 @@
 # @ozzyos/css
 
-The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers and buttons (`.oz-button`). No framework required.
+The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers, buttons (`.oz-button`), fields (`.oz-field`) and checkboxes and radios (`.oz-choice`). No framework required.
 
 ```sh
 npm i @ozzyos/css
@@ -51,3 +51,15 @@ import '@fontsource-variable/jetbrains-mono';
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
 
 MIT licence.
+
+Checkbox in plain HTML (radios add `.oz-choice--radio` and draw `<circle class="oz-choice__dot" cx="10" cy="10" r="4"/>`):
+
+```html
+<label class="oz-choice">
+  <input class="oz-choice__input" type="checkbox" name="terms">
+  <span class="oz-choice__control" aria-hidden="true">
+    <svg class="oz-choice__mark" viewBox="0 0 20 20"><path class="oz-choice__check" d="M5 10.5 8.5 14 15 6.5"/><path class="oz-choice__dash" d="M5 10h10"/></svg>
+  </span>
+  <span class="oz-choice__text"><span class="oz-choice__label">I accept the terms</span></span>
+</label>
+```

@@ -45,6 +45,16 @@ function StateIcon({ state }: { state: Exclude<ValueState, 'neutral'> }) {
   );
 }
 
+/** The temporary message below a field or group, with its value state icon. */
+export function ValueStateMessage({ id, state, children }: { id: string; state: Exclude<ValueState, 'neutral'>; children: ReactNode }) {
+  return (
+    <p id={id} className="oz-field__message">
+      <StateIcon state={state} />
+      <span>{children}</span>
+    </p>
+  );
+}
+
 type FieldBaseProps = FieldProps & {
   /** Multi-line: renders a textarea with this many visible rows. */
   rows?: number;
@@ -114,10 +124,9 @@ export function Field(props: FieldBaseProps) {
         <AriaTextArea ref={inputRef as Ref<HTMLTextAreaElement>} className="oz-field__input" placeholder={placeholder} rows={rows} />
       )}
       {showMessage && (
-        <p id={messageId} className="oz-field__message">
-          <StateIcon state={valueState as Exclude<ValueState, 'neutral'>} />
-          <span>{valueStateMessage}</span>
-        </p>
+        <ValueStateMessage id={messageId} state={valueState as Exclude<ValueState, 'neutral'>}>
+          {valueStateMessage}
+        </ValueStateMessage>
       )}
     </AriaTextField>
   );
