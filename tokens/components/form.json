@@ -1,0 +1,19 @@
+{
+  "form": {
+    "$description": "Form layout: one column of fields, sections and actions, plus the error summary. Fields keep field/* unchanged. Every value aliases an existing token.",
+    "max-width": { "$type": "dimension", "$value": "{size.container.sm}", "$description": "Widest a form gets. One column; fields fill it" },
+    "gap": {
+      "$type": "dimension",
+      "field": { "$value": "{space.5}", "$description": "Between fields, and between a section's legend and its first field" },
+      "section": { "$value": "{space.7}", "$description": "Between sections, and below the error summary" },
+      "actions": { "$value": "{space.3}", "$description": "Between buttons, in a row or stacked" }
+    },
+    "actions-margin": { "$type": "dimension", "$value": "{space.6}", "$description": "Above FormActions, after the last field" },
+    "summary": {
+      "border": { "$type": "color", "$value": "{field.value-state.error}", "$description": "The same colour as a field in error" },
+      "border-width": { "$type": "dimension", "$value": "{field.border-width.value-state}", "$description": "The same width as a field in error" },
+      "padding": { "$type": "dimension", "$value": "{space.5}" },
+      "radius": { "$type": "dimension", "$value": "{radius.md}", "$description": "Matches overlay.radius" }
+    }
+  }
+}

@@ -59,7 +59,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
   if (controlState === 'displayOnly') {
     const value = rest.value ?? rest.defaultValue;
     return (
-      <DisplayOnlyGroup label={label} selected={new Set(value == null ? [] : [value])} multiple={false} className={props.className}>
+      <DisplayOnlyGroup label={label} selected={new Set(value == null ? [] : [value])} multiple={false} className={props.className} name={rest.name}>
         {children}
       </DisplayOnlyGroup>
     );

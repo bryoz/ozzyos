@@ -9,6 +9,7 @@ import {
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
 } from 'react-aria-components';
+import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
 
 export type FieldProps = Omit<
@@ -67,14 +68,23 @@ export function Field(props: FieldBaseProps) {
     inputRef,
     label,
     description,
-    controlState = 'enabled',
-    valueState: requested = 'neutral',
-    valueStateMessage,
     placeholder,
     className,
     isRequired,
+    /* eslint-disable @typescript-eslint/no-unused-vars -- resolved with the form below */
+    controlState: ownControlState,
+    valueState: ownValueState,
+    valueStateMessage: ownMessage,
+    /* eslint-enable @typescript-eslint/no-unused-vars */
     ...rest
   } = props;
+  // Inside a Form: its control state and its errors (by name) apply too.
+  const { controlState, valueState: requested, valueStateMessage } = useFormField({
+    controlState: props.controlState ?? 'enabled',
+    valueState: props.valueState ?? 'neutral',
+    valueStateMessage: props.valueStateMessage,
+    name: rest.name,
+  });
   const messageId = useId();
 
   // Value states only combine with Enabled (UI element state rules); otherwise the field is neutral.
@@ -91,7 +101,7 @@ export function Field(props: FieldBaseProps) {
   if (controlState === 'displayOnly') {
     const value = rest.value ?? rest.defaultValue ?? '';
     return (
-      <div className={cls} data-control-state="display-only" data-value-state="neutral">
+      <div className={cls} data-control-state="display-only" data-value-state="neutral" data-field-name={rest.name}>
         <span className="oz-field__label">{label}</span>
         <p className="oz-field__value">{value}</p>
       </div>
@@ -104,6 +114,7 @@ export function Field(props: FieldBaseProps) {
       className={cls}
       data-control-state={kebab(controlState)}
       data-value-state={valueState}
+      data-field-name={rest.name}
       isDisabled={controlState === 'disabled'}
       isReadOnly={controlState === 'readOnly'}
       isRequired={isRequired}

@@ -20,10 +20,19 @@ for (const brand of brands()) {
     const names = { color: new Set(data.color.map((v) => v.name)), base: new Set(data.base.map((v) => v.name)), component: new Set(data.component.map((v) => v.name)) };
     assert.ok(data.component.some((v) => v.name === 'field/surface/read-only'));
     for (const v of data.component) {
-      if (v.type === 'COLOR') assert.equal(v.value.collection, 'color', `${v.name} must alias a semantic colour`);
+      if (v.type === 'COLOR') assert.ok(['color', 'component'].includes(v.value.collection), `${v.name} must alias a semantic or component colour`);
       if (v.value.alias) assert.ok(names[v.value.collection].has(v.value.alias), `${v.name} → ${v.value.alias} missing`);
       else assert.equal(typeof v.value.value, 'number');
     }
+  });
+
+  test(`figma/${brand}: form tokens alias Base, Color or other component tokens`, () => {
+    const data = figmaData(brand);
+    const byName = new Map(data.component.map((v) => [v.name, v]));
+    assert.deepEqual(byName.get('form/max-width').value, { alias: 'size/container/sm', collection: 'base' });
+    assert.deepEqual(byName.get('form/summary/border').value, { alias: 'field/value-state/error', collection: 'component' });
+    assert.deepEqual(byName.get('form/summary/border-width').value, { alias: 'field/border-width/value-state', collection: 'component' });
+    assert.deepEqual(byName.get('form/max-width').scopes, ['WIDTH_HEIGHT']);
   });
 
   test(`figma/${brand}: shadows become effect styles bound to Light and Dark colours`, () => {

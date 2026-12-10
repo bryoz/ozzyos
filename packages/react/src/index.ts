@@ -13,3 +13,5 @@ export { Switch } from './switch/index.js';
 export type { SwitchProps } from './switch/index.js';
 export { Select, SelectOption, SelectSection } from './select/index.js';
 export type { SelectProps, SelectOptionProps, SelectSectionProps, SelectPresentation } from './select/index.js';
+export { Form, FormSection, FormActions } from './form/index.js';
+export type { FormProps, FormSectionProps, FormActionsProps, FormErrors } from './form/index.js';

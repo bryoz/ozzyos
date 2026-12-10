@@ -90,3 +90,24 @@ Select in plain HTML is the native version: a real `<select>` styled as a field.
   </span>
 </div>
 ```
+
+Form in plain HTML:
+
+```html
+<form class="oz-form" novalidate>
+  <div class="oz-form-summary" tabindex="-1" role="group" aria-labelledby="summary-title">
+    <h2 class="oz-form-summary__title" id="summary-title">There’s a problem</h2>
+    <ul class="oz-form-summary__list"><li><a class="oz-form-summary__link" href="#email">Enter an email address</a></li></ul>
+  </div>
+  <fieldset class="oz-form-section">
+    <legend class="oz-form-section__legend">Contact details</legend>
+    <!-- fields -->
+  </fieldset>
+  <div class="oz-form-actions">
+    <button class="oz-button" type="submit">Continue</button>
+    <button class="oz-button oz-button--secondary" type="button">Back</button>
+  </div>
+</form>
+```
+
+Moving focus to the summary after a failed submit is up to your script.

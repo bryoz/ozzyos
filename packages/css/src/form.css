@@ -1,0 +1,137 @@
+/*
+ * .oz-form: one column of fields, sections and actions, at most form/max-width wide.
+ * Works on plain HTML and on @ozzyos/react <Form>, <FormSection> and <FormActions>:
+ *
+ *   <form class="oz-form">
+ *     <div class="oz-form-summary" tabindex="-1">…</div>          (after a failed submit)
+ *     <fieldset class="oz-form-section">
+ *       <legend class="oz-form-section__legend">Contact details</legend>
+ *       <p class="oz-form-section__description">…</p>
+ *       …fields (.oz-field)…
+ *     </fieldset>
+ *     <div class="oz-form-actions">…buttons, primary first…</div>
+ *   </form>
+ *
+ * Fields are form/gap/field apart; sections and the summary form/gap/section; actions sit
+ * form/actions-margin below the last field and stack full width on narrow screens, primary on top.
+ */
+@layer oz.components {
+  .oz-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-form-gap-field);
+    max-width: var(--oz-form-max-width);
+  }
+
+  /* Sections and the summary get the larger gap, on both sides. */
+  .oz-form > :where(.oz-form-section, .oz-form-summary) + *,
+  .oz-form > * + .oz-form-section {
+    margin-block-start: calc(var(--oz-form-gap-section) - var(--oz-form-gap-field));
+  }
+
+  .oz-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-form-gap-field);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Floated, so the legend takes part in the section's layout like any other child. */
+  .oz-form-section__legend {
+    float: inline-start;
+    width: 100%;
+    padding: 0;
+    color: var(--oz-fg-default);
+    font-family: var(--oz-text-heading-sm-family);
+    font-size: var(--oz-text-heading-sm-size);
+    font-weight: var(--oz-text-heading-sm-weight);
+    line-height: var(--oz-text-heading-sm-line-height);
+    letter-spacing: var(--oz-text-heading-sm-tracking);
+  }
+
+  .oz-form-section__description {
+    margin: calc(var(--oz-space-2) - var(--oz-form-gap-field)) 0 0;
+    color: var(--oz-field-description);
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+
+  .oz-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--oz-form-gap-actions);
+    margin-block-start: calc(var(--oz-form-actions-margin) - var(--oz-form-gap-field));
+  }
+
+  /* Narrow screens: stacked, full width, primary on top (it comes first). */
+  @media (width < 30rem) {
+    .oz-form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  /* Error summary: shown after a failed submit, and focused. */
+  .oz-form-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-space-3);
+    padding: var(--oz-form-summary-padding);
+    border: var(--oz-form-summary-border-width) solid var(--oz-form-summary-border);
+    border-radius: var(--oz-form-summary-radius);
+    background: var(--oz-surface-raised);
+  }
+
+  /* Focus is moved here by script, so show the ring on any focus, as on fields. */
+  .oz-form-summary:focus {
+    outline: 2px solid var(--oz-focus);
+    outline-offset: 2px;
+  }
+
+  .oz-form-summary__title {
+    margin: 0;
+    color: var(--oz-fg-default);
+    font-family: var(--oz-text-heading-sm-family);
+    font-size: var(--oz-text-heading-sm-size);
+    font-weight: var(--oz-text-heading-sm-weight);
+    line-height: var(--oz-text-heading-sm-line-height);
+    letter-spacing: var(--oz-text-heading-sm-tracking);
+  }
+
+  .oz-form-summary__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .oz-form-summary__link {
+    color: var(--oz-field-value-state-error);
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    line-height: var(--oz-text-body-md-line-height);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .oz-form-summary__link:hover { text-decoration-thickness: 2px; }
+
+  .oz-form-summary__link:focus-visible {
+    outline: 2px solid var(--oz-focus);
+    outline-offset: 2px;
+    border-radius: var(--oz-radius-sm);
+  }
+
+  @media (forced-colors: active) {
+    .oz-form-summary { border-color: CanvasText; }
+    .oz-form-summary__link { color: LinkText; }
+  }
+}

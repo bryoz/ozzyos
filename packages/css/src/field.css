@@ -86,7 +86,8 @@
   }
 
   /* Value states: 2px in the state colour, drawn inside (border + inset shadow) so nothing moves. */
-  .oz-field:where([data-value-state="error"]) { --oz-field-state-color: var(--oz-field-value-state-error); }
+  .oz-field:where([data-value-state="error"]),
+  .oz-choice-single:where([data-value-state="error"]) { --oz-field-state-color: var(--oz-field-value-state-error); }
 
   .oz-field:where([data-value-state="error"]) .oz-field__input {
     border-color: var(--oz-field-state-color);

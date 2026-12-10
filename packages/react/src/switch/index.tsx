@@ -1,6 +1,7 @@
 import { forwardRef, useId, type ReactNode } from 'react';
 import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from 'react-aria-components';
 import { ChoiceText, joinIds } from '../choice/choice.js';
+import { useFormField } from '../form/context.js';
 import { kebab, type ControlState } from '../states.js';
 
 type AriaOmit = 'children' | 'className' | 'style' | 'isDisabled' | 'isReadOnly';
@@ -23,14 +24,16 @@ export type SwitchProps = Omit<AriaSwitchProps, AriaOmit> & {
  * flip it back and explain nearby. Behaviour from React Aria Switch; styling from `.oz-switch`.
  */
 export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(props, ref) {
-  const { children, description, controlState = 'enabled', displayText = { on: 'On', off: 'Off' }, className, ...rest } = props;
+  const { children, description, controlState: ownControlState = 'enabled', displayText = { on: 'On', off: 'Off' }, className, ...rest } = props;
+  // Inside a Form: its control state applies too. A switch has no value states.
+  const { controlState } = useFormField({ controlState: ownControlState, valueState: 'neutral' });
   const labelId = useId();
   const descriptionId = useId();
 
   if (controlState === 'displayOnly') {
     const on = rest.isSelected ?? rest.defaultSelected ?? false;
     return (
-      <div className={['oz-field', className].filter(Boolean).join(' ')} data-control-state="display-only" data-value-state="neutral">
+      <div className={['oz-field', className].filter(Boolean).join(' ')} data-control-state="display-only" data-value-state="neutral" data-field-name={rest.name}>
         <span className="oz-field__label">{children}</span>
         <span className="oz-field__value">{on ? displayText.on : displayText.off}</span>
       </div>
@@ -43,6 +46,7 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(
       ref={ref}
       className={['oz-choice', 'oz-switch', className].filter(Boolean).join(' ')}
       data-control-state={kebab(controlState)}
+      data-field-name={rest.name}
       isDisabled={controlState === 'disabled' || undefined}
       isReadOnly={controlState === 'readOnly' || undefined}
       aria-labelledby={description != null ? joinIds(rest['aria-labelledby'], labelId) : rest['aria-labelledby']}
