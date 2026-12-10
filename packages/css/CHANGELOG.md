@@ -1,5 +1,16 @@
 # @ozzyos/css
 
+## 0.9.0
+
+### Minor Changes
+
+- ad11ae9: Add Switch: one setting, on or off, that takes effect straight away. New `switch/*` tokens (track size, thumb size, off thumb colour), `.oz-switch` in CSS (works on plain HTML with `role="switch"`), and `<Switch>` in React with enabled, disabled, read only and display only states.
+
+### Patch Changes
+
+- Updated dependencies [ad11ae9]
+  - @ozzyos/tokens@0.9.0
+
 ## 0.8.0
 
 ### Minor Changes
