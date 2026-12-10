@@ -3,6 +3,7 @@
 import { createContext, useId, type ReactNode } from 'react';
 import { Label, Text } from 'react-aria-components';
 import { ValueStateMessage } from '../field/field.js';
+import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
 
 export type ChoiceGroupProps = {
@@ -30,7 +31,10 @@ export const DisplayContext = createContext<ReadonlySet<string> | null>(null);
 /** Works out the props a React Aria group needs, and the parts every group renders. */
 export function useChoiceGroup<P extends ChoiceGroupProps & { 'aria-describedby'?: string }>(props: P) {
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars -- children render inside the group */
-  const { label, description, controlState = 'enabled', valueState: requested = 'neutral', valueStateMessage, orientation = 'vertical', isRequired, className, children, ...rest } = props;
+  const { label, description, controlState: ownControlState = 'enabled', valueState: ownValueState = 'neutral', valueStateMessage: ownMessage, orientation = 'vertical', isRequired, className, children, ...rest } = props;
+  // Inside a Form: its control state and its errors (by name) apply too.
+  const name = (rest as { name?: string }).name;
+  const { controlState, valueState: requested, valueStateMessage } = useFormField({ controlState: ownControlState, valueState: ownValueState, valueStateMessage: ownMessage, name });
   const messageId = useId();
   // Value states only combine with Enabled (UI element state rules); otherwise the group is neutral.
   const valueState = controlState === 'enabled' ? requested : 'neutral';
@@ -41,6 +45,7 @@ export function useChoiceGroup<P extends ChoiceGroupProps & { 'aria-describedby'
     'data-control-state': kebab(controlState),
     'data-value-state': valueState,
     'data-orientation': orientation,
+    'data-field-name': name,
   };
 
   const ariaProps = {
@@ -74,10 +79,10 @@ export function useChoiceGroup<P extends ChoiceGroupProps & { 'aria-describedby'
 }
 
 /** Display only: legend and the selected labels as text. No controls. */
-export function DisplayOnlyGroup({ label, selected, multiple, children, className }: { label: ReactNode; selected: ReadonlySet<string>; multiple: boolean; children: ReactNode; className?: string }) {
+export function DisplayOnlyGroup({ label, selected, multiple, children, className, name }: { label: ReactNode; selected: ReadonlySet<string>; multiple: boolean; children: ReactNode; className?: string; name?: string }) {
   const List = multiple ? 'ul' : 'div';
   return (
-    <div className={['oz-field', 'oz-choice-group', className].filter(Boolean).join(' ')} data-control-state="display-only" data-value-state="neutral">
+    <div className={['oz-field', 'oz-choice-group', className].filter(Boolean).join(' ')} data-control-state="display-only" data-value-state="neutral" data-field-name={name}>
       <span className="oz-field__label">{label}</span>
       <List className="oz-field__value oz-choice-group__values">
         <DisplayContext.Provider value={selected}>{children}</DisplayContext.Provider>

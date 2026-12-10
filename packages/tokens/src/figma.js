@@ -45,10 +45,16 @@ const components = Object.assign(
 const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
 
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
+const PARTS = {
+  FLOAT: ['min-height', 'max-width', 'size', 'width', 'height', 'thumb-size', 'radius', 'border-width'],
+  COLOR: ['surface', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state'],
+};
 const componentScopes = (name, type) => {
-  const part = name.split('.')[1];
+  // The part nearest the end that names what it styles: field.border.regular → border, form.summary.radius → radius.
+  const parts = name.split('.').slice(1);
+  const part = [...parts].reverse().find((p) => PARTS[type].includes(p)) ?? parts[0];
   if (type === 'FLOAT') {
-    if (['min-height', 'size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
+    if (['min-height', 'max-width', 'size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
     if (part === 'radius') return ['CORNER_RADIUS'];
     if (part === 'border-width') return ['STROKE_FLOAT'];
     return ['GAP'];
@@ -140,9 +146,9 @@ export function figmaData(brand) {
       .filter(([k]) => k.startsWith('font.weight.'))
       .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: t.$value })),
   ];
-  // Base dimensions: the space and radius scales (px), for component tokens to alias.
+  // Base dimensions: the space and radius scales and container widths (px), for component tokens to alias.
   const baseDimension = Object.entries(dimension)
-    .filter(([k]) => k.startsWith('space.') || k.startsWith('radius.'))
+    .filter(([k]) => k.startsWith('space.') || k.startsWith('radius.') || k.startsWith('size.container.'))
     .map(([k, t]) => ({ name: k.replace(/\./g, '/'), css: css(k), type: 'FLOAT', value: px(t.$value), description: t.$description ?? '' }));
   const sizeByPx = Object.fromEntries(baseType.filter((v) => v.name.startsWith('font/size/')).map((v) => [v.value, v.name]));
 
@@ -217,12 +223,13 @@ export function figmaData(brand) {
     if (ref?.startsWith('brand.') && base[ref]) ref = refOf(base[ref].$value); // brand.radius.control → radius.md; brand.primary stays a Color variable
     let value;
     if (type === 'COLOR') {
-      if (!ref || !colorNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component colour must reference a semantic colour: ${k} = ${t.$value}`);
-      value = { alias: ref.replace(/\./g, '/'), collection: 'color' };
+      if (ref && components[ref]?.$type === 'color') value = { alias: ref.replace(/\./g, '/'), collection: 'component' };
+      else if (!ref || !colorNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component colour must reference a semantic colour or a component colour: ${k} = ${t.$value}`);
+      else value = { alias: ref.replace(/\./g, '/'), collection: 'color' };
     } else if (ref && components[ref]) {
       value = { alias: ref.replace(/\./g, '/'), collection: 'component' };
     } else if (ref) {
-      if (!dimension[ref]) throw new Error(`Component dimension must reference space or radius: ${k} = ${t.$value}`);
+      if (!dimension[ref]) throw new Error(`Component dimension must reference space, radius or size.container: ${k} = ${t.$value}`);
       value = { alias: ref.replace(/\./g, '/'), collection: 'base' };
     } else value = { value: px(t.$value) };
     return { name: k.replace(/\./g, '/'), css: css(k), type, scopes: componentScopes(k, type), description: t.$description ?? '', value };

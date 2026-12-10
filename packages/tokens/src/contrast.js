@@ -60,6 +60,9 @@ const PAIRS = [
   ['choice.mark.read-only', 'field.surface.read-only', 3],
   // Switch: the off thumb on its track; on uses the choice pairs above.
   ['switch.thumb.off', 'field.surface.enabled', 3],
+  // Form: the error summary's border is a UI boundary on any surface a form sits on.
+  ['form.summary.border', 'surface.bg', 3],
+  ['form.summary.border', 'surface.raised', 3],
   // Overlay and option (Select's list; Dialog, Menu and ComboBox later). Option text reuses field.text.enabled.
   ['field.text.enabled', 'overlay.surface', 4.5],
   ['field.text.enabled', 'option.surface.hovered over overlay.surface', 4.5],

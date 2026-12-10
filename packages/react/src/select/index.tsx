@@ -22,6 +22,7 @@ import {
 } from 'react-aria-components';
 import { joinIds } from '../choice/choice.js';
 import { ValueStateMessage } from '../field/field.js';
+import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
 
 /** `auto` (default): the native picker on touch devices, our list everywhere else. */
@@ -160,9 +161,9 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
   const {
     label,
     description,
-    controlState = 'enabled',
-    valueState: requested = 'neutral',
-    valueStateMessage,
+    controlState: ownControlState = 'enabled',
+    valueState: ownValueState = 'neutral',
+    valueStateMessage: ownMessage,
     placeholder,
     isRequired,
     value: controlled,
@@ -177,6 +178,8 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
     'aria-describedby': describedBy,
   } = props;
   const presentation = usePresentation(requestedPresentation);
+  // Inside a Form: its control state and its errors (by name) apply too.
+  const { controlState, valueState: requested, valueStateMessage } = useFormField({ controlState: ownControlState, valueState: ownValueState, valueStateMessage: ownMessage, name });
   const generatedId = useId();
   const id = idProp ?? generatedId;
   const descriptionId = useId();
@@ -211,7 +214,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
 
   if (controlState === 'displayOnly') {
     return (
-      <div className={cls} data-control-state="display-only" data-value-state="neutral">
+      <div className={cls} data-control-state="display-only" data-value-state="neutral" data-field-name={name}>
         <span className="oz-field__label">{label}</span>
         <p className="oz-field__value">{shownValue}</p>
       </div>
@@ -223,7 +226,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
   // an <input>, so the option's text renders on the server too.
   if (controlState === 'readOnly') {
     return (
-      <div className={cls} data-control-state="read-only" data-value-state="neutral">
+      <div className={cls} data-control-state="read-only" data-value-state="neutral" data-field-name={name}>
         <span id={labelId} className="oz-field__label">
           {labelContent}
         </span>
@@ -251,7 +254,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
 
   if (presentation === 'native') {
     return (
-      <div className={cls} data-presentation="native" data-control-state={kebab(controlState)} data-value-state={valueState}>
+      <div className={cls} data-presentation="native" data-control-state={kebab(controlState)} data-value-state={valueState} data-field-name={name}>
         <label className="oz-field__label" htmlFor={id}>
           {labelContent}
         </label>
@@ -298,6 +301,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
       data-presentation="custom"
       data-control-state={kebab(controlState)}
       data-value-state={valueState}
+      data-field-name={name}
       value={value}
       onChange={(key) => change(key == null ? null : String(key))}
       name={name}

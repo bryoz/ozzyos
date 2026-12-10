@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components';
 import { ValueStateMessage } from '../field/field.js';
 import { ChoiceControl, ChoiceText, DisplayContext, DisplayOnlyGroup, joinIds, useChoiceGroup, type ChoiceGroupProps } from '../choice/choice.js';
+import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
 
 type AriaOmit = 'children' | 'className' | 'style' | 'isDisabled' | 'isReadOnly' | 'isInvalid' | 'validationBehavior' | 'validate';
@@ -35,8 +36,13 @@ export type CheckboxProps = Omit<AriaCheckboxProps, AriaOmit> & {
  * `isIndeterminate` is only for a "select all" parent that controls a list of checkboxes.
  */
 export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Checkbox(props, ref) {
-  const { children, description, controlState = 'enabled', valueState: requested = 'neutral', valueStateMessage, className, ...rest } = props;
+  const { children, description, controlState: ownControlState = 'enabled', valueState: ownValueState = 'neutral', valueStateMessage: ownMessage, className, ...rest } = props;
   const inGroup = useContext(CheckboxGroupStateContext) != null;
+  // Standalone inside a Form: its control state and its errors (by name) apply. Display only has no
+  // text form for a lone checkbox, so it reads as Read only. In a group, the group takes the form's state.
+  const resolved = useFormField({ controlState: ownControlState as ControlState, valueState: ownValueState, valueStateMessage: ownMessage, name: inGroup ? undefined : rest.name });
+  const controlState = inGroup ? ownControlState : resolved.controlState === 'displayOnly' ? 'readOnly' : resolved.controlState;
+  const { valueState: requested, valueStateMessage } = resolved;
   const display = useContext(DisplayContext);
   const descriptionId = useId();
   const labelId = useId();
@@ -69,7 +75,7 @@ export const Checkbox = forwardRef<HTMLLabelElement, CheckboxProps>(function Che
 
   if (inGroup) return checkbox;
   return (
-    <div className={['oz-choice-single', className].filter(Boolean).join(' ')} data-value-state={valueState}>
+    <div className={['oz-choice-single', className].filter(Boolean).join(' ')} data-value-state={valueState} data-field-name={rest.name}>
       {checkbox}
       {showMessage && (
         <ValueStateMessage id={messageId} state={valueState as Exclude<ValueState, 'neutral'>}>
@@ -94,7 +100,7 @@ export const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(func
   if (controlState === 'displayOnly') {
     const selected = new Set(rest.value ?? rest.defaultValue ?? []);
     return (
-      <DisplayOnlyGroup label={label} selected={selected} multiple className={props.className}>
+      <DisplayOnlyGroup label={label} selected={selected} multiple className={props.className} name={rest.name}>
         {children}
       </DisplayOnlyGroup>
     );

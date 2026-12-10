@@ -36,6 +36,30 @@ Components:
 - `Switch`: one setting that takes effect straight away. A label naming the setting as children, an optional `description`, `isSelected`/`defaultSelected`/`onChange`, and `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`). No value states and no group: if the choice is saved on submit, use a `Checkbox`. Display only shows "On" or "Off" (change with `displayText`).
 - `Select` with `SelectOption` (and `SelectSection` for groups): one choice from 5 to 15 options (2 to 4: `RadioGroup`). The same field props as `TextField`, plus `value`/`defaultValue`/`onChange` (the option's `id`, or `null`), `name` and `placeholder` (only when there's no safe default). Options are plain text. `presentation`: `auto` (default) opens the phone's own picker when the main input is touch, `(hover: none) and (pointer: coarse)`, and our list otherwise; `native` and `custom` force one. The server renders our list; touch devices switch after hydration. An optional Select should offer a "No preference" option. Read only shows the value in a read-only field that never opens; display only shows it as text.
 
+- `Form`: a thin wrapper on React Aria `Form` that keeps no values; use your own state or React Hook Form. One column, at most `form/max-width` (40rem).
+  - `controlState` applies to every field inside, to switch a whole form between edit (`enabled`) and view (`displayOnly`). A field can be more restrictive than its form, never less. A lone `Checkbox` has no text form, so it shows as read only.
+  - `errors`: messages by field `name` (`{ email: 'Enter an email address' }`). That field shows the error state and message. Errors only show on enabled fields; a field's own `valueState` still works.
+  - On a submit that ends with errors, focus moves to the error summary, or to the first field in error in page order. It never moves on blur or while typing. Errors that arrive later (from a server) still move focus, unless the person has started typing.
+  - `errorSummary`: "There’s a problem" (change with `errorSummaryTitle`) above the form after a failed submit, one link per error in page order. Recommended for forms with more than one section or more than five fields.
+- `FormSection`: a fieldset with a `legend` and an optional `description` (linked with `aria-describedby`).
+- `FormActions`: the buttons, primary first. Below 30rem they stack full width, primary on top.
+
+```tsx
+const [errors, setErrors] = useState<FormErrors>({});
+
+<Form errors={errors} errorSummary onSubmit={(e) => { e.preventDefault(); setErrors(validate(new FormData(e.currentTarget))); }}>
+  <FormSection legend="Contact details">
+    <TextField label="Email address" name="email" type="email" isRequired />
+  </FormSection>
+  <FormActions>
+    <Button type="submit">Continue</Button>
+    <Button variant="secondary">Back</Button>
+  </FormActions>
+</Form>
+```
+
+With React Hook Form, pass its errors through and let the Form move focus: `useForm({ shouldFocusError: false })`, then `errors={Object.fromEntries(Object.entries(formState.errors).map(([name, e]) => [name, e?.message]))}`. Register each field with `name` so the Form can find it.
+
 ```tsx
 <Select label="Delivery speed" isRequired defaultValue="standard" onChange={setSpeed}>
   <SelectOption id="economy">Economy</SelectOption>
