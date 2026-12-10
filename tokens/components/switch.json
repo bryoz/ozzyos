@@ -1,0 +1,12 @@
+{
+  "switch": {
+    "$description": "Switch component tokens. On colours and border width come from choice/*; the off track, disabled, read only, focus and text from field/*.",
+    "width": { "$type": "dimension", "$value": "2.75rem", "$description": "44px track. Sits in a 44px row: the whole row is the target" },
+    "height": { "$type": "dimension", "$value": "1.5rem", "$description": "24px track, fully round" },
+    "thumb-size": { "$type": "dimension", "$value": "1rem", "$description": "16px thumb, 4px from the track's outer edge" },
+    "thumb": {
+      "$type": "color",
+      "off": { "$value": "{border.strong}", "$description": "Off thumb. The same colour as field.border.regular, so it meets 3:1 on the track" }
+    }
+  }
+}

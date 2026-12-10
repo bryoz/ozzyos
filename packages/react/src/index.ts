@@ -9,3 +9,5 @@ export { Checkbox, CheckboxGroup } from './checkbox/index.js';
 export type { CheckboxProps, CheckboxGroupProps } from './checkbox/index.js';
 export { Radio, RadioGroup } from './radio/index.js';
 export type { RadioProps, RadioGroupProps } from './radio/index.js';
+export { Switch } from './switch/index.js';
+export type { SwitchProps } from './switch/index.js';

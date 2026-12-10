@@ -58,6 +58,8 @@ const PAIRS = [
   ['choice.mark.selected', 'choice.surface.selected', 3],
   ['choice.mark.selected', 'choice.surface.selected-hovered', 3],
   ['choice.mark.read-only', 'field.surface.read-only', 3],
+  // Switch: the off thumb on its track; on uses the choice pairs above.
+  ['switch.thumb.off', 'field.surface.enabled', 3],
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],

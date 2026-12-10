@@ -48,7 +48,7 @@ const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
 const componentScopes = (name, type) => {
   const part = name.split('.')[1];
   if (type === 'FLOAT') {
-    if (part === 'min-height' || part === 'size') return ['WIDTH_HEIGHT'];
+    if (['min-height', 'size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
     if (part === 'radius') return ['CORNER_RADIUS'];
     if (part === 'border-width') return ['STROKE_FLOAT'];
     return ['GAP'];
@@ -56,6 +56,7 @@ const componentScopes = (name, type) => {
   // A selected choice control uses its surface colour for the border too.
   if (part === 'surface') return name.startsWith('choice.') ? ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'] : ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'mark') return ['STROKE_COLOR', 'SHAPE_FILL'];
+  if (part === 'thumb') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
   if (part === 'value-state') return ['STROKE_COLOR', 'TEXT_FILL', 'SHAPE_FILL'];
   return ['TEXT_FILL'];

@@ -1,6 +1,6 @@
 # @ozzyos/css
 
-The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers, buttons (`.oz-button`), fields (`.oz-field`) and checkboxes and radios (`.oz-choice`). No framework required.
+The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers, buttons (`.oz-button`), fields (`.oz-field`) checkboxes and radios (`.oz-choice`) and switches (`.oz-switch`). No framework required.
 
 ```sh
 npm i @ozzyos/css
@@ -61,5 +61,17 @@ Checkbox in plain HTML (radios add `.oz-choice--radio` and draw `<circle class="
     <svg class="oz-choice__mark" viewBox="0 0 20 20"><path class="oz-choice__check" d="M5 10.5 8.5 14 15 6.5"/><path class="oz-choice__dash" d="M5 10h10"/></svg>
   </span>
   <span class="oz-choice__text"><span class="oz-choice__label">I accept the terms</span></span>
+</label>
+```
+
+Switch in plain HTML:
+
+```html
+<label class="oz-choice oz-switch">
+  <input class="oz-choice__input" type="checkbox" role="switch" name="emails">
+  <span class="oz-switch__track" aria-hidden="true">
+    <span class="oz-switch__thumb"><svg class="oz-switch__check" viewBox="0 0 16 16"><path d="M4.5 8 7 10.5 11.5 5.5"/></svg></span>
+  </span>
+  <span class="oz-choice__text"><span class="oz-choice__label">Email notifications</span></span>
 </label>
 ```
