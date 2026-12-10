@@ -33,6 +33,7 @@ Components:
 - `TextArea`: the same props as `TextField`, plus `rows` (default 3, minimum 2). Drag to resize vertically while editable. State a length limit in `description` and check it on submit.
 - `CheckboxGroup` with `Checkbox` options, and `RadioGroup` with `Radio` options: the same group props as `TextField` (`label` is the legend), plus `orientation` (`vertical` default, `horizontal` for two or three short options). The group owns the value state message. Options take `value`, a label as children, an optional `description`, and `controlState="disabled"` to disable one option. Display only shows the selected labels as text.
 - `Checkbox` on its own is a single yes/no (accept terms) with its own `valueState` and `valueStateMessage`. `isIndeterminate` is only for a "select all" parent.
+- `Switch`: one setting that takes effect straight away. A label naming the setting as children, an optional `description`, `isSelected`/`defaultSelected`/`onChange`, and `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`). No value states and no group: if the choice is saved on submit, use a `Checkbox`. Display only shows "On" or "Off" (change with `displayText`).
 
 ```tsx
 <TextField

@@ -1,0 +1,129 @@
+/*
+ * .oz-switch: one setting, on or off, that takes effect straight away. The row layout and text
+ * come from .oz-choice. Works on @ozzyos/react <Switch> and on plain HTML:
+ *
+ *   <label class="oz-choice oz-switch">
+ *     <input class="oz-choice__input" type="checkbox" role="switch">
+ *     <span class="oz-switch__track" aria-hidden="true">
+ *       <span class="oz-switch__thumb">
+ *         <svg class="oz-switch__check" viewBox="0 0 16 16"><path d="M4.5 8 7 10.5 11.5 5.5"/></svg>
+ *       </span>
+ *     </span>
+ *     <span class="oz-choice__text"><span class="oz-choice__label">Email notifications</span></span>
+ *   </label>
+ *
+ * On is shown three ways: the thumb moves right, the track fills, the thumb shows a check.
+ * States: [data-selected] / input:checked, [data-hovered] / :hover, [data-focus-visible] /
+ * input:focus-visible, [data-disabled] / input:disabled, [data-readonly]. No value states.
+ */
+@layer oz.components {
+  .oz-switch__track {
+    --oz-switch-inset: calc((var(--oz-switch-height) - var(--oz-switch-thumb-size)) / 2 - var(--oz-choice-border-width));
+
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--oz-switch-width);
+    height: var(--oz-switch-height);
+    margin-block-start: calc((var(--oz-choice-line) - var(--oz-switch-height)) / 2);
+    border: var(--oz-choice-border-width) solid var(--oz-field-border-regular);
+    border-radius: var(--oz-radius-full);
+    background: var(--oz-field-surface-enabled);
+    color: var(--oz-choice-surface-selected);
+    transition: background-color var(--oz-motion-duration-fast) ease, border-color var(--oz-motion-duration-fast) ease;
+  }
+
+  .oz-switch__thumb {
+    position: absolute;
+    top: var(--oz-switch-inset);
+    left: var(--oz-switch-inset);
+    display: grid;
+    width: var(--oz-switch-thumb-size);
+    height: var(--oz-switch-thumb-size);
+    border-radius: 50%;
+    background: var(--oz-switch-thumb-off);
+    transition: transform 150ms ease, background-color var(--oz-motion-duration-fast) ease;
+  }
+
+  .oz-switch__check {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    visibility: hidden;
+  }
+
+  /* Visual state: hovered. */
+  .oz-switch:where(:hover, [data-hovered]) .oz-switch__track { border-color: var(--oz-field-border-hovered); }
+  .oz-switch:where(:hover, [data-hovered]) .oz-switch__thumb { background: var(--oz-field-border-hovered); }
+
+  /* On: thumb right, track filled, check showing. */
+  .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)) .oz-switch__track {
+    border-color: var(--oz-choice-surface-selected);
+    background: var(--oz-choice-surface-selected);
+  }
+
+  .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)) .oz-switch__thumb {
+    background: var(--oz-choice-mark-selected);
+    transform: translateX(calc(var(--oz-switch-width) - var(--oz-switch-height)));
+  }
+  .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)) .oz-switch__check { visibility: visible; }
+
+  .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)):where(:hover, [data-hovered]) .oz-switch__track {
+    border-color: var(--oz-choice-surface-selected-hovered);
+    background: var(--oz-choice-surface-selected-hovered);
+    color: var(--oz-choice-surface-selected-hovered);
+  }
+
+  .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)):where(:hover, [data-hovered]) .oz-switch__thumb {
+    background: var(--oz-choice-mark-selected);
+  }
+
+  /* Focused: keyboard only, as on Button and Checkbox. */
+  .oz-switch:where([data-focus-visible], :has(> .oz-choice__input:focus-visible)) .oz-switch__track {
+    outline: 2px solid var(--oz-field-focused);
+    outline-offset: 2px;
+  }
+
+  /* Control state: read only. Neutral track, default-colour thumb. */
+  .oz-switch:where([data-readonly]) .oz-switch__track,
+  .oz-switch:where([data-readonly]):where(:hover, [data-hovered], [data-selected]) .oz-switch__track {
+    border-color: var(--oz-field-border-regular);
+    background: var(--oz-field-surface-read-only);
+    color: var(--oz-field-surface-read-only);
+  }
+
+  .oz-switch:where([data-readonly]) .oz-switch__thumb,
+  .oz-switch:where([data-readonly]):where(:hover, [data-hovered], [data-selected]) .oz-switch__thumb {
+    background: var(--oz-choice-mark-read-only);
+  }
+
+  /* Control state: disabled. */
+  .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-switch__track,
+  .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)):where(:hover, [data-hovered], [data-selected], :has(> .oz-choice__input:checked)) .oz-switch__track {
+    border-color: var(--oz-field-border-disabled);
+    background: var(--oz-field-surface-disabled);
+    color: var(--oz-field-surface-disabled);
+  }
+
+  .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-switch__thumb,
+  .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)):where(:hover, [data-hovered], [data-selected], :has(> .oz-choice__input:checked)) .oz-switch__thumb {
+    background: var(--oz-field-text-disabled);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oz-switch__track, .oz-switch__thumb { transition: none; }
+  }
+
+  @media (forced-colors: active) {
+    .oz-switch__track { border-color: ButtonText; background: Canvas; }
+    .oz-switch__thumb { background: ButtonText; }
+    .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)) .oz-switch__track { border-color: Highlight; background: Highlight; color: Highlight; }
+    .oz-switch:where([data-selected], :has(> .oz-choice__input:checked)) .oz-switch__thumb { background: HighlightText; }
+    .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-switch__track { border-color: GrayText; }
+    .oz-switch:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-switch__thumb { background: GrayText; }
+  }
+}

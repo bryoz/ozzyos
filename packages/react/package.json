@@ -46,6 +46,10 @@
       "types": "./dist/radio/index.d.ts",
       "import": "./dist/radio/index.js"
     },
+    "./switch": {
+      "types": "./dist/switch/index.d.ts",
+      "import": "./dist/switch/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
