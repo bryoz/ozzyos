@@ -81,6 +81,17 @@ export const KeyboardFocus: Story = {
 /** Every state in every brand and mode, for visual review. */
 export const AllStates: Story = {
   parameters: { wide: true, chromatic: { modes: allModes } },
+  // The mark covers the whole box, border included. The reset's svg max-width once squeezed it to
+  // the box's content width, drawing the tick or dot off-centre.
+  play: async ({ canvasElement }) => {
+    const marks = canvasElement.querySelectorAll<SVGElement>('.oz-choice__mark');
+    await expect(marks.length).toBeGreaterThan(0);
+    for (const mark of marks) {
+      const m = mark.getBoundingClientRect();
+      const box = mark.parentElement!.getBoundingClientRect();
+      await expect([m.left, m.top, m.width, m.height]).toEqual([box.left, box.top, box.width, box.height]);
+    }
+  },
   render: (args) => (
     <div style={grid}>
       <RadioGroup {...args} label="Enabled" defaultValue="standard"><Options /></RadioGroup>

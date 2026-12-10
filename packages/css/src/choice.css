@@ -85,6 +85,7 @@
     inset: calc(-1 * var(--oz-choice-border-width));
     width: var(--oz-choice-size);
     height: var(--oz-choice-size);
+    max-width: none; /* Wider than the box's content: undo the reset's svg max-width: 100%. */
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
