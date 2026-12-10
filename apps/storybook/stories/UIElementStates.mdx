@@ -18,11 +18,15 @@ OzzyOS describes every component's state with the model from the SAP Fiori Desig
 | State | Visible | Focusable | Editable | Use when |
 |---|---|---|---|---|
 | Enabled | Yes | Yes | Yes | The default. Also keep an element enabled when users wouldn't know how to enable it, and explain with a message if it's used wrongly. |
-| Disabled | Yes | No | No | It can't be used right now and it's obvious how to enable it. Not when its value counts on submit: use Read only. |
+| Disabled | Yes | No | No | It can't be used right now and it's obvious how to enable it. Not when its value counts on submit: use Read only. The whole element dims, description included. |
 | Hidden | No | No | No | It can never be used (no permission) or isn't available in this mode. Don't render it. |
 | Read only | Yes | Yes | No | Edit mode, the value can't change right now, but it must stay readable and counts on submit. |
 | Display only | Yes | No | No | Display mode, or a value that is never editable (a generated ID). Shown as text, in full. |
 | Value help only | Yes | Yes | Via a dialog | Values must be picked from a value help. Not used by TextField. |
+
+### Explaining a disabled element
+
+Disable an element only when it's obvious how to enable it, usually because the control that enables it sits right next to it (a checkbox above a field it turns on). Don't put the reason in the disabled element's description: the whole element dims, a disabled input can't be focused, and screen reader users tabbing through the form never hear its description. If the reason isn't obvious without a note, keep the element enabled and show a value state message when it's used wrongly, or explain in visible text outside the element.
 
 ## Value states
 

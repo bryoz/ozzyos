@@ -34,7 +34,20 @@ export default {
   initialGlobals: { brand: 'ozzy', theme: 'light' },
   parameters: {
     // Fail story tests on any axe violation (runs in a real browser, so colour contrast is checked).
-    a11y: { test: 'error' },
+    a11y: {
+      test: 'error',
+      config: {
+        rules: [
+          {
+            // WCAG 1.4.3 exempts text that is part of an inactive user interface component. axe applies that
+            // to the label of a disabled input but not to its description (linked by aria-describedby), so
+            // disabled field descriptions are left out of this one rule. Every other rule still checks them.
+            id: 'color-contrast',
+            selector: '*:not(.oz-field[data-control-state="disabled"] .oz-field__description)',
+          },
+        ],
+      },
+    },
     backgrounds: { disable: true },
     controls: { expanded: true },
     // Keep the default Chromatic matrix small to stay inside the free snapshot budget.
