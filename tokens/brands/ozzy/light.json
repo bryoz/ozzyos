@@ -126,5 +126,28 @@
     "on-info": {
       "$value": "{color.stone.98}"
     }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Same geometry in both modes; only the colours change, so Figma can bind them to Light and Dark variables.",
+    "overlay": {
+      "$value": [
+        {
+          "color": "rgba(13, 21, 28, 0.14)",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(13, 21, 28, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Anything that floats above the page: Select's list now, Dialog and Menu later. Stronger in dark mode so it still reads on dark surfaces."
+    }
   }
 }
