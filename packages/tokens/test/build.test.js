@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { contrast, over } from '../src/contrast.js';
+import { contrast, over, shadowProblems } from '../src/contrast.js';
 
 const read = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
 
@@ -123,4 +123,19 @@ test('display and heading sizes are fluid and stay in rem', () => {
   for (const name of ['display-lg', 'display-md', 'heading-lg', 'heading-md', 'heading-sm']) {
     assert.match(String(t[name].size), /^clamp\([\d.]+rem, [\d.]+rem \+ [\d.]+vw, [\d.]+rem\)$/, name);
   }
+});
+
+test('shadow tokens are a CSS box-shadow list, stronger in dark mode', () => {
+  const light = read('css/themes/ozzy-light.css').match(/--oz-shadow-overlay: ([^;]+);/)[1];
+  const dark = read('css/themes/ozzy-dark.css').match(/--oz-shadow-overlay: ([^;]+);/)[1];
+  assert.match(light, /^0px 4px 16px 0px rgba\([^)]+\), 0px 1px 3px 0px rgba\([^)]+\)$/);
+  const alpha = (s) => Number(s.match(/rgba\([^)]*, ([\d.]+)\)/)[1]);
+  assert.ok(alpha(dark) > alpha(light));
+  assert.match(read('css/themes/ozzy-light.css'), /--oz-overlay-shadow: 0px 4px 16px/);
+});
+
+test('shadowProblems flags a layer it cannot paint', () => {
+  assert.deepEqual(shadowProblems(JSON.parse(read('json/ozzy-dark.json'))), []);
+  const bad = { shadow: { overlay: [{ color: 'blue', offsetX: '0px', offsetY: '4', blur: '16px' }] } };
+  assert.deepEqual(shadowProblems(bad), ['shadow.overlay[0]: colour blue', 'shadow.overlay[0]: offsetY 4']);
 });

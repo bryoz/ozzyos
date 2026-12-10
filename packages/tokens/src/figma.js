@@ -172,10 +172,46 @@ export function figmaData(brand) {
       };
     });
 
+  // Shadows: Figma variables can't hold a shadow, so each becomes an effect style. Every layer's
+  // colour is a Color variable (Light and Dark), so the style follows the mode. Geometry must
+  // therefore be the same in both modes.
+  const shadowColors = [];
+  const effects = Object.entries(light)
+    .filter(([, t]) => t.$type === 'shadow' || Array.isArray(t.$value))
+    .map(([k, t]) => {
+      const layers = [].concat(t.$value);
+      const darkLayers = [].concat(dark[k].$value);
+      const geometry = (l) => [l.offsetX, l.offsetY, l.blur, l.spread ?? '0px'].join(' ');
+      if (layers.length !== darkLayers.length || layers.some((l, i) => geometry(l) !== geometry(darkLayers[i])))
+        throw new Error(`${k}: Light and Dark must share offsets, blur and spread; only colours may differ`);
+      return {
+        name: k.replace(/\./g, '/'),
+        css: css(k),
+        description: t.$description ?? '',
+        layers: layers.map((l, i) => {
+          const variable = `${k.replace(/\./g, '/')}/${i + 1}`;
+          shadowColors.push({
+            name: variable,
+            css: css(k),
+            scopes: ['EFFECT_COLOR'],
+            description: `Colour of layer ${i + 1} of the ${k.replace(/\./g, '/')} effect style`,
+            values: { Light: colorValue(l.color), Dark: colorValue(darkLayers[i].color) },
+          });
+          return { variable, x: px(l.offsetX), y: px(l.offsetY), blur: px(l.blur), spread: px(l.spread ?? '0px') };
+        }),
+      };
+    });
+
   // Component tokens: one mode. Colours alias Color variables (so they follow Light and Dark);
-  // dimensions alias Base, or hold a px value.
+  // dimensions alias Base or another component token, or hold a px value. Shadows are effect styles.
   const colorNames = new Set(semantic.map((v) => v.name));
-  const component = Object.entries(components).map(([k, t]) => {
+  const effectNames = new Set(effects.map((e) => e.name));
+  const component = Object.entries(components).filter(([k, t]) => {
+    if (t.$type !== 'shadow') return true;
+    const ref = refOf(t.$value);
+    if (!ref || !effectNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component shadow must reference a shadow token: ${k} = ${t.$value}`);
+    return false;
+  }).map(([k, t]) => {
     const type = t.$type === 'color' ? 'COLOR' : 'FLOAT';
     let ref = refOf(t.$value);
     if (ref?.startsWith('brand.') && base[ref]) ref = refOf(base[ref].$value); // brand.radius.control → radius.md; brand.primary stays a Color variable
@@ -183,6 +219,8 @@ export function figmaData(brand) {
     if (type === 'COLOR') {
       if (!ref || !colorNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component colour must reference a semantic colour: ${k} = ${t.$value}`);
       value = { alias: ref.replace(/\./g, '/'), collection: 'color' };
+    } else if (ref && components[ref]) {
+      value = { alias: ref.replace(/\./g, '/'), collection: 'component' };
     } else if (ref) {
       if (!dimension[ref]) throw new Error(`Component dimension must reference space or radius: ${k} = ${t.$value}`);
       value = { alias: ref.replace(/\./g, '/'), collection: 'base' };
@@ -199,8 +237,9 @@ export function figmaData(brand) {
       component: 'Component',
     },
     base: [...baseColors, ...baseType, ...baseDimension],
-    color: semantic,
+    color: [...semantic, ...shadowColors],
     component,
+    effects,
     styles,
   };
 }
@@ -214,6 +253,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const data = figmaData(brand);
     writeFileSync(path.join(out, `${brand}.json`), JSON.stringify(data, null, 2) + '\n');
     writeFileSync(path.join(out, `${brand}.sync.js`), `const DATA = ${JSON.stringify(data)};\n${sync}`);
-    console.log(`figma/${brand}: ${data.base.length} base, ${data.color.length} colour, ${data.component.length} component, ${data.styles.length} text styles`);
+    console.log(`figma/${brand}: ${data.base.length} base, ${data.color.length} colour, ${data.component.length} component, ${data.effects.length} effect, ${data.styles.length} text styles`);
   }
 }

@@ -60,6 +60,11 @@ const PAIRS = [
   ['choice.mark.read-only', 'field.surface.read-only', 3],
   // Switch: the off thumb on its track; on uses the choice pairs above.
   ['switch.thumb.off', 'field.surface.enabled', 3],
+  // Overlay and option (Select's list; Dialog, Menu and ComboBox later). Option text reuses field.text.enabled.
+  ['field.text.enabled', 'overlay.surface', 4.5],
+  ['field.text.enabled', 'option.surface.hovered over overlay.surface', 4.5],
+  ['option.check', 'overlay.surface', 3],
+  ['option.check', 'option.surface.hovered over overlay.surface', 3],
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],
@@ -86,10 +91,31 @@ export function over(top, base) {
   return toHex(a * r + (1 - a) * br, a * g + (1 - a) * bg, a * b + (1 - a) * bb);
 }
 
+const colorAt = (obj, p) => {
+  const v = lookup(obj, p);
+  if (typeof v !== 'string') throw new Error(`${p} is not a colour (${Array.isArray(v) ? 'a shadow' : typeof v}); contrast pairs take colours only`);
+  return v;
+};
+
 const get = (obj, p) => {
   const [top, base] = p.split(' over ');
-  return base ? over(lookup(obj, top), lookup(obj, base)) : lookup(obj, p);
+  return base ? over(colorAt(obj, top), colorAt(obj, base)) : colorAt(obj, p);
 };
+
+/** Shadow tokens (DTCG $type shadow): every layer needs a parseable colour and a px offset and blur.
+ * They aren't text, so they have no contrast pair; the overlay's border and content carry its edge. */
+export function shadowProblems(tokens) {
+  const problems = [];
+  for (const [name, layers] of Object.entries(tokens.shadow ?? {})) {
+    for (const [i, l] of [].concat(layers).entries()) {
+      const at = `shadow.${name}[${i}]`;
+      if (typeof l?.color !== 'string' || !/^(#[0-9a-f]{6}([0-9a-f]{2})?|rgba?\([^)]*\))$/i.test(l.color)) problems.push(`${at}: colour ${l?.color}`);
+      else if (rgbaOf(l.color).some((n) => Number.isNaN(n))) problems.push(`${at}: colour ${l.color}`);
+      for (const k of ['offsetX', 'offsetY', 'blur']) if (!/^-?[\d.]+px$/.test(l?.[k] ?? '')) problems.push(`${at}: ${k} ${l?.[k]}`);
+    }
+  }
+  return problems;
+}
 
 export function luminance(hex) {
   const n = hex.replace('#', '');
@@ -108,6 +134,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const brand of brands()) {
     for (const mode of MODES) {
       const tokens = JSON.parse(readFileSync(path.join(DIST, 'json', `${brand}-${mode}.json`), 'utf8'));
+      for (const p of shadowProblems(tokens)) {
+        failures++;
+        console.error(`✗ ${brand}/${mode}: ${p}`);
+      }
       for (const [fg, bg, min] of PAIRS) {
         const ratio = contrast(get(tokens, fg), get(tokens, bg));
         if (ratio < min) {

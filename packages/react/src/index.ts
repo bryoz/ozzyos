@@ -11,3 +11,5 @@ export { Radio, RadioGroup } from './radio/index.js';
 export type { RadioProps, RadioGroupProps } from './radio/index.js';
 export { Switch } from './switch/index.js';
 export type { SwitchProps } from './switch/index.js';
+export { Select, SelectOption, SelectSection } from './select/index.js';
+export type { SelectProps, SelectOptionProps, SelectSectionProps, SelectPresentation } from './select/index.js';

@@ -94,11 +94,13 @@ finish(color);
 
 // ---- Component: per-component tokens, one mode. Colours alias Color, so they follow its mode. ----
 const component = await collection(DATA.collections.component, ['Value']);
-for (const t of DATA.component || []) {
+// Component tokens that alias other component tokens (option/min-height → field/min-height) go second.
+const ordered = [...(DATA.component || [])].sort((a, b) => (a.value.collection === 'component') - (b.value.collection === 'component'));
+for (const t of ordered) {
   const v = variable(component, t.name, t.type);
   let value = t.value.value;
   if (t.value.alias) {
-    const from = t.value.collection === 'color' ? color : base;
+    const from = { color, base, component }[t.value.collection];
     const target = from.vars.get(t.value.alias);
     if (!target) throw new Error(`${t.name}: ${from.c.name}/${t.value.alias} missing`);
     value = figma.variables.createVariableAlias(target);
@@ -109,6 +111,24 @@ for (const t of DATA.component || []) {
   v.description = t.description || (t.value.alias ? `Alias of ${t.value.alias}` : '');
 }
 finish(component);
+
+// ---- Effects: shadow tokens as effect styles, each layer's colour bound to a Color variable ----
+const effectStyles = await figma.getLocalEffectStylesAsync();
+for (const e of DATA.effects || []) {
+  let style = effectStyles.find((x) => x.name === e.name);
+  if (!style) {
+    style = figma.createEffectStyle();
+    style.name = e.name;
+    report.created.push(`effect style ${e.name}`);
+  } else report.updated++;
+  style.description = e.description;
+  style.effects = e.layers.map((l) => {
+    const target = color.vars.get(l.variable);
+    if (!target) throw new Error(`${e.name}: Color/${l.variable} missing`);
+    const effect = { type: 'DROP_SHADOW', color: { r: 0, g: 0, b: 0, a: 1 }, offset: { x: l.x, y: l.y }, radius: l.blur, spread: l.spread, visible: true, blendMode: 'NORMAL' };
+    return figma.variables.setBoundVariableForEffect(effect, 'color', target);
+  });
+}
 
 // ---- Typography: per text style, Desktop and Mobile ----
 const typo = await collection(DATA.collections.typography.name, DATA.collections.typography.modes);

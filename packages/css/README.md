@@ -75,3 +75,18 @@ Switch in plain HTML:
   <span class="oz-choice__text"><span class="oz-choice__label">Email notifications</span></span>
 </label>
 ```
+
+Select in plain HTML is the native version: a real `<select>` styled as a field. (The React `<Select>` adds our list for mouse and keyboard, styled by `.oz-select__popover` and `.oz-option`.)
+
+```html
+<div class="oz-field oz-select" data-presentation="native">
+  <label class="oz-field__label" for="speed">Delivery speed</label>
+  <span class="oz-select__control">
+    <select class="oz-field__input oz-select__trigger" id="speed" name="speed">
+      <option value="standard">Standard</option>
+      <option value="express">Express</option>
+    </select>
+    <svg class="oz-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+  </span>
+</div>
+```

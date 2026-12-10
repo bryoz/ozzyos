@@ -29,7 +29,7 @@ chart.setColor(ozzy.FgAction);
 .panel { background: var(--oz-surface-raised); color: var(--oz-fg-default); }
 ```
 
-Use the semantic tokens (`surface`, `fg`, `border`, `brand`, `focus`, `status`, `text`). They have the same names in light and dark and in every brand. The `color.*` primitives are fixed values for building themes, not for UI code.
+Use the semantic tokens (`surface`, `fg`, `border`, `brand`, `focus`, `status`, `shadow`, `text`). They have the same names in light and dark and in every brand. The `color.*` primitives are fixed values for building themes, not for UI code.
 
 ## Figma
 
@@ -40,7 +40,8 @@ The [OzzyOS Figma file](https://www.figma.com/design/wWcUabM90AW5QOTDJ0pNM3/Ozzy
 | **Base** collection | Value | `color.*` scales, `font.*`, `space.*` and `radius.*`, hidden from pickers |
 | **Color** collection | Light, Dark | Semantic colours, each an alias of a Base colour |
 | **Typography** collection | Desktop, Mobile | `text/<style>/family\|weight\|size\|line-height\|tracking`. Mobile and Desktop are the 390px and 1280px ends of the fluid sizes |
-| **Component** collection | Value | Component tokens (`field/*`, `button/*`, `choice/*`, `switch/*`). Colours alias Color variables, so they follow the frame's Light or Dark mode; sizes alias Base or hold px |
+| **Component** collection | Value | Component tokens (`field/*`, `button/*`, `choice/*`, `switch/*`, `overlay/*`, `option/*`). Colours alias Color variables, so they follow the frame's Light or Dark mode; sizes alias Base, another component token, or hold px |
+| Effect styles | | Shadow tokens (`shadow/overlay`). Each layer's colour is a Color variable (`shadow/overlay/1`, `/2`), so the style follows Light and Dark. A shadow's offsets and blur must be the same in both modes; only colours may differ |
 | Text styles | | The 13 text styles, bound to the Typography variables |
 
 Every variable's code syntax is its CSS variable, so Dev Mode shows `var(--oz-…)`. Line height and tracking are in px in Figma (unitless and em in code), because Figma binds text styles to px.
@@ -51,7 +52,7 @@ To sync, build the package and run the generated script in Figma:
 pnpm --filter @ozzyos/tokens build   # writes dist/figma/<brand>.json and <brand>.sync.js
 ```
 
-Run `dist/figma/ozzy.sync.js` in the Figma file, with the Figma MCP `use_figma` tool or a script runner plugin. It creates or updates collections, variables and text styles by name and never deletes. The result lists anything in Figma that's no longer in the tokens (`notInTokens`), for a person to remove.
+Run `dist/figma/ozzy.sync.js` in the Figma file, with the Figma MCP `use_figma` tool or a script runner plugin. It creates or updates collections, variables, effect styles and text styles by name and never deletes. The result lists anything in Figma that's no longer in the tokens (`notInTokens`), for a person to remove.
 
 ## Links
 

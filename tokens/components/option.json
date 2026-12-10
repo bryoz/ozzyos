@@ -1,0 +1,13 @@
+{
+  "option": {
+    "$description": "A row in a list: Select's options now, Menu and ComboBox later. Option text reuses field.text.enabled.",
+    "min-height": { "$type": "dimension", "$value": "{field.min-height}", "$description": "44px touch target, the same as a field" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.3}", "$description": "Lines option text up with the field's value" },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}" },
+    "surface": {
+      "$type": "color",
+      "hovered": { "$value": "{surface.hover}", "$description": "Hover and keyboard focus. The selected option has a check, not a fill" }
+    },
+    "check": { "$type": "color", "$value": "{fg.default}", "$description": "Marks the selected option. Not colour alone: it's a shape" }
+  }
+}

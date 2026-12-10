@@ -17,13 +17,28 @@ for (const brand of brands()) {
 
   test(`figma/${brand}: component tokens alias Color or Base`, () => {
     const data = figmaData(brand);
-    const names = { color: new Set(data.color.map((v) => v.name)), base: new Set(data.base.map((v) => v.name)) };
+    const names = { color: new Set(data.color.map((v) => v.name)), base: new Set(data.base.map((v) => v.name)), component: new Set(data.component.map((v) => v.name)) };
     assert.ok(data.component.some((v) => v.name === 'field/surface/read-only'));
     for (const v of data.component) {
       if (v.type === 'COLOR') assert.equal(v.value.collection, 'color', `${v.name} must alias a semantic colour`);
       if (v.value.alias) assert.ok(names[v.value.collection].has(v.value.alias), `${v.name} → ${v.value.alias} missing`);
       else assert.equal(typeof v.value.value, 'number');
     }
+  });
+
+  test(`figma/${brand}: shadows become effect styles bound to Light and Dark colours`, () => {
+    const data = figmaData(brand);
+    const overlay = data.effects.find((e) => e.name === 'shadow/overlay');
+    assert.ok(overlay, 'shadow/overlay effect style');
+    assert.deepEqual(overlay.layers.map((l) => [l.y, l.blur]), [[4, 16], [1, 3]]);
+    const colors = new Map(data.color.map((v) => [v.name, v]));
+    for (const l of overlay.layers) {
+      const v = colors.get(l.variable);
+      assert.ok(v, `${l.variable} colour variable`);
+      assert.deepEqual(v.scopes, ['EFFECT_COLOR']);
+      assert.ok(v.values.Light && v.values.Dark);
+    }
+    assert.ok(!data.component.some((v) => v.name === 'overlay/shadow'), 'overlay/shadow is the effect style, not a variable');
   });
 
   test(`figma/${brand}: colours and text styles match the tokens`, () => {

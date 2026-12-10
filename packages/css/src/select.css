@@ -1,0 +1,172 @@
+/*
+ * .oz-select: pick one option from a list. Closed, it's a field (.oz-field): label, description,
+ * trigger and value state message, with every field state. Open, it shows a list in an overlay.
+ *
+ * Two versions share the closed field (@ozzyos/react <Select presentation>):
+ *   data-presentation="custom"  a button (.oz-select__trigger) that opens .oz-select__popover,
+ *                               a list of .oz-option rows. Mouse and keyboard.
+ *   data-presentation="native"  a real <select class="oz-field__input oz-select__trigger">. Touch
+ *                               devices: the operating system draws the open list.
+ * Plain HTML can use the native version on its own:
+ *
+ *   <div class="oz-field oz-select" data-presentation="native">
+ *     <label class="oz-field__label" for="speed">Delivery speed</label>
+ *     <span class="oz-select__control">
+ *       <select class="oz-field__input oz-select__trigger" id="speed">…</select>
+ *       <svg class="oz-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+ *     </span>
+ *   </div>
+ *
+ * Read only renders the value in a read-only textbox (.oz-select__read-only: no chevron, never opens);
+ * Display only, the value as text. Both use the .oz-field rules for those states.
+ *
+ * Overlay and option tokens (overlay/*, option/*) are shared with Dialog, Menu and ComboBox later.
+ */
+@layer oz.components {
+  .oz-select__control {
+    position: relative;
+    display: block;
+  }
+
+  .oz-select__trigger {
+    display: flex;
+    align-items: center;
+    gap: var(--oz-space-2);
+    padding-inline-end: calc(var(--oz-field-padding-inline) + 1rem + var(--oz-space-2));
+    text-align: start;
+    cursor: pointer;
+    appearance: none;
+  }
+
+  /* Read only: a focusable read-only textbox holding the value, centred like an input's text. */
+  .oz-select__read-only {
+    display: flex;
+    align-items: center;
+    cursor: text;
+    user-select: text;
+  }
+
+  /* The value, cut short with an ellipsis rather than wrapping. */
+  .oz-select__value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Placeholder ("Choose…"), only when there's no safe default. */
+  .oz-select__value[data-placeholder],
+  .oz-select__trigger[data-placeholder] {
+    color: var(--oz-field-placeholder);
+  }
+
+  /* Where the browser draws the native list with page styles, options keep the value colour. */
+  .oz-select__trigger[data-placeholder] option { color: var(--oz-field-text-enabled); }
+
+  .oz-select__chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--oz-field-padding-inline);
+    width: 1rem;
+    height: 1rem;
+    color: var(--oz-field-text-enabled);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+
+  /* The custom trigger holds its own chevron, so it is positioned against the trigger. */
+  .oz-select__trigger:where(button) { position: relative; }
+
+  .oz-select:where([data-control-state="disabled"]) .oz-select__chevron,
+  .oz-select__trigger:disabled + .oz-select__chevron {
+    color: var(--oz-field-text-disabled);
+  }
+
+  /* The open list: below the field (above when there's no room), at least as wide as it. */
+  .oz-select__popover {
+    box-sizing: border-box;
+    min-width: var(--trigger-width);
+    padding: var(--oz-overlay-padding);
+    overflow-y: auto;
+    border: var(--oz-overlay-border-width) solid var(--oz-overlay-border);
+    border-radius: var(--oz-overlay-radius);
+    background: var(--oz-overlay-surface);
+    box-shadow: var(--oz-overlay-shadow);
+  }
+
+  .oz-select__list {
+    display: flex;
+    flex-direction: column;
+    outline-offset: -2px;
+  }
+
+  /* A row in a list. Option text reuses the field's text colour. */
+  .oz-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--oz-space-3);
+    box-sizing: border-box;
+    min-height: var(--oz-option-min-height);
+    padding-inline: var(--oz-option-padding-inline);
+    border-radius: var(--oz-option-radius);
+    color: var(--oz-field-text-enabled);
+    font-family: var(--oz-text-body-md-family);
+    font-size: var(--oz-text-body-md-size);
+    font-weight: var(--oz-text-body-md-weight);
+    line-height: var(--oz-text-body-md-line-height);
+    cursor: default;
+    outline-offset: -2px;
+  }
+
+  /* Hover and keyboard focus share one surface. No brand fill: the selected option has a check. */
+  .oz-option:where([data-hovered], [data-focused]) { background: var(--oz-option-surface-hovered); }
+
+  /* Focus ring for keyboard focus only (React Aria's data-focus-visible). After a mouse open the browser
+   * still matches :focus-visible on the list or option, so its default ring is hidden there. */
+  :where(.oz-option, .oz-select__list):focus:not([data-focus-visible]) { outline: 2px solid transparent; }
+  :where(.oz-option, .oz-select__list)[data-focus-visible] { outline: 2px solid var(--oz-field-focused); }
+  .oz-option:where([data-disabled]) { color: var(--oz-field-text-disabled); }
+
+  .oz-option__check {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--oz-option-check);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* A group of options, under a short heading. */
+  .oz-select__section-heading {
+    padding: var(--oz-space-2) var(--oz-option-padding-inline) var(--oz-space-1);
+    color: var(--oz-field-description);
+    font-family: var(--oz-text-label-sm-family);
+    font-size: var(--oz-text-label-sm-size);
+    font-weight: var(--oz-text-label-sm-weight);
+    line-height: var(--oz-text-label-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .oz-select__popover { border-color: CanvasText; }
+    .oz-select__chevron { color: FieldText; }
+
+    .oz-select:where([data-control-state="disabled"]) .oz-select__chevron { color: GrayText; }
+
+    .oz-option:where([data-hovered], [data-focused]) {
+      background: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+    .oz-option:where([data-hovered], [data-focused]) .oz-option__check { color: HighlightText; }
+  }
+}

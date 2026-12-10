@@ -34,8 +34,17 @@ Components:
 - `CheckboxGroup` with `Checkbox` options, and `RadioGroup` with `Radio` options: the same group props as `TextField` (`label` is the legend), plus `orientation` (`vertical` default, `horizontal` for two or three short options). The group owns the value state message. Options take `value`, a label as children, an optional `description`, and `controlState="disabled"` to disable one option. Display only shows the selected labels as text.
 - `Checkbox` on its own is a single yes/no (accept terms) with its own `valueState` and `valueStateMessage`. `isIndeterminate` is only for a "select all" parent.
 - `Switch`: one setting that takes effect straight away. A label naming the setting as children, an optional `description`, `isSelected`/`defaultSelected`/`onChange`, and `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`). No value states and no group: if the choice is saved on submit, use a `Checkbox`. Display only shows "On" or "Off" (change with `displayText`).
+- `Select` with `SelectOption` (and `SelectSection` for groups): one choice from 5 to 15 options (2 to 4: `RadioGroup`). The same field props as `TextField`, plus `value`/`defaultValue`/`onChange` (the option's `id`, or `null`), `name` and `placeholder` (only when there's no safe default). Options are plain text. `presentation`: `auto` (default) opens the phone's own picker when the main input is touch, `(hover: none) and (pointer: coarse)`, and our list otherwise; `native` and `custom` force one. The server renders our list; touch devices switch after hydration. An optional Select should offer a "No preference" option. Read only shows the value in a read-only field that never opens; display only shows it as text.
 
 ```tsx
+<Select label="Delivery speed" isRequired defaultValue="standard" onChange={setSpeed}>
+  <SelectOption id="economy">Economy</SelectOption>
+  <SelectOption id="standard">Standard</SelectOption>
+  <SelectOption id="express">Express</SelectOption>
+  <SelectOption id="next-day">Next day</SelectOption>
+  <SelectOption id="collect">Collect in store</SelectOption>
+</Select>
+
 <TextField
   label="Email address"
   description="We'll only use this to send your receipt."
