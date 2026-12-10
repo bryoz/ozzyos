@@ -41,7 +41,7 @@ Precedence within a type, first wins:
 
 - **Control (edit mode):** Hidden → Disabled → Display only → Read only → Value help only → Enabled
 - **Visual:** Pressed → Hovered → Toggled → Regular
-- **Value:** Error → Warning → Success → Information → Neutral (SAP's list omits Information; OzzyOS ranks it above Neutral)
+- **Value:** Error → Warning → Success → Information → Neutral (SAP's v1.84 list omits Information; OzzyOS ranks it above Neutral. Later versions, such as v1.136, rank it the same way and rename Neutral to None; OzzyOS keeps Neutral.)
 
 | Control state | Visual | Value | Focused | Selected | Required |
 |---|---|---|---|---|---|
@@ -69,4 +69,4 @@ The same words everywhere; only the casing changes with the medium.
 
 A type with one state at a time is a single prop, so two control states can't be set at once. Visual and focus attributes come from React Aria, which already uses these words.
 
-*Source: SAP Fiori Design Guidelines for Web, v1.84 › Foundations › Best Practices › UI Elements › UI Element States. Definitions paraphrased.*
+*Source: [SAP Fiori Design Guidelines for Web, v1.84 › Foundations › Best Practices › UI Elements › UI Element States](https://www.sap.com/design-system/fiori-design-web/v1-84/foundations/best-practices/ui-elements/ui-element-states). Definitions paraphrased. Checked against [v1.136](https://www.sap.com/design-system/fiori-design-web/v1-136/foundations/best-practices/ui-elements/ui-element-states): the model is unchanged apart from the value state note above.*
