@@ -55,7 +55,7 @@ const componentScopes = (name, type) => {
   }
   // A selected choice control uses its surface colour for the border too.
   if (part === 'surface') return name.startsWith('choice.') ? ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'] : ['FRAME_FILL', 'SHAPE_FILL'];
-  if (part === 'mark') return ['STROKE_COLOR', 'SHAPE_FILL'];
+  if (part === 'mark' || part === 'check') return ['STROKE_COLOR', 'SHAPE_FILL'];
   if (part === 'thumb') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
   if (part === 'value-state') return ['STROKE_COLOR', 'TEXT_FILL', 'SHAPE_FILL'];
