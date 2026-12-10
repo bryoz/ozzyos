@@ -1,0 +1,102 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Guides/Forms" />
+
+# Forms
+
+How the OzzyOS form elements fit together: which one to use, what they share, and how a form handles layout, edit and view, and errors. Each component's own page has its props; this page is the pattern.
+
+The elements: [TextField](?path=/docs/components-textfield--docs), [TextArea](?path=/docs/components-textarea--docs), [Checkbox and CheckboxGroup](?path=/docs/components-checkbox--docs), [RadioGroup](?path=/docs/components-radiogroup--docs), [Switch](?path=/docs/components-switch--docs), [Select](?path=/docs/components-select--docs) and [Form](?path=/docs/components-form--docs) with `FormSection` and `FormActions`.
+
+## Choosing an element
+
+| The person needs to… | Use | Not |
+|---|---|---|
+| Type a short value (name, email, code) | `TextField` | |
+| Type more than a line (a message, instructions) | `TextArea`, with any length limit stated in `description` | A TextField that scrolls |
+| Pick one of 2 to 4 options | `RadioGroup`: every option is visible | Select, which hides them |
+| Pick one of 5 to 15 options | `Select` | Radios, which get too long |
+| Pick one of more than 15 | ComboBox (later release) | A Select that scrolls for ever |
+| Pick any number of options | `CheckboxGroup` | A multi-select |
+| Say yes to one thing that's saved on submit (accept terms) | A `Checkbox` on its own | A Switch |
+| Turn a setting on or off, taking effect straight away | `Switch` | A Checkbox; never inside a form that's saved on submit |
+
+When the options have no safe default, a RadioGroup starts with nothing chosen and a Select shows a `placeholder`. An optional Select gets a "No preference" option rather than a way to clear it.
+
+## What every element shares
+
+The field elements have the same anatomy and props, so a form reads as one thing.
+
+- **Label** above the control, always visible. It is the accessible name. Not a placeholder.
+- **"(optional)"** after the label of any field that isn't required. Required fields carry no mark, and the form adds no "* required" note: most fields in a well-cut form are required.
+- **Description** (`description`) between the label and the control, for help that's always true: format, limits, why we ask. Linked with `aria-describedby`, so it is announced but isn't part of the name.
+- **Value state message** (`valueStateMessage`) below the control, only while there's an error. It has an icon as well as colour, and is linked with `aria-describedby`.
+- **`name`**, which submits the value and lets the Form find the field.
+
+For groups (CheckboxGroup, RadioGroup) the label is the fieldset's legend, and the group owns the message. A lone Checkbox owns its own message. A Switch has no value states: if it can be wrong, it should be a Checkbox.
+
+## States
+
+Every element uses the [UI element states](?path=/docs/foundations-ui-element-states--docs) model with the same names in Figma, React, CSS and tokens.
+
+| Control state | TextField, TextArea | Select | Checkbox, Radio | Switch |
+|---|---|---|---|---|
+| `enabled` | Editable | Opens our list, or the phone's picker on touch devices | Selectable | Toggles |
+| `readOnly` | Focusable, value can't change, still submitted | The value in a read-only field; no chevron, doesn't open | Focusable, can't change | Focusable, can't change |
+| `disabled` | Not focusable, not submitted | Same | Same, per group or per option | Same |
+| `displayOnly` | The value as text | The chosen option as text | The chosen labels as text (a lone Checkbox shows as read only) | "On" or "Off" |
+
+Value states (`neutral`, `error`) only show on enabled elements; the others ignore them. Use `disabled` only when it's obvious how to enable the field and its value doesn't count: otherwise use `readOnly`.
+
+## Layout
+
+- **One column**, at most `form/max-width` (40rem). Fields fill it. Size a field's width to its content only through the column, not per field, in this release.
+- **Spacing** comes from the Form: `form/gap/field` (24px) between fields, `form/gap/section` (48px) between sections, `form/actions-margin` (32px) above the buttons.
+- **Sections:** group related fields in a `FormSection` (a fieldset with a legend in heading-sm, and an optional description). One section needs no legend; use sections when there are two or more groups.
+- **Actions:** `FormActions` puts the primary button first. Below 30rem the buttons stack full width with the primary on top. One primary per form. Don't disable the submit button to signal errors: let people submit and tell them what to fix.
+
+## Edit and view
+
+Set `controlState` on the Form to switch every field at once: `enabled` to edit, `displayOnly` to view. A field can be more restrictive than its form (a generated ID stays display only while the rest is editable) but never less. Swap the actions with the mode: "Edit" in view, "Save" and "Cancel" in edit.
+
+## Validation and errors
+
+1. **Validate on submit.** Not on blur, and not while typing, so people aren't told off before they finish. Once a field is in error, you may clear its error as soon as it's fixed.
+2. **Pass errors by field name:** `errors={{ email: 'Enter an email address' }}`. The field with that `name` shows the error state and the message. This works the same for errors from your own checks and from a server.
+3. **Focus moves for you.** After a submit that ends with errors, the Form moves focus to the error summary if there is one, otherwise to the first field in error, in page order. Errors that arrive later (a server round trip) still move focus, unless the person has started typing.
+4. **Error summary** (`errorSummary`): "There's a problem" above the form, one link per error in page order; each link moves focus to its field. Use it when a form has more than one section or more than five fields, so errors out of view aren't missed.
+
+Write messages that say how to fix it, in the person's terms: "Enter an email address, like sam@dowlsoft.com", not "Invalid input". The summary uses the same text as the field.
+
+## With React Hook Form
+
+The Form keeps no values, so it sits alongside any state library. With React Hook Form, register each field with `name`, turn off its own focusing and pass its errors through:
+
+```tsx
+const { handleSubmit, formState } = useForm({ shouldFocusError: false });
+const errors = Object.fromEntries(Object.entries(formState.errors).map(([name, e]) => [name, e?.message]));
+
+<Form errors={errors} errorSummary onSubmit={handleSubmit(save)}>…</Form>
+```
+
+The React Aria fields are controlled or uncontrolled; use `Controller` for Select, CheckboxGroup and RadioGroup, whose values aren't plain inputs.
+
+## Accessibility
+
+- Every element is built on React Aria, so roles, keyboard support and announcements come with it. The Select uses the listbox pattern, and the phone's own picker on touch devices.
+- Names come from labels and legends only; descriptions and messages are linked with `aria-describedby`.
+- Errors use colour, an icon and text, and are announced when focus moves to the field or the summary.
+- Touch targets are at least 44px (`field/min-height`, `option/min-height`, the choice rows).
+- Forced colours: every element keeps its borders, focus ring and states in Windows High Contrast. Each component has a ForcedColors story.
+
+## Tokens
+
+The elements share token groups, so a brand changes them together.
+
+| Group | Used by |
+|---|---|
+| `field/*` | Every field: surface, border, text, label, value states, focus ring, height, padding, radius |
+| `choice/*` | Checkbox, Radio and Switch: the drawn control and its selected colours |
+| `switch/*` | The Switch track and thumb |
+| `overlay/*`, `option/*`, `shadow/overlay` | Select's list (and Dialog, Menu and ComboBox later) |
+| `form/*` | Form layout and the error summary |
