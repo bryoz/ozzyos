@@ -114,7 +114,7 @@ const Row = ({ presentation }: { presentation: 'custom' | 'native' }) => (
     <Select label="Placeholder" isRequired placeholder="Choose…" presentation={presentation}><Speeds /></Select>
     <Select label="Optional" defaultValue="standard" presentation={presentation}><Speeds /></Select>
     <Select label="Error" isRequired placeholder="Choose…" valueState="error" valueStateMessage="Choose a delivery speed" presentation={presentation}><Speeds /></Select>
-    <Select label="Disabled" isRequired defaultValue="standard" controlState="disabled" description="Only for orders over £20." presentation={presentation}><Speeds /></Select>
+    <Select label="Disabled" isRequired defaultValue="standard" controlState="disabled" description="Delivery times are in working days." presentation={presentation}><Speeds /></Select>
     <Select label="Read only" isRequired defaultValue="standard" controlState="readOnly" presentation={presentation}><Speeds /></Select>
     <Select label="Display only" isRequired defaultValue="standard" controlState="displayOnly" presentation={presentation}><Speeds /></Select>
     <Select label="With description" isRequired defaultValue="collect" description="We’ll email you the delivery date." presentation={presentation}><Speeds /></Select>

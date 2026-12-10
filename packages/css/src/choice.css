@@ -160,6 +160,7 @@
 
   /* Control state: disabled. */
   .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) { color: var(--oz-field-text-disabled); cursor: not-allowed; }
+  .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__description { color: var(--oz-field-text-disabled); }
 
   .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__control,
   .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)):where(:hover, [data-hovered], [data-selected], [data-indeterminate], :has(> .oz-choice__input:checked)) .oz-choice__control {
@@ -191,6 +192,7 @@
       color: HighlightText;
     }
     .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) { color: GrayText; }
+    .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__description { color: GrayText; }
     .oz-choice:where([data-disabled], :has(> .oz-choice__input:disabled)) .oz-choice__control { border-color: GrayText; color: GrayText; }
   }
 }

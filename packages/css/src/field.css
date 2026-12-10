@@ -115,7 +115,9 @@
     background: var(--oz-field-surface-read-only);
   }
 
-  /* Control state: disabled. The description keeps its colour: it may explain why the field is disabled, and it must stay readable. */
+  /* Control state: disabled. The whole field dims, description included. Disable only when it's obvious how to
+     enable the field (a control next to it); the reason belongs in that control or in text outside the field,
+     because a disabled input can't be focused and its description isn't announced. */
   .oz-field:where([data-control-state="disabled"]) .oz-field__input,
   .oz-field__input:disabled {
     background: var(--oz-field-surface-disabled);
@@ -126,6 +128,10 @@
 
   .oz-field:where([data-control-state="disabled"]) :where(.oz-field__label, .oz-field__optional) {
     color: var(--oz-field-label-disabled);
+  }
+
+  .oz-field:where([data-control-state="disabled"]) .oz-field__description {
+    color: var(--oz-field-text-disabled);
   }
 
   /* Control state: display only. Label and value as text, optimised for reading. */
@@ -144,6 +150,6 @@
 
     .oz-field:where([data-control-state="disabled"]) .oz-field__input,
     .oz-field__input:disabled { border-color: GrayText; color: GrayText; }
-    .oz-field:where([data-control-state="disabled"]) :where(.oz-field__label) { color: GrayText; }
+    .oz-field:where([data-control-state="disabled"]) :where(.oz-field__label, .oz-field__description) { color: GrayText; }
   }
 }
