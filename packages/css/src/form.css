@@ -119,15 +119,16 @@
     font-size: var(--oz-text-body-md-size);
     line-height: var(--oz-text-body-md-line-height);
     text-decoration: underline;
-    text-underline-offset: 0.15em;
+    text-decoration-thickness: var(--oz-link-underline-enabled);
+    text-underline-offset: var(--oz-link-underline-offset);
   }
 
-  .oz-form-summary__link:hover { text-decoration-thickness: 2px; }
+  .oz-form-summary__link:hover { text-decoration-thickness: var(--oz-link-underline-hovered); }
 
   .oz-form-summary__link:focus-visible {
     outline: 2px solid var(--oz-focus);
     outline-offset: 2px;
-    border-radius: var(--oz-radius-sm);
+    border-radius: var(--oz-link-focus-radius);
   }
 
   @media (forced-colors: active) {

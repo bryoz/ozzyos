@@ -28,7 +28,8 @@ export function Actions() {
 
 Components:
 
-- `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
+- `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link that looks like a button (an `<a>`: screen readers say "link"). `isDisabled` is deprecated; use `controlState="disabled"`.
+- `Link`: `variant` `inline` (default, takes the size of the text around it) or `standalone` (a link on its own line). Always underlined; no disabled state. With `href` it renders an `<a>`; without `href`, give it `onPress` and it renders a `<button>` that looks like a link, for an action inside text. `target="_blank"` adds an arrow, "(opens in new tab)" for screen readers (change with `newTabLabel`) and `rel="noopener noreferrer"`. Client-side routing works through React Aria's `RouterProvider`.
 - `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
 - `TextArea`: the same props as `TextField`, plus `rows` (default 3, minimum 2). Drag to resize vertically while editable. State a length limit in `description` and check it on submit.
 - `CheckboxGroup` with `Checkbox` options, and `RadioGroup` with `Radio` options: the same group props as `TextField` (`label` is the legend), plus `orientation` (`vertical` default, `horizontal` for two or three short options). The group owns the value state message. Options take `value`, a label as children, an optional `description`, and `controlState="disabled"` to disable one option. Display only shows the selected labels as text.

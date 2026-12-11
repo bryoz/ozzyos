@@ -1,6 +1,6 @@
 # @ozzyos/css
 
-The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers, buttons (`.oz-button`), fields (`.oz-field`) checkboxes and radios (`.oz-choice`) and switches (`.oz-switch`). No framework required.
+The OzzyOS stylesheet: design tokens as CSS variables, plus a reset, typography (`.oz-text-*`), long-form content (`.oz-prose`), layout helpers, buttons (`.oz-button`), links (`.oz-link`), fields (`.oz-field`) checkboxes and radios (`.oz-choice`) and switches (`.oz-switch`). No framework required.
 
 ```sh
 npm i @ozzyos/css
@@ -16,6 +16,14 @@ import '@ozzyos/css';
   <p>Invoices go to the address below.</p>
   <a class="oz-button" href="/settings">Update billing</a>
 </html>
+```
+
+Links: a bare `<a>` already gets the link look. Add `.oz-link` to style a `<button>` as a link, or `.oz-link--standalone` for a link on its own line. The element follows what it does: `<a>` goes somewhere, `<button>` does something, whatever it looks like.
+
+```html
+<p>Read our <a href="/privacy">privacy notice</a>. <button class="oz-link" type="button">Show details</button></p>
+<a class="oz-link oz-link--standalone" href="/orders">View all orders</a>
+<a class="oz-button" href="/start">Get started</a>
 ```
 
 - `data-brand` picks the brand (default `ozzy`); `data-theme` is `light` (default) or `dark`.

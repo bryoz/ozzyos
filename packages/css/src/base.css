@@ -20,8 +20,17 @@
   h2 { font-size: var(--oz-text-heading-md-size); font-weight: var(--oz-text-heading-md-weight); line-height: var(--oz-text-heading-md-line-height); letter-spacing: var(--oz-text-heading-md-tracking); }
   h3 { font-size: var(--oz-text-heading-sm-size); font-weight: var(--oz-text-heading-sm-weight); line-height: var(--oz-text-heading-sm-line-height); }
   h4, h5, h6 { font-size: var(--oz-text-heading-xs-size); font-weight: var(--oz-text-heading-xs-weight); line-height: var(--oz-text-heading-xs-line-height); }
-  a { color: var(--oz-fg-action); text-underline-offset: 0.15em; }
-  a:hover { color: var(--oz-fg-action-hover); }
+
+  /* Bare links get the Link look (inline). Always underlined: in dark mode the link colour is the text colour. */
+  a {
+    color: var(--oz-link-text-enabled);
+    text-decoration: underline;
+    text-decoration-thickness: var(--oz-link-underline-enabled);
+    text-underline-offset: var(--oz-link-underline-offset);
+  }
+
+  a:hover { color: var(--oz-link-text-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
+  a:focus-visible { border-radius: var(--oz-link-focus-radius); }
   :focus-visible { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
   code, kbd, pre { font-family: var(--oz-text-code-family); font-size: var(--oz-text-code-size); }
   hr { border: 0; border-top: 1px solid var(--oz-border-default); }
