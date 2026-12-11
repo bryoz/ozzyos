@@ -8,8 +8,8 @@
     },
     "underline": {
       "$type": "dimension",
-      "enabled": { "$value": "1px", "$description": "Underline thickness at rest" },
-      "hovered": { "$value": "2px", "$description": "Underline thickness on hover" }
+      "enabled": { "$value": "1px", "$description": "Underline thickness at rest. Figma: set by hand on ↳ Link (text decoration can't take a variable)" },
+      "hovered": { "$value": "2px", "$description": "Underline thickness on hover. Figma: set by hand on ↳ Link (text decoration can't take a variable)" }
     },
     "underline-offset": { "$type": "dimension", "$value": "0.15em", "$description": "Scales with the text. CSS only: Figma can't store em" },
     "focus-radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Rounds the focus ring around a link" }
