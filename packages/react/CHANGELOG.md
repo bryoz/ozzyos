@@ -1,5 +1,15 @@
 # @ozzyos/react
 
+## 0.13.0
+
+### Minor Changes
+
+- efc599e: Add Link, always an `<a>`: `inline` or `standalone` (always underlined, with `link/*` tokens), or `variant="button"` for a link that looks like a Button. Button gets `variant="link"` for an action that looks like a link, still a `<button>`. Button's `href` is deprecated in favour of `<Link variant="button">`. Bare `<a>` and the error summary links now use the `link/*` tokens, so they get a 2px underline on hover and a rounded focus ring.
+
+### Patch Changes
+
+- 451dc52: Ship `AGENTS.md`: rules for AI coding tools, covering which component to use, how Figma properties map to props, and Link versus Button.
+
 ## 0.12.0
 
 ### Minor Changes
