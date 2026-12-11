@@ -15,7 +15,14 @@
 
 ## Adding a component
 
-1. **Proposal** on a Figma page, "Name (proposal)": anatomy, states, tokens and numbered decisions.
+1. **Proposal:** duplicate "Template · Component doc" from the Figma **Templates** page to a new page, "Name (proposal)", with the status set to Proposal. Every doc page has the same sections, in this order:
+   - 01 Usage: Do and Don't cards, naming the alternative.
+   - 02 Anatomy: a light mode anatomy card.
+   - 03 States: a Light mode panel and a Dark mode panel.
+   - Topics specific to the component, if any (variants, layout, touch devices). Add a Dark mode panel only when the point depends on the mode.
+   - Tokens, then Decisions: numbered Decision cards.
+
+   Build headers, section headers and cards from the doc components on the **Doc components** page; don't restyle them on the page.
 2. **Approval** from the owner before any code.
 3. **Code:**
    - Tokens, CSS, React and tests (keyboard, every state, axe).
@@ -25,9 +32,9 @@
 4. **A pull request.** The owner merges.
 5. **Figma:**
    - Variables in the Component collection.
-   - A "↳ Name" library page with a component set where every colour and size uses a variable. Property names match the props (see the table in `packages/react/AGENTS.md`).
+   - A "↳ Name" library page from "Template · Library page": the library header, then the component sets in rows, then Preview · Light and Preview · Dark side by side. Every colour and size in its component sets uses a variable, and property names match the props (see the table in `packages/react/AGENTS.md`).
    - **A code-first description on every component** (see below).
-6. **Rename the doc page** to "Name" and mark it AGREED.
+6. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
 
 ## Figma component descriptions
 
