@@ -46,15 +46,15 @@ const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
 
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
 const PARTS = {
-  FLOAT: ['min-height', 'max-width', 'size', 'width', 'height', 'thumb-size', 'radius', 'border-width'],
-  COLOR: ['surface', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state'],
+  FLOAT: ['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'border-width'],
+  COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state'],
 };
 const componentScopes = (name, type) => {
   // The part nearest the end that names what it styles: field.border.regular → border, form.summary.radius → radius.
   const parts = name.split('.').slice(1);
   const part = [...parts].reverse().find((p) => PARTS[type].includes(p)) ?? parts[0];
   if (type === 'FLOAT') {
-    if (['min-height', 'max-width', 'size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
+    if (['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
     if (part === 'radius') return ['CORNER_RADIUS'];
     if (part === 'border-width') return ['STROKE_FLOAT'];
     return ['GAP'];
@@ -62,7 +62,7 @@ const componentScopes = (name, type) => {
   // A selected choice control uses its surface colour for the border too.
   if (part === 'surface') return name.startsWith('choice.') ? ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'] : ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'mark' || part === 'check') return ['STROKE_COLOR', 'SHAPE_FILL'];
-  if (part === 'thumb') return ['FRAME_FILL', 'SHAPE_FILL'];
+  if (part === 'thumb' || part === 'backdrop') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
   if (part === 'value-state') return ['STROKE_COLOR', 'TEXT_FILL', 'SHAPE_FILL'];
   return ['TEXT_FILL'];
@@ -213,6 +213,7 @@ export function figmaData(brand) {
   const colorNames = new Set(semantic.map((v) => v.name));
   const effectNames = new Set(effects.map((e) => e.name));
   const component = Object.entries(components).filter(([k, t]) => {
+    if (t.$type === 'duration' || t.$type === 'cubicBezier') return false; // CSS only: Figma has no motion variables
     if (t.$type !== 'shadow') return true;
     const ref = refOf(t.$value);
     if (!ref || !effectNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component shadow must reference a shadow token: ${k} = ${t.$value}`);

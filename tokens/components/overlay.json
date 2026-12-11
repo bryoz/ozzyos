@@ -1,11 +1,39 @@
 {
   "overlay": {
-    "$description": "Anything that floats above the page: Select's list now, Dialog, Menu and ComboBox later. Every value aliases a semantic or core token.",
-    "surface": { "$type": "color", "$value": "{surface.raised}", "$description": "Background of the list, and later Dialog and Menu" },
-    "border": { "$type": "color", "$value": "{border.default}", "$description": "1px edge, so the overlay reads even where the shadow is faint. Decorative: the shadow and content carry the boundary" },
-    "radius": { "$type": "dimension", "$value": "{radius.md}", "$description": "Larger than an option's radius/sm, so options nest inside" },
-    "shadow": { "$type": "shadow", "$value": "{shadow.overlay}", "$description": "Elevation. A Figma effect style, not a variable" },
-    "padding": { "$type": "dimension", "$value": "{space.1}", "$description": "Around the options, so the hover surface doesn't touch the edge" },
-    "border-width": { "$type": "dimension", "$value": "1px" }
+    "$description": "Anything that floats above the page: Select's list, Dialog, and later Menu and ComboBox. Every value aliases a semantic or core token.",
+    "surface": {
+      "$type": "color",
+      "$value": "{surface.raised}",
+      "$description": "Background of the list, and later Dialog and Menu"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.default}",
+      "$description": "1px edge, so the overlay reads even where the shadow is faint. Decorative: the shadow and content carry the boundary"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}",
+      "$description": "Larger than an option's radius/sm, so options nest inside"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{shadow.overlay}",
+      "$description": "Elevation. A Figma effect style, not a variable"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.1}",
+      "$description": "Around the options, so the hover surface doesn't touch the edge"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "1px"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "{surface.scrim}",
+      "$description": "Behind Dialog, drawer and alert dialog, and any later modal overlay"
+    }
   }
 }

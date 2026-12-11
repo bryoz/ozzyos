@@ -15,3 +15,5 @@ export { Select, SelectOption, SelectSection } from './select/index.js';
 export type { SelectProps, SelectOptionProps, SelectSectionProps, SelectPresentation } from './select/index.js';
 export { Form, FormSection, FormActions } from './form/index.js';
 export type { FormProps, FormSectionProps, FormActionsProps, FormErrors } from './form/index.js';
+export { Dialog, AlertDialog, DialogTrigger } from './dialog/index.js';
+export type { DialogProps, AlertDialogProps, DialogTriggerProps, DialogContent } from './dialog/index.js';

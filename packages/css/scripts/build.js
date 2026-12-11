@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 
 const tokens = readFileSync(require.resolve('@ozzyos/tokens/css'), 'utf8');
-const layers = ['reset', 'base', 'type', 'layout', 'prose', 'button', 'field', 'choice', 'switch', 'select', 'form'];
+const layers = ['reset', 'base', 'type', 'layout', 'prose', 'button', 'field', 'choice', 'switch', 'select', 'form', 'dialog'];
 const body = layers.map((l) => readFileSync(new URL(`../src/${l}.css`, import.meta.url), 'utf8')).join('\n');
 
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });

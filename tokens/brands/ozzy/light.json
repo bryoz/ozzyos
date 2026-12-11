@@ -17,6 +17,10 @@
       "$value": "rgba(13, 21, 28, 0.08)",
       "$description": "Hover layer for quiet controls (secondary and ghost buttons): fg.default at low opacity, so it shows on any surface"
     },
+    "scrim": {
+      "$value": "rgba(13, 21, 28, 0.48)",
+      "$description": "Dims the page behind a modal overlay (Dialog). Decorative: the overlay's border and shadow carry its edge"
+    },
     "tertiary": {
       "$value": "{color.cobalt.50}",
       "$description": "Always pair with --oz-fg-on-tertiary, never --oz-fg-default"

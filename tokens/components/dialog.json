@@ -1,0 +1,25 @@
+{
+  "dialog": {
+    "$description": "Dialog, drawer and alert dialog. Surfaces alias overlay/*; widths are new values.",
+    "surface": { "$type": "color", "$value": "{overlay.surface}", "$description": "The same surface as Select's list" },
+    "border": { "$type": "color", "$value": "{overlay.border}" },
+    "border-width": { "$type": "dimension", "$value": "{overlay.border-width}" },
+    "shadow": { "$type": "shadow", "$value": "{shadow.overlay}", "$description": "Elevation. A Figma effect style, not a variable" },
+    "radius": { "$type": "dimension", "$value": "{radius.lg}", "$description": "Larger than overlay/radius: a bigger surface. A bottom sheet rounds its top corners only; a drawer has none" },
+    "padding": { "$type": "dimension", "$value": "{space.5}", "$description": "Inside the dialog, drawer and sheet" },
+    "gap": { "$type": "dimension", "$value": "{space.4}", "$description": "Between header, body and footer" },
+    "margin": { "$type": "dimension", "$value": "{space.5}", "$description": "Least space to the viewport edge; sets the maximum width and height" },
+    "width": {
+      "$type": "dimension",
+      "sm": { "$value": "25rem", "$description": "Alert dialogs and short confirmations" },
+      "md": { "$value": "35rem", "$description": "The default" },
+      "lg": { "$value": "50rem" }
+    },
+    "close-size": { "$type": "dimension", "$value": "{field.min-height}", "$description": "The close button's touch target" },
+    "duration": { "$type": "duration", "$value": "{motion.duration.normal}", "$description": "Open and close. CSS only: Figma has no motion variables" },
+    "easing": { "$type": "cubicBezier", "$value": "{motion.easing.standard}", "$description": "CSS only" }
+  },
+  "drawer": {
+    "width": { "$type": "dimension", "$value": "30rem", "$description": "Full width below 30rem" }
+  }
+}

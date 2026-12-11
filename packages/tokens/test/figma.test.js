@@ -35,6 +35,19 @@ for (const brand of brands()) {
     assert.deepEqual(byName.get('form/max-width').scopes, ['WIDTH_HEIGHT']);
   });
 
+  test(`figma/${brand}: dialog tokens; motion tokens stay CSS only`, () => {
+    const data = figmaData(brand);
+    const byName = new Map(data.component.map((v) => [v.name, v]));
+    assert.deepEqual(byName.get('overlay/backdrop').value, { alias: 'surface/scrim', collection: 'color' });
+    assert.deepEqual(byName.get('overlay/backdrop').scopes, ['FRAME_FILL', 'SHAPE_FILL']);
+    assert.deepEqual(byName.get('dialog/surface').value, { alias: 'overlay/surface', collection: 'component' });
+    assert.deepEqual(byName.get('dialog/close-size').scopes, ['WIDTH_HEIGHT']);
+    assert.deepEqual(byName.get('dialog/width/md').value, { value: 560 });
+    assert.ok(!byName.has('dialog/duration') && !byName.has('dialog/easing'));
+    const scrim = data.color.find((v) => v.name === 'surface/scrim');
+    assert.ok(scrim.values.Light.color && scrim.values.Dark.color);
+  });
+
   test(`figma/${brand}: shadows become effect styles bound to Light and Dark colours`, () => {
     const data = figmaData(brand);
     const overlay = data.effects.find((e) => e.name === 'shadow/overlay');
