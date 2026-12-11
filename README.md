@@ -116,6 +116,12 @@ For type, choose the HTML element for hierarchy and a class for the look:
 
 Styles: `display-lg|md`, `heading-lg|md|sm|xs`, `body-lg|md|sm`, `label-md|sm`, `overline`, `code`. Each is also available as tokens (`--oz-text-<style>-size`, `-weight`, `-line-height`, `-family`, `-tracking`, `-case`) for components that can't take a class.
 
+### With AI tools
+
+`@ozzyos/react` ships an [`AGENTS.md`](packages/react/AGENTS.md) with the rules an AI coding tool needs: which component to use, how Figma properties map to props, and Link versus Button. Point your tool at `node_modules/@ozzyos/react/AGENTS.md`, for example from your project's `AGENTS.md` or `CLAUDE.md`.
+
+When a tool reads the OzzyOS Figma library through the Figma MCP server, each component's description tells it which component and props to use.
+
 ### Overriding styles
 
 All OzzyOS CSS sits in cascade layers (`oz.tokens`, `oz.reset`, `oz.base`, `oz.layout`, `oz.components`). Any CSS of yours that isn't in a layer wins over OzzyOS, whatever its specificity. That makes overrides easy, but it also means global styles (a CSS reset, a CMS theme, a docs tool) can quietly replace OzzyOS typography or colours. If text or colour looks wrong, check for unlayered global rules first.
