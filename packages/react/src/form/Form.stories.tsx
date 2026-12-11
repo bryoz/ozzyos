@@ -10,6 +10,7 @@ import { Switch } from '../switch/index.js';
 import { TextField } from '../text-field/index.js';
 import type { ControlState } from '../states.js';
 import { Form, FormActions, FormSection, type FormErrors } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 function Fields({ actions = true }: { actions?: boolean }) {
   return (
@@ -154,8 +155,10 @@ export const AllStates: Story = {
   ),
 };
 
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   ...Errors,
   play: Errors.play,
-  parameters: { chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters },
+  decorators: forcedColors.decorators,
 };

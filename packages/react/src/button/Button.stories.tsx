@@ -1,25 +1,29 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { Button } from './index.js';
+import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
+import { Button, buttonClassName } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
   title: 'Components/Button',
   component: Button,
-  args: { children: 'Get started', variant: 'primary', size: 'md' },
+  args: { children: 'Save changes', variant: 'primary', size: 'md', controlState: 'enabled' },
   argTypes: {
+    controlState: { control: 'inline-radio', options: ['enabled', 'disabled'] },
     variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'link'] },
-    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], if: { arg: 'variant', neq: 'link' } },
   },
 } satisfies Meta<typeof Button>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Primary: Story = {};
+/** An action on this page. Use the controls for variant, size and control state. */
+export const Default: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Disabled: Story = { args: { controlState: 'disabled' } };
-/** An action inside text that looks like a link. Still a <button>. For navigation that looks like a button, use <Link variant="button">. */
-export const LinkStyle: Story = {
+/** variant="link": an action inside text that looks like a link. Still a <button>: screen readers say "button", Enter and Space press it, and it can be disabled. */
+export const LinkVariant: Story = {
   render: () => (
     <p className="oz-text-body-md">3 items in your basket. <Button variant="link">Show details</Button></p>
   ),
@@ -30,6 +34,34 @@ export const Sizes: Story = {
       <Button size="sm">Small</Button>
       <Button>Medium</Button>
       <Button size="lg">Large</Button>
+    </div>
+  ),
+};
+
+const states = (variant: 'primary' | 'secondary' | 'ghost' | 'link') => (
+  <div className="oz-cluster" style={{ gap: '1.5rem' }}>
+    {/* Plain HTML so hover and focus can be shown at rest; the React component sets these attributes itself. */}
+    <button type="button" className={buttonClassName({ variant })}>Enabled</button>
+    <button type="button" className={buttonClassName({ variant })} data-hovered="true">Hovered</button>
+    <button type="button" className={buttonClassName({ variant })} data-focus-visible="true">Focused</button>
+    <button type="button" className={buttonClassName({ variant })} data-control-state="disabled" disabled>Disabled</button>
+  </div>
+);
+
+/** Every variant in every state, and the three sizes, in every brand and mode. */
+export const AllStates: Story = {
+  parameters: { chromatic: { modes: allModes } },
+  render: () => (
+    <div className="oz-stack">
+      {states('primary')}
+      {states('secondary')}
+      {states('ghost')}
+      {states('link')}
+      <div className="oz-cluster">
+        <Button size="sm">Small</Button>
+        <Button>Medium</Button>
+        <Button size="lg">Large</Button>
+      </div>
     </div>
   ),
 };
@@ -45,7 +77,7 @@ export const KeyboardFocus: Story = {
   },
 };
 
-/** Windows High Contrast: Chromatic snapshots this story with forced colours active. */
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   render: () => (
     <div className="oz-cluster">
@@ -54,5 +86,6 @@ export const ForcedColors: Story = {
       <Button controlState="disabled">Disabled</Button>
     </div>
   ),
-  parameters: { chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters },
+  decorators: forcedColors.decorators,
 };

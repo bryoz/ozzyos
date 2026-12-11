@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { TextArea } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const VALUE = 'Leave it with the neighbour at number 12 if nobody answers.';
 
@@ -15,6 +16,7 @@ const meta = {
     rows: 3,
     controlState: 'enabled',
     valueState: 'neutral',
+    valueStateMessage: 'Enter delivery instructions',
   },
   argTypes: {
     controlState: { control: 'inline-radio', options: ['enabled', 'disabled', 'readOnly', 'displayOnly'] },
@@ -85,8 +87,9 @@ export const AllStates: Story = {
   ),
 };
 
-/** Windows High Contrast: Chromatic snapshots this story with forced colours active. */
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   ...AllStates,
-  parameters: { wide: true, chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters, wide: true },
+  decorators: forcedColors.decorators,
 };

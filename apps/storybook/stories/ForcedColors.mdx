@@ -1,0 +1,34 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Forced colours" />
+
+# Forced colours
+
+Some people set their system to use a small set of high-contrast colours, such as Windows High Contrast or Contrast themes. The browser then replaces our colours with theirs and removes shadows and background images. CSS sees this as `@media (forced-colors: active)`.
+
+Every OzzyOS component has to stay usable in forced colours: every part visible, and every state told apart.
+
+## What OzzyOS does
+
+| Component | In forced colours |
+|---|---|
+| Button | Border in `ButtonText`, so every variant keeps its outline. Disabled is `GrayText`. |
+| Link | `LinkText`. Disabled (`Button variant="link"` only) is `GrayText`. |
+| TextField, TextArea, Select | Input border in `FieldText`; the chevron too. Disabled is `GrayText`. |
+| Select list | Border in `CanvasText`; the hovered or focused option is `Highlight` with `HighlightText`. |
+| Checkbox, Radio | Box in `ButtonText`; selected fills with `Highlight`. Disabled is `GrayText`. |
+| Switch | Track in `ButtonText`; on fills with `Highlight`. Disabled is `GrayText`. |
+| Dialog, error summary | Border in `CanvasText`, because the shadow and surface colour disappear. |
+| Focus | Every focus ring uses `Highlight`, so it shows on any system colour. |
+
+The rules behind these:
+
+- **Use system colour keywords** (`ButtonText`, `FieldText`, `LinkText`, `Highlight`, `GrayText`, `CanvasText`) inside `@media (forced-colors: active)`. Never use our tokens there: they're ignored.
+- **Anything shown only by a background or shadow needs a border.** Backgrounds are replaced and shadows removed, so a surface without a border vanishes.
+- **Disabled is `GrayText`.** Never rely on opacity.
+
+## The ForcedColors stories
+
+Each component has a **ForcedColors** story. Chromatic snapshots it with forced colours on, so a change that breaks them shows up in review. In Storybook it looks like any other story, because Storybook can't turn forced colours on.
+
+To see it in the browser, open Chrome or Edge DevTools, then **Rendering › Emulate CSS media feature forced-colors › active**. On Windows, turn on a Contrast theme in Settings › Accessibility.

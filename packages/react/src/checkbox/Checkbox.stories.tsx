@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { Checkbox, CheckboxGroup } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -13,6 +14,7 @@ const meta = {
     isRequired: true,
     controlState: 'enabled',
     valueState: 'neutral',
+    valueStateMessage: 'Choose at least one way to contact you',
     orientation: 'vertical',
     children: null,
   },
@@ -137,8 +139,9 @@ export const AllStates: Story = {
   ),
 };
 
-/** Windows High Contrast: Chromatic snapshots this story with forced colours active. */
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   ...AllStates,
-  parameters: { wide: true, chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters, wide: true },
+  decorators: forcedColors.decorators,
 };
