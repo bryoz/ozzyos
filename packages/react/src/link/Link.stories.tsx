@@ -36,17 +36,20 @@ export const NewTab: Story = {
   ),
 };
 
-/** Looks and behaviour are separate: the element follows what it does, the component sets the look. */
+/** Looks and behaviour are separate: Link is always an <a>, Button always a <button>; a variant borrows the other's look. */
 export const LinkAsButtonAndButtonAsLink: Story = {
   render: () => (
     <div className="oz-stack">
       <div>
-        <p className="oz-text-overline">Goes somewhere, looks like a button: &lt;Button href&gt; → &lt;a&gt;</p>
-        <Button href="#start">Get started</Button>
+        <p className="oz-text-overline">Goes somewhere, looks like a button: &lt;Link variant="button"&gt; → &lt;a&gt;</p>
+        <div className="oz-cluster">
+          <Link href="#start" variant="button">Get started</Link>
+          <Link href="#docs" variant="button" buttonVariant="secondary">Read the docs</Link>
+        </div>
       </div>
       <div>
-        <p className="oz-text-overline">Does something, looks like a link: &lt;Link onPress&gt; → &lt;button&gt;</p>
-        <p className="oz-text-body-md">3 items in your basket. <Link onPress={() => {}}>Show details</Link></p>
+        <p className="oz-text-overline">Does something, looks like a link: &lt;Button variant="link"&gt; → &lt;button&gt;</p>
+        <p className="oz-text-body-md">3 items in your basket. <Button variant="link">Show details</Button></p>
       </div>
     </div>
   ),
@@ -81,7 +84,7 @@ export const AllStates: Story = {
 export const ForcedColors: Story = {
   render: () => (
     <div className="oz-stack">
-      <p className="oz-text-body-md">Read our <Link href="#p">privacy notice</Link>. <Link onPress={() => {}}>Show details</Link></p>
+      <p className="oz-text-body-md">Read our <Link href="#p">privacy notice</Link>. <Button variant="link">Show details</Button></p>
       <Link href="#o" variant="standalone">View all orders</Link>
     </div>
   ),

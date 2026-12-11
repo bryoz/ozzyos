@@ -1,59 +1,61 @@
 import { forwardRef, type ReactNode } from 'react';
-import {
-  Button as AriaButton,
-  Link as AriaLink,
-  type ButtonProps as AriaButtonProps,
-  type LinkProps as AriaLinkProps,
-} from 'react-aria-components';
+import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
+import { buttonClassName } from '../button/index.js';
 
 type Common = {
   children: ReactNode;
-  /** `inline` (default) takes the size of the text around it; `standalone` is a link on its own line (label-md). */
-  variant?: 'inline' | 'standalone';
   /** Read by screen readers after a link that opens in a new tab. Default "(opens in new tab)". */
   newTabLabel?: string;
   className?: string;
 };
 
-/** With href: a link, rendered as `<a>`. Enter follows it; screen readers say "link". */
-type AsLink = Common & Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href: string };
-/** Without href: an action that looks like a link, rendered as `<button>`. Enter and Space press it. */
-type AsButton = Common & Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href?: undefined };
+type TextLink = {
+  /** `inline` (default) takes the size of the text around it; `standalone` is a link on its own line (label-md). */
+  variant?: 'inline' | 'standalone';
+  buttonVariant?: never;
+  size?: never;
+  fullWidth?: never;
+};
 
-export type LinkProps = AsLink | AsButton;
+type ButtonLink = {
+  /** `button`: a link that looks like a button, for navigation such as "Get started". Still an `<a>`. */
+  variant: 'button';
+  /** The Button style. Default `primary`. */
+  buttonVariant?: 'primary' | 'secondary' | 'ghost';
+  /** The Button size. Default `md`. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Stretch to the container width. */
+  fullWidth?: boolean;
+};
 
-export const linkClassName = ({ variant = 'inline', className }: Pick<Common, 'variant' | 'className'>) =>
+export type LinkProps = Common & (TextLink | ButtonLink) & Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href: string };
+
+export const linkClassName = ({ variant = 'inline', className }: { variant?: 'inline' | 'standalone'; className?: string }) =>
   ['oz-link', variant === 'standalone' && 'oz-link--standalone', className].filter(Boolean).join(' ');
 
 /**
- * A link. What it does decides the element; the component decides the look:
- * `href` renders an `<a>` (navigation), no `href` renders a `<button>` (an action styled as a link).
- * For navigation that looks like a button, use `<Button href>`.
- * Always underlined, with no disabled state: a link that can't be followed is removed or explained.
+ * A link: always an `<a>` that goes somewhere, so screen readers say "link" and Enter follows it.
+ * `inline` and `standalone` are underlined text; `button` looks like a Button.
+ * For an action that looks like a link, use `<Button variant="link">`.
+ * No disabled state: a link that can't be followed is removed or explained.
  * Client-side routing works through React Aria's RouterProvider.
  */
-export const Link = forwardRef<HTMLAnchorElement | HTMLButtonElement, LinkProps>(function Link(props, ref) {
-  const { variant, className, children, newTabLabel = '(opens in new tab)', ...rest } = props;
-  const cls = linkClassName({ variant, className });
-
-  if (rest.href !== undefined) {
-    const { target, rel, ...link } = rest as AriaLinkProps;
-    const newTab = target === '_blank';
-    return (
-      <AriaLink {...link} target={target} rel={newTab ? (rel ?? 'noopener noreferrer') : rel} className={cls} ref={ref as React.Ref<HTMLAnchorElement>}>
-        {children}
-        {newTab && (
-          <>
-            <span className="oz-link__new-tab" aria-hidden="true">↗</span>
-            <span className="oz-visually-hidden"> {newTabLabel}</span>
-          </>
-        )}
-      </AriaLink>
-    );
-  }
+export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props, ref) {
+  const { variant, buttonVariant, size, fullWidth, className, children, newTabLabel = '(opens in new tab)', target, rel, ...rest } = props;
+  const cls =
+    variant === 'button'
+      ? buttonClassName({ variant: buttonVariant, size, fullWidth, className })
+      : linkClassName({ variant, className });
+  const newTab = target === '_blank';
   return (
-    <AriaButton type="button" {...(rest as AriaButtonProps)} className={cls} ref={ref as React.Ref<HTMLButtonElement>}>
+    <AriaLink {...rest} target={target} rel={newTab ? (rel ?? 'noopener noreferrer') : rel} className={cls} ref={ref}>
       {children}
-    </AriaButton>
+      {newTab && (
+        <>
+          <span className="oz-link__new-tab" aria-hidden="true">↗</span>
+          <span className="oz-visually-hidden"> {newTabLabel}</span>
+        </>
+      )}
+    </AriaLink>
   );
 });

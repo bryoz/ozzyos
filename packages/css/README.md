@@ -18,7 +18,7 @@ import '@ozzyos/css';
 </html>
 ```
 
-Links: a bare `<a>` already gets the link look. Add `.oz-link` to style a `<button>` as a link, or `.oz-link--standalone` for a link on its own line. The element follows what it does: `<a>` goes somewhere, `<button>` does something, whatever it looks like.
+Links: a bare `<a>` already gets the link look. Add `.oz-link--standalone` for a link on its own line, `.oz-button` to make a link look like a button, or `.oz-link` to make a `<button>` look like a link. The element follows what it does: `<a>` goes somewhere, `<button>` does something, whatever it looks like.
 
 ```html
 <p>Read our <a href="/privacy">privacy notice</a>. <button class="oz-link" type="button">Show details</button></p>
