@@ -60,6 +60,31 @@ const [errors, setErrors] = useState<FormErrors>({});
 
 With React Hook Form, pass its errors through and let the Form move focus: `useForm({ shouldFocusError: false })`, then `errors={Object.fromEntries(Object.entries(formState.errors).map(([name, e]) => [name, e?.message]))}`. Register each field with `name` so the Form can find it.
 
+- `Dialog` inside `DialogTrigger` (after the button that opens it), or controlled with `isOpen`/`onOpenChange`. Always modal: the page behind is inert and doesn't scroll.
+  - `title` (required; names it) and an optional `description` (linked with `aria-describedby`). `children` is the body, which scrolls while the header and footer stay put. `actions` are the footer buttons, primary first; `<Button slot="close">` closes the dialog. Either can be a function of `{ close }`.
+  - `variant`: `dialog` (centred; a bottom sheet below 30rem) or `drawer` (a full-height sheet from the inline-end edge; full screen below 30rem). `size` for a dialog: `sm` 25rem, `md` 35rem (default), `lg` 50rem.
+  - Closes with the close button (`closeLabel`, default "Close"), Escape, or a backdrop click; `isDismissable={false}` turns the backdrop off.
+  - Focus moves to the first field, or to the dialog when there's none, stays inside, and returns to the trigger. A `Form` inside works as on a page. One dialog at a time; only an `AlertDialog` may open on top of one.
+- `AlertDialog`: confirms something that can't be undone. `title` asks the question, `description` says what happens, `confirmLabel` names the action ("Delete project", not "OK"), `onConfirm`. No close button and the backdrop doesn't close it; Escape cancels; focus starts on Cancel (`cancelLabel`).
+
+```tsx
+<DialogTrigger>
+  <Button>Rename project</Button>
+  <Dialog
+    title="Rename project"
+    description="The new name shows everywhere straight away."
+    actions={<><Button slot="close" onPress={save}>Save</Button><Button variant="secondary" slot="close">Cancel</Button></>}
+  >
+    <TextField label="Project name" name="name" isRequired />
+  </Dialog>
+</DialogTrigger>
+
+<DialogTrigger>
+  <Button variant="secondary">Delete project</Button>
+  <AlertDialog title="Delete “dowlsoft.com relaunch”?" description="You can’t undo this." confirmLabel="Delete project" onConfirm={remove} />
+</DialogTrigger>
+```
+
 ```tsx
 <Select label="Delivery speed" isRequired defaultValue="standard" onChange={setSpeed}>
   <SelectOption id="economy">Economy</SelectOption>

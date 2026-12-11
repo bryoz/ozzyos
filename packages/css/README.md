@@ -111,3 +111,22 @@ Form in plain HTML:
 ```
 
 Moving focus to the summary after a failed submit is up to your script.
+
+Dialog in plain HTML: the classes style a native `<dialog>` opened with `showModal()`, which makes the page inert and handles Escape. Focus, the backdrop click and motion are up to your script; the React `Dialog` does them for you.
+
+```html
+<dialog class="oz-dialog" aria-labelledby="rename-title" aria-describedby="rename-desc">
+  <div class="oz-dialog__header">
+    <div class="oz-dialog__heading">
+      <h2 class="oz-dialog__title" id="rename-title">Rename project</h2>
+      <p class="oz-dialog__description" id="rename-desc">The new name shows everywhere straight away.</p>
+    </div>
+    <button class="oz-dialog__close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14"/></svg></button>
+  </div>
+  <div class="oz-dialog__body"><!-- fields --></div>
+  <div class="oz-form-actions">
+    <button class="oz-button">Save</button>
+    <button class="oz-button oz-button--secondary">Cancel</button>
+  </div>
+</dialog>
+```

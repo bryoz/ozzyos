@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: { index: 'src/index.ts', 'button/index': 'src/button/index.tsx', 'text-field/index': 'src/text-field/index.tsx', 'text-area/index': 'src/text-area/index.tsx', 'checkbox/index': 'src/checkbox/index.tsx', 'radio/index': 'src/radio/index.tsx', 'switch/index': 'src/switch/index.tsx', 'select/index': 'src/select/index.tsx', 'form/index': 'src/form/index.tsx' },
+  entry: { index: 'src/index.ts', 'button/index': 'src/button/index.tsx', 'text-field/index': 'src/text-field/index.tsx', 'text-area/index': 'src/text-area/index.tsx', 'checkbox/index': 'src/checkbox/index.tsx', 'radio/index': 'src/radio/index.tsx', 'switch/index': 'src/switch/index.tsx', 'select/index': 'src/select/index.tsx', 'form/index': 'src/form/index.tsx', 'dialog/index': 'src/dialog/index.tsx' },
   format: ['esm'],
   dts: true,
   sourcemap: true,

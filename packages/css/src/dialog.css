@@ -1,0 +1,205 @@
+/*
+ * Dialog, drawer and alert dialog.
+ *
+ *   .oz-dialog-overlay   the backdrop, fixed over the page   data-variant="dialog | drawer"  data-role="alertdialog"
+ *   .oz-dialog-modal     positions the panel                 data-size="sm | md | lg"
+ *   .oz-dialog           the panel: header, body, footer
+ *
+ * Below 30rem a dialog is a bottom sheet and a drawer fills the screen. An alert dialog stays centred.
+ * React Aria makes the page behind inert, locks its scroll and sets data-entering / data-exiting.
+ */
+@layer oz.components {
+  .oz-dialog-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--visual-viewport-height, 100dvh);
+    padding: var(--oz-dialog-margin);
+    background: var(--oz-overlay-backdrop);
+  }
+
+  .oz-dialog-overlay[data-variant="drawer"] {
+    justify-content: flex-end;
+    padding: 0;
+  }
+
+  .oz-dialog-modal {
+    display: flex;
+    width: min(100%, var(--oz-dialog-width-md));
+    max-height: 100%;
+  }
+
+  .oz-dialog-modal[data-size="sm"] { width: min(100%, var(--oz-dialog-width-sm)); }
+  .oz-dialog-modal[data-size="lg"] { width: min(100%, var(--oz-dialog-width-lg)); }
+
+  .oz-dialog-modal[data-variant="drawer"] {
+    width: min(100%, var(--oz-drawer-width));
+    height: 100%;
+  }
+
+  .oz-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-dialog-gap);
+    box-sizing: border-box;
+    width: 100%;
+    max-height: 100%;
+    padding: var(--oz-dialog-padding);
+    border: var(--oz-dialog-border-width) solid var(--oz-dialog-border);
+    border-radius: var(--oz-dialog-radius);
+    background: var(--oz-dialog-surface);
+    box-shadow: var(--oz-dialog-shadow);
+    color: var(--oz-fg-default);
+
+    /* Focus lands here only when there's no field; the title is read. No ring: it isn't a control. */
+    outline: 2px solid transparent;
+  }
+
+  .oz-dialog-modal[data-variant="drawer"] .oz-dialog {
+    height: 100%;
+    border-block: 0;
+    border-inline-end: 0;
+    border-radius: 0;
+  }
+
+  /* Plain HTML: a native <dialog> opened with showModal(). */
+  dialog.oz-dialog {
+    width: min(100% - 2 * var(--oz-dialog-margin), var(--oz-dialog-width-md));
+    max-height: calc(100dvh - 2 * var(--oz-dialog-margin));
+    margin: auto;
+  }
+
+  dialog.oz-dialog:not([open]) { display: none; }
+  dialog.oz-dialog::backdrop { background: var(--oz-overlay-backdrop); }
+
+  .oz-dialog__header {
+    display: flex;
+    gap: var(--oz-space-3);
+    align-items: flex-start;
+  }
+
+  .oz-dialog__heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--oz-space-2);
+    min-width: 0;
+  }
+
+  .oz-dialog__title {
+    margin: 0;
+    font-family: var(--oz-text-heading-md-family);
+    font-size: var(--oz-text-heading-md-size);
+    font-weight: var(--oz-text-heading-md-weight);
+    line-height: var(--oz-text-heading-md-line-height);
+    letter-spacing: var(--oz-text-heading-md-tracking);
+  }
+
+  .oz-dialog__description {
+    margin: 0;
+    font-size: var(--oz-text-body-md-size);
+    line-height: var(--oz-text-body-md-line-height);
+    color: var(--oz-fg-muted);
+  }
+
+  /* 44px target; pulled into the corner so it doesn't push the title down. */
+  .oz-dialog__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--oz-dialog-close-size);
+    height: var(--oz-dialog-close-size);
+    margin-block-start: calc((var(--oz-text-heading-md-size) * 1.2 - var(--oz-dialog-close-size)) / 2);
+    margin-inline-end: calc(var(--oz-space-3) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--oz-radius-sm);
+    background: transparent;
+    color: var(--oz-fg-default);
+    cursor: pointer;
+  }
+
+  .oz-dialog__close:where(:hover, [data-hovered]) { background: var(--oz-surface-hover); }
+
+  .oz-dialog__close svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  /* Scrolls; header and footer stay put. Padding keeps field focus rings inside the scroll area. */
+  .oz-dialog__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--oz-form-gap-field);
+    min-height: 0;
+    margin: calc(var(--oz-space-1) * -1);
+    padding: var(--oz-space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .oz-dialog__body:empty { display: none; }
+  .oz-dialog__body > * { margin-block: 0; }
+  .oz-dialog .oz-form-actions { margin-top: 0; }
+
+  /* Phones: a dialog rises from the bottom as a sheet; a drawer fills the screen. */
+  @media (width < 30rem) {
+    .oz-dialog-overlay[data-variant="dialog"]:not([data-role="alertdialog"]) {
+      align-items: flex-end;
+      padding: 10dvh 0 0;
+    }
+
+    .oz-dialog-overlay[data-variant="dialog"]:not([data-role="alertdialog"]) .oz-dialog-modal { width: 100%; }
+
+    .oz-dialog-overlay[data-variant="dialog"]:not([data-role="alertdialog"]) .oz-dialog {
+      border-bottom: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      padding-bottom: calc(var(--oz-dialog-padding) + env(safe-area-inset-bottom, 0px));
+    }
+
+    .oz-dialog-modal[data-variant="drawer"] { width: 100%; }
+    .oz-dialog-modal[data-variant="drawer"] .oz-dialog { border-inline-start: 0; }
+  }
+
+  /* Motion: the backdrop fades; a dialog fades and scales from 96%; a drawer or sheet slides in. */
+  .oz-dialog-overlay[data-entering] { animation: oz-dialog-fade var(--oz-dialog-duration) var(--oz-dialog-easing); }
+  .oz-dialog-overlay[data-exiting] { animation: oz-dialog-fade var(--oz-dialog-duration) var(--oz-dialog-easing) reverse; }
+  .oz-dialog-modal[data-entering] { animation: oz-dialog-scale var(--oz-dialog-duration) var(--oz-dialog-easing); }
+  .oz-dialog-modal[data-exiting] { animation: oz-dialog-scale var(--oz-dialog-duration) var(--oz-dialog-easing) reverse; }
+  .oz-dialog-modal[data-variant="drawer"]:where([data-entering], [data-exiting]) { animation-name: oz-dialog-slide-inline; }
+
+  @media (width < 30rem) {
+    .oz-dialog-overlay[data-variant="dialog"]:not([data-role="alertdialog"]) .oz-dialog-modal:where([data-entering], [data-exiting]) { animation-name: oz-dialog-slide-up; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .oz-dialog-modal:where([data-entering], [data-exiting]) { animation: none; }
+  }
+
+  @media (forced-colors: active) {
+    .oz-dialog { border-color: CanvasText; }
+    .oz-dialog__close:focus-visible { outline-color: Highlight; }
+  }
+
+  @keyframes oz-dialog-fade { from { opacity: 0; } }
+
+  @keyframes oz-dialog-scale { from { opacity: 0; transform: scale(0.96); } }
+
+  @keyframes oz-dialog-slide-inline { from { transform: translateX(100%); } }
+
+  @keyframes oz-dialog-slide-up { from { transform: translateY(100%); } }
+
+  /* The drawer comes from the left in right-to-left languages. */
+  @keyframes oz-dialog-slide-inline-rtl { from { transform: translateX(-100%); } }
+  .oz-dialog-modal[data-variant="drawer"]:dir(rtl):where([data-entering], [data-exiting]) { animation-name: oz-dialog-slide-inline-rtl; }
+}
