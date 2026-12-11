@@ -83,10 +83,11 @@ OzzyOS doesn't switch themes on its own. To follow the operating system, set the
 ### 4. Use components and tokens
 
 ```tsx
-import { AlertDialog, Button, Checkbox, CheckboxGroup, Dialog, DialogTrigger, Form, FormActions, FormSection, Radio, RadioGroup, Select, SelectOption, Switch, TextArea, TextField } from '@ozzyos/react';
+import { AlertDialog, Button, Checkbox, CheckboxGroup, Dialog, DialogTrigger, Form, FormActions, FormSection, Link, Radio, RadioGroup, Select, SelectOption, Switch, TextArea, TextField } from '@ozzyos/react';
 
 <Button onPress={save}>Save</Button>
-<Button variant="secondary" href="/docs">Read the docs</Button>
+<Link variant="button" buttonVariant="secondary" href="/docs">Read the docs</Link>
+<p>Read our <Link href="/privacy">privacy notice</Link>.</p>
 <TextField label="Email address" isRequired valueState="error" valueStateMessage="Enter a valid email address" />
 ```
 

@@ -7,7 +7,7 @@ import {
   type LinkProps as AriaLinkProps,
 } from 'react-aria-components';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'link';
 type Size = 'sm' | 'md' | 'lg';
 
 /** An accessible name is mandatory: visible children, or aria-label for icon-only buttons. */
@@ -16,7 +16,11 @@ type AccessibleName =
   | { children?: ReactNode; 'aria-label': string };
 
 type Common = AccessibleName & {
-  /** Visual style. Matches the Figma `variant` property. */
+  /**
+   * Visual style. Matches the Figma `variant` property.
+   * `link` looks like an inline link but stays a `<button>`, for an action inside text such as "Show details".
+   * `size` and `fullWidth` don't apply to it.
+   */
   variant?: Variant;
   /** Control size. Matches the Figma `size` property. */
   size?: Size;
@@ -33,7 +37,11 @@ type Common = AccessibleName & {
 };
 
 type AsButton = Common & Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href?: undefined };
-type AsLink = Common & Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href: string };
+/** @deprecated Use `<Link variant="button">` for a link that looks like a button. Removed in the next minor release. */
+type AsLink = Common & Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'isDisabled'> & {
+  /** @deprecated Use `<Link href variant="button">`. Removed in the next minor release. */
+  href: string;
+};
 
 export type ButtonProps = AsButton | AsLink;
 
@@ -43,7 +51,9 @@ export const buttonClassName = ({
   fullWidth,
   className,
 }: Pick<Common, 'variant' | 'size' | 'fullWidth' | 'className'>) =>
-  [
+  variant === 'link'
+    ? ['oz-link', className].filter(Boolean).join(' ')
+    : [
     'oz-button',
     variant !== 'primary' && `oz-button--${variant}`,
     size !== 'md' && `oz-button--${size}`,
@@ -54,7 +64,9 @@ export const buttonClassName = ({
     .join(' ');
 
 /**
- * Primary action control. Renders a `<button>`, or an `<a>` when `href` is set.
+ * Action control. Renders a `<button>`: screen readers say "button"; Enter and Space press it.
+ * `variant="link"` makes it look like a link. For navigation, use `Link` (`variant="button"` to look like this).
+ * `href` still renders an `<a>` but is deprecated in favour of `<Link variant="button">`.
  * Behaviour (press, keyboard, focus-visible, disabled) comes from React Aria;
  * styling comes from `.oz-button` in `@ozzyos/css`.
  */

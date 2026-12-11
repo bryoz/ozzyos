@@ -52,7 +52,7 @@ describe('Button', () => {
     expect(btn.getAttribute('data-control-state')).toBe('disabled');
   });
 
-  it('renders a link when href is set', () => {
+  it('still renders a link when href is set (deprecated: use Link variant="button")', () => {
     render(<Button href="/docs">Docs</Button>);
     const link = screen.getByRole('link', { name: 'Docs' });
     expect(link.getAttribute('href')).toBe('/docs');
@@ -71,7 +71,7 @@ describe('Button', () => {
         <Button variant="secondary">Secondary</Button>
         <Button variant="ghost">Ghost</Button>
         <Button controlState="disabled">Disabled</Button>
-        <Button href="#x">Link</Button>
+        <p>3 items. <Button variant="link">Show details</Button></p>
         <Button aria-label="Close"><svg aria-hidden="true" /></Button>
       </div>
     );

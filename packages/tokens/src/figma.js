@@ -46,7 +46,7 @@ const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
 
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
 const PARTS = {
-  FLOAT: ['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'border-width'],
+  FLOAT: ['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
   COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state'],
 };
 const componentScopes = (name, type) => {
@@ -55,7 +55,8 @@ const componentScopes = (name, type) => {
   const part = [...parts].reverse().find((p) => PARTS[type].includes(p)) ?? parts[0];
   if (type === 'FLOAT') {
     if (['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
-    if (part === 'radius') return ['CORNER_RADIUS'];
+    if (part === 'radius' || part === 'focus-radius') return ['CORNER_RADIUS'];
+    if (part === 'underline') return ['ALL_SCOPES']; // Figma has no scope for underline thickness
     if (part === 'border-width') return ['STROKE_FLOAT'];
     return ['GAP'];
   }
@@ -214,6 +215,7 @@ export function figmaData(brand) {
   const effectNames = new Set(effects.map((e) => e.name));
   const component = Object.entries(components).filter(([k, t]) => {
     if (t.$type === 'duration' || t.$type === 'cubicBezier') return false; // CSS only: Figma has no motion variables
+    if (t.$type === 'dimension' && /^[\d.]+em$/.test(String(t.$value))) return false; // CSS only: Figma can't store em
     if (t.$type !== 'shadow') return true;
     const ref = refOf(t.$value);
     if (!ref || !effectNames.has(ref.replace(/\./g, '/'))) throw new Error(`Component shadow must reference a shadow token: ${k} = ${t.$value}`);

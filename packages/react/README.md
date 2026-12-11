@@ -8,13 +8,13 @@ npm i @ozzyos/react @ozzyos/css
 
 ```tsx
 import '@ozzyos/css';
-import { Button } from '@ozzyos/react';
+import { Button, Link } from '@ozzyos/react';
 
 export function Actions() {
   return (
     <>
       <Button onPress={save}>Save</Button>
-      <Button variant="secondary" href="/docs">Read the docs</Button>
+      <Link variant="button" buttonVariant="secondary" href="/docs">Read the docs</Link>
       <Button variant="ghost" size="sm" aria-label="Close">×</Button>
     </>
   );
@@ -28,7 +28,8 @@ export function Actions() {
 
 Components:
 
-- `Button`: `variant` (`primary` | `secondary` | `ghost`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`), or `href` to render a link. `isDisabled` is deprecated; use `controlState="disabled"`.
+- `Button`: an action, always a `<button>`. `variant` (`primary` | `secondary` | `ghost` | `link`), `size` (`sm` | `md` | `lg`), `fullWidth`, `controlState` (`enabled` | `disabled`). `variant="link"` looks like an inline link, for an action inside text such as "Show details". `href` is deprecated: use `<Link variant="button">`. `isDisabled` is deprecated; use `controlState="disabled"`.
+- `Link`: navigation, always an `<a>` with a required `href`. `variant` `inline` (default, takes the size of the text around it), `standalone` (a link on its own line) or `button` (looks like a Button, with `buttonVariant`, `size` and `fullWidth`). Text links are always underlined; links have no disabled state. `target="_blank"` adds an arrow, "(opens in new tab)" for screen readers (change with `newTabLabel`) and `rel="noopener noreferrer"`. Client-side routing works through React Aria's `RouterProvider`.
 - `TextField`: `label`, `description`, `controlState` (`enabled` | `disabled` | `readOnly` | `displayOnly`), `valueState` (`neutral` | `error`) with `valueStateMessage`, and `isRequired`. Fields that aren't required show "(optional)".
 - `TextArea`: the same props as `TextField`, plus `rows` (default 3, minimum 2). Drag to resize vertically while editable. State a length limit in `description` and check it on submit.
 - `CheckboxGroup` with `Checkbox` options, and `RadioGroup` with `Radio` options: the same group props as `TextField` (`label` is the legend), plus `orientation` (`vertical` default, `horizontal` for two or three short options). The group owns the value state message. Options take `value`, a label as children, an optional `description`, and `controlState="disabled"` to disable one option. Display only shows the selected labels as text.

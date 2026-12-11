@@ -35,6 +35,16 @@ for (const brand of brands()) {
     assert.deepEqual(byName.get('form/max-width').scopes, ['WIDTH_HEIGHT']);
   });
 
+  test(`figma/${brand}: link tokens; em values stay CSS only`, () => {
+    const byName = new Map(figmaData(brand).component.map((v) => [v.name, v]));
+    assert.deepEqual(byName.get('link/text/enabled').value, { alias: 'fg/action', collection: 'color' });
+    assert.deepEqual(byName.get('link/text/hovered').scopes, ['TEXT_FILL']);
+    assert.deepEqual(byName.get('link/underline/hovered').value, { value: 2 });
+    assert.deepEqual(byName.get('link/focus-radius').value, { alias: 'radius/sm', collection: 'base' });
+    assert.deepEqual(byName.get('link/focus-radius').scopes, ['CORNER_RADIUS']);
+    assert.ok(!byName.has('link/underline-offset'));
+  });
+
   test(`figma/${brand}: dialog tokens; motion tokens stay CSS only`, () => {
     const data = figmaData(brand);
     const byName = new Map(data.component.map((v) => [v.name, v]));

@@ -1,0 +1,51 @@
+/*
+ * .oz-link — a link, inline in text or standalone on its own line.
+ * Works on <a class="oz-link" href> (@ozzyos/react <Link>) and on <button class="oz-link">, an action that looks
+ * like a link (<Button variant="link">). React Aria adds data-hovered, data-focus-visible and data-disabled.
+ * Always underlined: in dark mode the link colour is the text colour (WCAG 1.4.1).
+ * For a link that looks like a button, use .oz-button on the <a> (<Link variant="button">).
+ */
+@layer oz.components {
+  .oz-link {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--oz-link-focus-radius);
+    background: none;
+    color: var(--oz-link-text-enabled);
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: var(--oz-link-underline-enabled);
+    text-underline-offset: var(--oz-link-underline-offset);
+    cursor: pointer;
+  }
+
+  .oz-link:where(:hover, [data-hovered]) { color: var(--oz-link-text-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
+
+  /* Plain HTML gets :focus-visible; React Aria sets data-focus-visible. */
+  .oz-link:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
+
+  /* Standalone: a link on its own line, such as "View all orders". */
+  .oz-link--standalone {
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    letter-spacing: var(--oz-text-label-md-tracking);
+  }
+
+  /* Opens in a new tab: the arrow is decoration; the words are for screen readers. */
+  .oz-link__new-tab { display: inline-block; margin-inline-start: 0.15em; }
+
+  /* Only a <button> styled as a link can be disabled; links can't. */
+  .oz-link:where(:disabled, [data-disabled]) { color: var(--oz-fg-disabled); text-decoration-thickness: var(--oz-link-underline-enabled); cursor: not-allowed; }
+
+  @media (forced-colors: active) {
+    .oz-link, .oz-link:where(:hover, [data-hovered]) { color: LinkText; }
+    .oz-link:where(:focus-visible, [data-focus-visible]) { outline-color: Highlight; }
+    .oz-link:where(:disabled, [data-disabled]) { color: GrayText; }
+  }
+}

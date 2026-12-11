@@ -1,0 +1,17 @@
+{
+  "link": {
+    "$description": "Link: inline in text or standalone on its own line. Always underlined, because in dark mode fg.action equals fg.default. No new colours.",
+    "text": {
+      "$type": "color",
+      "enabled": { "$value": "{fg.action}", "$description": "The link colour" },
+      "hovered": { "$value": "{fg.action-hover}", "$description": "Visual state Hovered" }
+    },
+    "underline": {
+      "$type": "dimension",
+      "enabled": { "$value": "1px", "$description": "Underline thickness at rest. Figma: set by hand on ↳ Link (text decoration can't take a variable)" },
+      "hovered": { "$value": "2px", "$description": "Underline thickness on hover. Figma: set by hand on ↳ Link (text decoration can't take a variable)" }
+    },
+    "underline-offset": { "$type": "dimension", "$value": "0.15em", "$description": "Scales with the text. CSS only: Figma can't store em" },
+    "focus-radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Rounds the focus ring around a link" }
+  }
+}

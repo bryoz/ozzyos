@@ -7,7 +7,7 @@ const meta = {
   component: Button,
   args: { children: 'Get started', variant: 'primary', size: 'md' },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'] },
+    variant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost', 'link'] },
     size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
   },
 } satisfies Meta<typeof Button>;
@@ -18,7 +18,12 @@ export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: 'secondary' } };
 export const Ghost: Story = { args: { variant: 'ghost' } };
 export const Disabled: Story = { args: { controlState: 'disabled' } };
-export const AsLink: Story = { args: { href: '#', children: 'Read the docs' } as never };
+/** An action inside text that looks like a link. Still a <button>. For navigation that looks like a button, use <Link variant="button">. */
+export const LinkStyle: Story = {
+  render: () => (
+    <p className="oz-text-body-md">3 items in your basket. <Button variant="link">Show details</Button></p>
+  ),
+};
 export const Sizes: Story = {
   render: () => (
     <div className="oz-cluster">
