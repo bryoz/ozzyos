@@ -17,7 +17,8 @@
   },
   "sideEffects": false,
   "files": [
-    "dist"
+    "dist",
+    "AGENTS.md"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

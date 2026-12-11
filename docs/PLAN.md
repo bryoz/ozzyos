@@ -43,7 +43,7 @@ Core → semantic → brand; CSS scopes `[data-brand][data-theme]`; contrast gat
 - Chromatic workflow stays path-filtered with TurboSnap to stay within 5,000 free snapshots/month.
 
 ### Figma components
-Library built from tokens (Variables) + components with variant props mirroring React props; generated via Figma MCP from Storybook/source, refined by hand. Code Connect deferred (needs Organization plan). Limit Figma to foundations + core components.
+Library built from tokens (Variables) + components with variant props mirroring React props; generated via Figma MCP from Storybook/source, refined by hand. Code Connect deferred (needs Organization plan); until then, code-first component descriptions and `packages/react/AGENTS.md` tell AI tools which component and props to use. Limit Figma to foundations + core components.
 
 ### Inventory
 | Tier | Marketing/blog | SaaS |

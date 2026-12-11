@@ -1,0 +1,89 @@
+# OzzyOS React: rules for AI tools
+
+You're building UI with `@ozzyos/react`, perhaps from a Figma design. Follow these rules. The full API is in each component's TypeScript types and in Storybook.
+
+## Always
+
+- Import components from `@ozzyos/react`, and the styles once with `import '@ozzyos/css'`. Set `data-brand` and `data-theme` on `<html>`.
+- Use an OzzyOS component whenever one exists. Don't rebuild one from `<div>`s, and don't copy the class names or styles that Figma's design-to-code output gives you.
+- For anything else, style with the semantic CSS variables (`--oz-surface-*`, `--oz-fg-*`, `--oz-border-*`, `--oz-space-*`, `--oz-radius-*`, `--oz-focus`). Never use raw colours, raw sizes or the `--oz-color-*` primitives.
+- For type, choose the HTML element for meaning and an `oz-text-*` class for the look: `<h2 className="oz-text-heading-md">`.
+
+## Reading a Figma design
+
+Each Figma component's description starts with the code to use, then maps its properties to props. Read it. In short:
+
+| Figma property | Prop |
+|---|---|
+| `Label` | `label` on fields and groups, `children` on Button, Link, Checkbox, Radio and Switch |
+| `Legend` | `label` on CheckboxGroup and RadioGroup, `legend` on FormSection |
+| `Description` (when shown) | `description` |
+| `Optional = False` | `isRequired` (fields that aren't required show "(optional)" by themselves) |
+| `Value state message` | `valueStateMessage` |
+| `Control state = Enabled / Disabled / Read only / Display only` | `controlState="enabled" / "disabled" / "readOnly" / "displayOnly"` |
+| `Value state = Neutral / Error` | `valueState="neutral" / "error"` |
+| `variant`, `size`, `Size`, `Orientation` | the same prop, lower case |
+| `Visual state`, `Focused` | **No prop.** The browser sets them. Never pass them. |
+
+These Figma components aren't components in code. Don't build them:
+
+| Figma | Code |
+|---|---|
+| Option | `<SelectOption id>` inside a `<Select>` |
+| Select list | rendered by `<Select>` |
+| Error summary | `<Form errorSummary errors={…}>` |
+| Bottom sheet | a `<Dialog>`; it becomes a sheet below 30rem |
+| Dialog close button, Backdrop | added by `<Dialog>` and `<AlertDialog>` |
+
+## Link or Button
+
+- **It goes somewhere** (another page or URL): `<Link href>`. It renders an `<a>`.
+  - In text: `<Link href="/privacy">privacy notice</Link>`.
+  - On its own line: `<Link href="/orders" variant="standalone">`.
+  - Looks like a button: `<Link href="/start" variant="button" buttonVariant="primary" size="md">`. In Figma this is a Link with a Button drawn inside it. Output one `<Link>`, never a `<Button>` inside a `<Link>`.
+- **It does something on this page** (submit, open, save, show more): `<Button onPress>`. It renders a `<button>`.
+  - Looks like a link: `<Button variant="link" onPress>Show details</Button>`.
+- Don't give Button an `href`. It's deprecated.
+
+## Choosing a component
+
+| Need | Use |
+|---|---|
+| Short text | `TextField` |
+| Long text | `TextArea` |
+| Agree to one thing | `Checkbox` on its own |
+| Pick several | `CheckboxGroup` |
+| Pick one of 2 to 4 | `RadioGroup` |
+| Pick one of 5 to 15 | `Select` with `SelectOption`s; group them with `SelectSection title` |
+| A setting that applies straight away | `Switch` |
+| A form | `Form`, with `FormSection` for groups and `FormActions` for the buttons |
+| A task on top of the page | `Dialog` inside a `DialogTrigger`; `variant="drawer"` for a side panel |
+| Confirm one action | `AlertDialog` |
+
+## Forms
+
+- Pass errors by field name: `<Form errors={{ email: 'Enter an email address' }}>`. Give each field a `name`.
+- Switch a whole form between edit and view with `controlState` on the `Form`.
+- Don't disable the submit button to show errors. Validate on submit.
+
+## Example
+
+```tsx
+import { Button, Form, FormActions, FormSection, Link, Select, SelectOption, TextField } from '@ozzyos/react';
+
+<Form errors={errors} errorSummary onSubmit={save}>
+  <FormSection legend="Contact">
+    <TextField name="email" label="Email address" type="email" isRequired />
+    <Select name="country" label="Country">
+      <SelectOption id="nz">New Zealand</SelectOption>
+      <SelectOption id="au">Australia</SelectOption>
+      {/* … 5 to 15 options in all */}
+    </Select>
+  </FormSection>
+  <p>Read our <Link href="https://dowlsoft.com/privacy">privacy notice</Link>.</p>
+  <FormActions>
+    <Button type="submit">Save</Button>
+    <Button variant="secondary" onPress={cancel}>Cancel</Button>
+  </FormActions>
+</Form>
+```
