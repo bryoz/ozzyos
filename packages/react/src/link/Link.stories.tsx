@@ -1,14 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
-import { Button } from '../button/index.js';
+import { buttonClassName } from '../button/index.js';
 import { Link } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
   title: 'Components/Link',
   component: Link,
-  args: { href: '#privacy', children: 'privacy notice', variant: 'inline' },
-  argTypes: { variant: { control: 'inline-radio', options: ['inline', 'standalone'] } },
+  args: { href: '#privacy', children: 'privacy notice', variant: 'inline', target: undefined },
+  argTypes: {
+    variant: { control: 'inline-radio', options: ['inline', 'standalone', 'button'] },
+    buttonVariant: { control: 'inline-radio', options: ['primary', 'secondary', 'ghost'], if: { arg: 'variant', eq: 'button' } },
+    size: { control: 'inline-radio', options: ['sm', 'md', 'lg'], if: { arg: 'variant', eq: 'button' } },
+    target: { control: 'inline-radio', options: [undefined, '_blank'], labels: { undefined: 'same tab', _blank: '_blank (new tab)' } },
+  },
 } satisfies Meta<typeof Link>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -36,27 +42,17 @@ export const NewTab: Story = {
   ),
 };
 
-/** Looks and behaviour are separate: Link is always an <a>, Button always a <button>; a variant borrows the other's look. */
-export const LinkAsButtonAndButtonAsLink: Story = {
+/** variant="button": a link that looks like a Button, for a call to action that navigates. Still an <a>: screen readers say "link" and Enter follows it. buttonVariant and size set the look. */
+export const ButtonVariant: Story = {
   render: () => (
-    <div className="oz-stack">
-      <div>
-        <p className="oz-text-overline">Goes somewhere, looks like a button: &lt;Link variant="button"&gt; → &lt;a&gt;</p>
-        <div className="oz-cluster">
-          <Link href="#start" variant="button">Get started</Link>
-          <Link href="#docs" variant="button" buttonVariant="secondary">Read the docs</Link>
-        </div>
-      </div>
-      <div>
-        <p className="oz-text-overline">Does something, looks like a link: &lt;Button variant="link"&gt; → &lt;button&gt;</p>
-        <p className="oz-text-body-md">3 items in your basket. <Button variant="link">Show details</Button></p>
-      </div>
+    <div className="oz-cluster">
+      <Link href="#start" variant="button">Get started</Link>
+      <Link href="#docs" variant="button" buttonVariant="secondary">Read the docs</Link>
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    await expect(canvas.getByRole('link', { name: 'Get started' }).tagName).toBe('A');
-    await expect(canvas.getByRole('button', { name: 'Show details' }).tagName).toBe('BUTTON');
+    const link = within(canvasElement).getByRole('link', { name: 'Get started' });
+    await expect(link.tagName).toBe('A');
   },
 };
 
@@ -69,24 +65,27 @@ const states = (style: string, text: string) => (
   </div>
 );
 
-/** Enabled, hovered and focused, inline and standalone, in every brand and mode. */
+/** Enabled, hovered and focused for each variant, in every brand and mode. */
 export const AllStates: Story = {
   parameters: { chromatic: { modes: allModes } },
   render: () => (
     <div className="oz-stack">
       {states('oz-link oz-text-body-md', 'privacy notice')}
       {states('oz-link oz-link--standalone', 'View all orders')}
+      {states(buttonClassName({ variant: 'primary' }), 'Get started')}
     </div>
   ),
 };
 
-/** Windows High Contrast: Chromatic snapshots this story with forced colours active. */
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   render: () => (
     <div className="oz-stack">
-      <p className="oz-text-body-md">Read our <Link href="#p">privacy notice</Link>. <Button variant="link">Show details</Button></p>
+      <p className="oz-text-body-md">Read our <Link href="#p">privacy notice</Link>.</p>
       <Link href="#o" variant="standalone">View all orders</Link>
+      <Link href="#s" variant="button">Get started</Link>
     </div>
   ),
-  parameters: { chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters },
+  decorators: forcedColors.decorators,
 };

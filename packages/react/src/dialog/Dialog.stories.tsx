@@ -6,6 +6,7 @@ import { Select, SelectOption } from '../select/index.js';
 import { TextArea } from '../text-area/index.js';
 import { TextField } from '../text-field/index.js';
 import { AlertDialog, Dialog, DialogTrigger } from './index.js';
+import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const Fields = () => (
   <>
@@ -125,7 +126,9 @@ export const Alert: Story = {
   },
 };
 
+/** Forced colours (Windows High Contrast): every part stays visible and every state told apart. Chromatic snapshots it with forced colours on; see Foundations › Forced colours. */
 export const ForcedColors: Story = {
   ...AllStates,
-  parameters: { chromatic: { forcedColors: 'active', modes: { light: { brand: 'ozzy', theme: 'light' } } } },
+  parameters: { ...forcedColors.parameters },
+  decorators: forcedColors.decorators,
 };
