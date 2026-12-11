@@ -147,6 +147,11 @@
     overscroll-behavior: contain;
   }
 
+  .oz-dialog__body:focus-visible {
+    outline: 2px solid var(--oz-focus);
+    outline-offset: -2px;
+  }
+
   .oz-dialog__body:empty { display: none; }
   .oz-dialog__body > * { margin-block: 0; }
   .oz-dialog .oz-form-actions { margin-top: 0; }
@@ -188,7 +193,7 @@
 
   @media (forced-colors: active) {
     .oz-dialog { border-color: CanvasText; }
-    .oz-dialog__close:focus-visible { outline-color: Highlight; }
+    .oz-dialog__close:focus-visible, .oz-dialog__body:focus-visible { outline-color: Highlight; }
   }
 
   @keyframes oz-dialog-fade { from { opacity: 0; } }

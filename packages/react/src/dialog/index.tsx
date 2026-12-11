@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import {
   Button as AriaButton,
   Dialog as AriaDialog,
@@ -72,8 +72,22 @@ function Body({ children }: { children: ReactNode }) {
     const field = ref.current && firstField(ref.current);
     if (field) field.focus();
   }, []);
+  // A body that scrolls must be reachable by keyboard, so it joins the tab order only while it overflows.
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setScrolls(el.scrollHeight > el.clientHeight + 1);
+    check();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    for (const child of el.children) observer.observe(child);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <div className="oz-dialog__body" ref={ref}>
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region must be focusable so keyboard users can scroll it (WCAG 2.1.1).
+    <div className="oz-dialog__body" ref={ref} tabIndex={scrolls ? 0 : undefined}>
       {children}
     </div>
   );
