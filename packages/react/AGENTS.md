@@ -23,6 +23,7 @@ Each Figma component's description starts with the code to use, then maps its pr
 | `Control state = Enabled / Disabled / Read only / Display only` | `controlState="enabled" / "disabled" / "readOnly" / "displayOnly"` |
 | `Value state = Neutral / Error` | `valueState="neutral" / "error"` |
 | `variant`, `size`, `Size`, `Orientation` | the same prop, lower case |
+| Text `Variant = Heading L …` / `Tag` / `Tone` | `variant="heading-lg" …` / `tag` / `tone` |
 | `Visual state`, `Focused` | **No prop.** The browser sets them. Never pass them. |
 
 These Figma components aren't components in code. Don't build them:
@@ -49,6 +50,8 @@ These Figma components aren't components in code. Don't build them:
 
 | Need | Use |
 |---|---|
+| A heading | `<Text variant="heading-md" tag="h2">`: pick `tag` from the page outline, `variant` from the design. A heading look always needs an h tag |
+| Body copy, captions, small print | `<Text>` (a `<p>` in body-md); `tone="muted"` for secondary text. Don't hand-write `<p className="oz-text-…">` in React |
 | Short text | `TextField` |
 | Long text | `TextArea` |
 | Agree to one thing | `Checkbox` on its own |
