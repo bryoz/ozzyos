@@ -103,6 +103,9 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma plugin**: tokens ✅, CSS foundation ✅ partial, Figma plugin v1. *Outcome:* Figma ↔ JSON round trip < 15 min; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
+- **Next up (Phase 2, in order):**
+  1. **Text:** one typography component (`variant` sets the look, `tag` sets the element). Figma proposal revision 3, awaiting approval.
+  2. **OzProvider:** one provider an app wraps around everything. It sets the locale (passed to React Aria's `I18nProvider`) and holds the components' built-in words, English by default and translatable once: "(optional)" (hard-coded today in `field.tsx` and Select), "Close", "There’s a problem", "(opens in new tab)", On/Off. Component props stay as one-off overrides. Own proposal and PR.
 - **Phase 4 — Hardening**: docs, deprecation policy, bundle budgets (per-component < 10 kB gz excl. React/React Aria), plugin auto-commit.
 
 ## Costs (unchanged)
