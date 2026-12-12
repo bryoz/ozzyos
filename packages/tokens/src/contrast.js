@@ -27,6 +27,8 @@ const PAIRS = [
   ...['warning', 'error', 'success', 'info'].map((s) => [`status.on-${s}`, `status.${s}`, 4.5]),
   // Status text on cards, where inline validation sits. Warning is fill-only.
   ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.raised', 4.5]),
+  // <Text tone> puts status text on the page too.
+  ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.bg', 4.5]),
   // Warning and error must not be confused: their fills need a clear lightness gap.
   ['status.warning', 'status.error', 3],
   ['border.strong', 'surface.bg', 3],

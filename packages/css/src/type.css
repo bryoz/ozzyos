@@ -121,3 +121,22 @@
     text-transform: var(--oz-text-code-case);
   }
 }
+
+/*
+ * .oz-text — @ozzyos/react <Text>: a text style class plus no margins. Headings keep text-wrap: balance (base.css);
+ * everything else wraps "pretty". Text always wraps: there is no truncation.
+ * Tones colour text with the existing fg colours. With no tone, text inherits its colour.
+ * Colour never carries meaning alone (WCAG 1.4.1): error and success text says so in words.
+ */
+@layer oz.base {
+  .oz-text { margin: 0; }
+  .oz-text:where(:not(h1, h2, h3, h4, h5, h6)) { text-wrap: pretty; }
+
+  .oz-text-tone-default { color: var(--oz-fg-default); }
+  .oz-text-tone-muted { color: var(--oz-fg-muted); }
+  .oz-text-tone-error { color: var(--oz-fg-error); }
+  .oz-text-tone-success { color: var(--oz-fg-success); }
+
+  /* Letter spacing breaks joined-up scripts (Arabic) and looks wrong in Chinese, Japanese and Korean. */
+  [class*="oz-text-"]:lang(ar, fa, ur, zh, ja, ko) { letter-spacing: 0; }
+}
