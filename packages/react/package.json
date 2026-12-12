@@ -35,6 +35,10 @@
       "types": "./dist/link/index.d.ts",
       "import": "./dist/link/index.js"
     },
+    "./text": {
+      "types": "./dist/text/index.d.ts",
+      "import": "./dist/text/index.js"
+    },
     "./text-field": {
       "types": "./dist/text-field/index.d.ts",
       "import": "./dist/text-field/index.js"

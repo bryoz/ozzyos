@@ -2,6 +2,8 @@ export { Button } from './button/index.js';
 export type { ButtonProps } from './button/index.js';
 export { Link } from './link/index.js';
 export type { LinkProps } from './link/index.js';
+export { Text } from './text/index.js';
+export type { TextProps, TextVariant, TextTag, TextTone } from './text/index.js';
 export { TextField } from './text-field/index.js';
 export type { TextFieldProps } from './text-field/index.js';
 export { TextArea } from './text-area/index.js';
