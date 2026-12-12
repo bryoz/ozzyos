@@ -5,6 +5,7 @@ import { Label, Text } from 'react-aria-components';
 import { ValueStateMessage } from '../field/field.js';
 import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
+import { useOzMessages } from '../provider/index.js';
 
 export type ChoiceGroupProps = {
   /** Visible legend for the group. Always shown. */
@@ -30,6 +31,7 @@ export const DisplayContext = createContext<ReadonlySet<string> | null>(null);
 
 /** Works out the props a React Aria group needs, and the parts every group renders. */
 export function useChoiceGroup<P extends ChoiceGroupProps & { 'aria-describedby'?: string }>(props: P) {
+  const { optional: optionalText } = useOzMessages();
   /* eslint-disable-next-line @typescript-eslint/no-unused-vars -- children render inside the group */
   const { label, description, controlState: ownControlState = 'enabled', valueState: ownValueState = 'neutral', valueStateMessage: ownMessage, orientation = 'vertical', isRequired, className, children, ...rest } = props;
   // Inside a Form: its control state and its errors (by name) apply too.
@@ -61,7 +63,7 @@ export function useChoiceGroup<P extends ChoiceGroupProps & { 'aria-describedby'
   const legend = (
     <Label className="oz-field__label">
       {label}
-      {!isRequired && <span className="oz-field__optional"> (optional)</span>}
+      {!isRequired && <span className="oz-field__optional"> {optionalText}</span>}
     </Label>
   );
   const hint = description != null && (

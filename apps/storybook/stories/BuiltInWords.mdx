@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { builtInWords, enMessages } from '@ozzyos/react';
+
+<Meta title="Foundations/Built-in words" />
+
+# Built-in words
+
+These are the only words OzzyOS components show on their own. Everything else (labels, descriptions, options, messages) comes from your app. To use another language, translate these and pass them to `OzProvider`:
+
+```tsx
+import { OzProvider } from '@ozzyos/react';
+import fr from './locales/fr/ozzyos.json'; // your translation of @ozzyos/react/messages/en.json
+
+<OzProvider locale="fr-FR" messages={fr}>
+  <App />
+</OzProvider>
+```
+
+The English file ships as **`@ozzyos/react/messages/en.json`**. Load it into your translation tool (i18next, Lingui, Phrase, Crowdin…) as the source. Any word you leave out stays English. A component's own prop wins over the provider, for one-off wording.
+
+This table is generated from the code, so it's always complete.
+
+<table>
+  <thead><tr><th>Key</th><th>English</th><th>Where it appears</th><th>Prop that overrides it</th></tr></thead>
+  <tbody>
+    {Object.entries(builtInWords).map(([key, info]) => (
+      <tr key={key}><td><code>{key}</code></td><td>{enMessages[key]}</td><td>{info.usedBy}</td><td>{info.prop ? <code>{info.prop}</code> : 'None'}</td></tr>
+    ))}
+  </tbody>
+</table>
+
+React Aria's own words, such as screen reader announcements, come translated by React Aria for the `locale` you set.
+
+## Adding a word
+
+A component never types a word in. Add a key to `OzMessages` in `packages/react/src/provider/messages.ts`, its English to `packages/react/messages/en.json` and an entry to `builtInWords`, then read it with `useOzMessages()`. A test fails if a word is missing, unused or typed into a component.

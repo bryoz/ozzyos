@@ -14,6 +14,7 @@ import {
 import { Form as AriaForm, type FormProps as AriaFormProps } from 'react-aria-components';
 import { kebab, type ControlState } from '../states.js';
 import { FormContext, isError, type FormErrors } from './context.js';
+import { useOzMessages } from '../provider/index.js';
 
 export type { FormErrors } from './context.js';
 
@@ -30,7 +31,7 @@ export type FormProps = Omit<AriaFormProps, 'validationBehavior' | 'validationEr
   errors?: FormErrors;
   /** Show a summary of the errors at the top after a failed submit, and move focus to it. For forms with more than one section or five fields. */
   errorSummary?: boolean;
-  /** Heading of the error summary. Default "There’s a problem". */
+  /** Heading of the error summary. Default: the `errorSummaryTitle` word from OzProvider ("There’s a problem" in English). */
   errorSummaryTitle?: ReactNode;
   children: ReactNode;
   className?: string;
@@ -68,12 +69,14 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(props, 
     controlState = 'enabled',
     errors = NO_ERRORS,
     errorSummary = false,
-    errorSummaryTitle = 'There’s a problem',
+    errorSummaryTitle: ownErrorSummaryTitle,
     className,
     children,
     onSubmit,
     ...rest
   } = props;
+  const messages = useOzMessages();
+  const errorSummaryTitle = ownErrorSummaryTitle ?? messages.errorSummaryTitle;
   const formRef = useRef<HTMLFormElement | null>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const titleId = useId();

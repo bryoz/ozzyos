@@ -18,6 +18,7 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "messages",
     "AGENTS.md"
   ],
   "main": "./dist/index.js",
@@ -27,6 +28,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./provider": {
+      "types": "./dist/provider/index.d.ts",
+      "import": "./dist/provider/index.js"
+    },
+    "./messages/en.json": "./messages/en.json",
     "./button": {
       "types": "./dist/button/index.d.ts",
       "import": "./dist/button/index.js"

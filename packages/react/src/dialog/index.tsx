@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { Button } from '../button/index.js';
 import { FormActions } from '../form/index.js';
+import { useOzMessages } from '../provider/index.js';
 
 export { DialogTrigger };
 export type { DialogTriggerProps };
@@ -36,7 +37,7 @@ export interface DialogProps extends OverlayProps {
   size?: 'sm' | 'md' | 'lg';
   /** Clicking the backdrop closes it. Default true; turn off when losing input would hurt. Escape and the close button still work. */
   isDismissable?: boolean;
-  /** Accessible name of the close button. Default "Close". */
+  /** Accessible name of the close button. Default: the `close` word from OzProvider ("Close" in English). */
   closeLabel?: string;
   className?: string;
 }
@@ -50,7 +51,7 @@ export interface AlertDialogProps extends OverlayProps {
   children?: ReactNode;
   /** Names the action: "Delete project", not "OK". */
   confirmLabel: string;
-  /** Default "Cancel". Focus starts here. */
+  /** Default: the `cancel` word from OzProvider ("Cancel" in English). Focus starts here. */
   cancelLabel?: string;
   onConfirm: () => void;
   className?: string;
@@ -147,7 +148,9 @@ function Panel({
  * Put it inside `<DialogTrigger>` after the button that opens it, or control it with `isOpen`/`onOpenChange`.
  * Focus moves to the first field (or the dialog), stays inside, and returns to the trigger on close.
  */
-export function Dialog({ title, description, children, actions, variant = 'dialog', size = 'md', isDismissable = true, closeLabel = 'Close', className, ...overlay }: DialogProps) {
+export function Dialog({ title, description, children, actions, variant = 'dialog', size = 'md', isDismissable = true, closeLabel: ownCloseLabel, className, ...overlay }: DialogProps) {
+  const messages = useOzMessages();
+  const closeLabel = ownCloseLabel || messages.close;
   return (
     <ModalOverlay {...overlay} isDismissable={isDismissable} className={['oz-dialog-overlay', className].filter(Boolean).join(' ')} data-variant={variant}>
       <Modal className="oz-dialog-modal" data-variant={variant} data-size={variant === 'dialog' ? size : undefined}>
@@ -163,7 +166,9 @@ export function Dialog({ title, description, children, actions, variant = 'dialo
  * Confirms something that can't be undone. No close button; the backdrop doesn't close it;
  * Escape cancels; focus starts on Cancel. The confirm button names the action.
  */
-export function AlertDialog({ title, description, children, confirmLabel, cancelLabel = 'Cancel', onConfirm, className, ...overlay }: AlertDialogProps) {
+export function AlertDialog({ title, description, children, confirmLabel, cancelLabel: ownCancelLabel, onConfirm, className, ...overlay }: AlertDialogProps) {
+  const messages = useOzMessages();
+  const cancelLabel = ownCancelLabel ?? messages.cancel;
   return (
     <ModalOverlay {...overlay} isDismissable={false} className={['oz-dialog-overlay', className].filter(Boolean).join(' ')} data-variant="dialog" data-role="alertdialog">
       <Modal className="oz-dialog-modal" data-variant="dialog" data-size="sm">

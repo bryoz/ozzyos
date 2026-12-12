@@ -1,3 +1,5 @@
+export { OzProvider, useOzMessages, builtInWords, enMessages } from './provider/index.js';
+export type { OzProviderProps, OzMessages } from './provider/index.js';
 export { Button } from './button/index.js';
 export type { ButtonProps } from './button/index.js';
 export { Link } from './link/index.js';
