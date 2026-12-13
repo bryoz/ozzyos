@@ -37,6 +37,19 @@
    - **A code-first description on every component** (see below).
 6. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
 
+## Deprecating and removing
+
+Retire a prop in two steps, never one:
+
+1. **Deprecate it in a minor release.** Keep it working. Add JSDoc in exactly this form: `@deprecated Use X. Removed in 0.N.0.`, where 0.N.0 is at least two minor releases after this one. Call `warnDeprecated(key, message)` (from `src/deprecated.ts`) where the prop is used, so it warns once in development. Update the README's Deprecations list, `AGENTS.md` and the changeset (under "Deprecated").
+2. **Remove it in that release, or later.** Delete the prop, its warning and its tests, and say so in the changeset under "Removed", with the replacement.
+
+A test (`packages/react/test/deprecations.test.tsx`) fails if a `@deprecated` lacks "Use … Removed in x.y.z.", if a deprecated prop doesn't warn, or if the package version has reached a removal version that's still in the code. While we're on 0.x, a minor release may remove things; from 1.0, removals wait for a major.
+
+## Bundle budget
+
+Each component's own code must stay under 10 kB minified and gzipped, with React and React Aria excluded (apps share those). `pnpm --filter @ozzyos/react size` checks it after a build, and CI fails over budget. CI also reports each component's size with React Aria in the job summary, so a jump is visible in review.
+
 ## Figma component descriptions
 
 AI tools read a component's description when they turn a design into code. Figma's design-to-code output includes it and tells the tool to follow it. Write every description in this order:
