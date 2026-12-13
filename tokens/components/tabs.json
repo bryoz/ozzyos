@@ -11,7 +11,7 @@
       "$type": "color",
       "hovered": { "$value": "{surface.hover}", "$description": "Behind a hovered tab" }
     },
-    "divider": { "$type": "color", "$value": "{border.default}", "$description": "Line under the tab list. Decorative: the indicator marks the selected tab" },
+    "divider": { "$type": "color", "$value": "{border.strong}", "$description": "Line under the tab list. border.strong so it shows in every mode (border.default matches the Ozzy dark page)" },
     "min-height": { "$type": "dimension", "$value": "{field.min-height}", "$description": "44px touch target" },
     "padding-inline": { "$type": "dimension", "$value": "{space.4}", "$description": "Inside each tab" },
     "gap": { "$type": "dimension", "$value": "{space.1}", "$description": "Between tabs" },

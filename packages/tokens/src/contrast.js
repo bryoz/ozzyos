@@ -78,6 +78,8 @@ const PAIRS = [
     ['tabs.text.selected', bg, 4.5],
     ['tabs.text.selected', `tabs.surface.hovered over ${bg}`, 4.5],
     ['tabs.indicator', bg, 3],
+    // The divider shows the list's edge in every mode, though the indicator alone marks the selected tab.
+    ['tabs.divider', bg, 3],
   ]),
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
