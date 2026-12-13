@@ -1,0 +1,78 @@
+/*
+ * .oz-tabs — views of one thing on one page, one view at a time.
+ * Markup (@ozzyos/react <Tabs>, from React Aria):
+ *   .oz-tabs > .oz-tabs__list[role=tablist] > .oz-tabs__tab[role=tab] … + .oz-tabs__panel[role=tabpanel]
+ * React Aria sets data-selected, data-hovered, data-focus-visible and data-disabled on each tab.
+ * Plain HTML can use aria-selected="true" and aria-disabled="true" instead.
+ * Horizontal only. The selected tab has a 2px indicator, not a fill. On narrow screens the list scrolls sideways.
+ */
+@layer oz.components {
+  .oz-tabs { display: flex; flex-direction: column; min-width: 0; }
+
+  .oz-tabs__list {
+    display: flex;
+    gap: var(--oz-tabs-gap);
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+
+    /* The divider is drawn inside the list so the selected tab's indicator covers it. */
+    box-shadow: inset 0 -1px 0 var(--oz-tabs-divider);
+  }
+
+  .oz-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--oz-tabs-min-height);
+    padding-inline: var(--oz-tabs-padding-inline);
+    border-radius: var(--oz-radius-sm) var(--oz-radius-sm) 0 0;
+    color: var(--oz-tabs-text-enabled);
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    letter-spacing: var(--oz-text-label-md-tracking);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .oz-tabs__tab:where(:hover, [data-hovered]):where(:not([data-disabled], [aria-disabled='true'])) {
+    background: var(--oz-tabs-surface-hovered);
+    color: var(--oz-tabs-text-selected);
+  }
+
+  .oz-tabs__tab:where([data-selected], [aria-selected='true']) { color: var(--oz-tabs-text-selected); }
+
+  .oz-tabs__tab:where([data-selected], [aria-selected='true'])::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--oz-tabs-indicator);
+  }
+
+  /* Inset, so the scrolling list doesn't clip the ring. */
+  .oz-tabs__tab:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: -2px; }
+
+  .oz-tabs__tab:where([data-disabled], [aria-disabled='true']) { color: var(--oz-fg-disabled); cursor: not-allowed; }
+
+  /* The panel holds no chrome: its content sets the layout. */
+  .oz-tabs__panel { margin-block-start: var(--oz-tabs-panel-gap); border-radius: var(--oz-radius-sm); }
+  .oz-tabs__panel:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
+
+  @media (forced-colors: active) {
+    .oz-tabs__list { box-shadow: inset 0 -1px 0 CanvasText; }
+    .oz-tabs__tab { color: ButtonText; }
+    .oz-tabs__tab:where([data-selected], [aria-selected='true'])::after { background: Highlight; }
+
+    .oz-tabs__tab:where(:focus-visible, [data-focus-visible]),
+    .oz-tabs__panel:where(:focus-visible, [data-focus-visible]) { outline-color: Highlight; }
+    .oz-tabs__tab:where([data-disabled], [aria-disabled='true']) { color: GrayText; }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "tabs": {
+    "$description": "Tabs: views of one thing on one page. All aliases of existing tokens; no new colours. The selected tab has an indicator, not a fill.",
+    "text": {
+      "$type": "color",
+      "enabled": { "$value": "{fg.muted}", "$description": "Unselected tab labels" },
+      "selected": { "$value": "{fg.default}", "$description": "Selected and hovered tab labels" }
+    },
+    "indicator": { "$type": "color", "$value": "{brand.primary}", "$description": "2px line under the selected tab. A UI component: 3:1 against the page and cards (WCAG 1.4.11)" },
+    "surface": {
+      "$type": "color",
+      "hovered": { "$value": "{surface.hover}", "$description": "Behind a hovered tab" }
+    },
+    "divider": { "$type": "color", "$value": "{border.default}", "$description": "Line under the tab list. Decorative: the indicator marks the selected tab" },
+    "min-height": { "$type": "dimension", "$value": "{field.min-height}", "$description": "44px touch target" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.4}", "$description": "Inside each tab" },
+    "gap": { "$type": "dimension", "$value": "{space.1}", "$description": "Between tabs" },
+    "panel-gap": { "$type": "dimension", "$value": "{space.5}", "$description": "From the tab list to its panel" }
+  }
+}

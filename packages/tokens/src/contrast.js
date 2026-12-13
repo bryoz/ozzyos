@@ -72,6 +72,13 @@ const PAIRS = [
   ['option.check', 'option.surface.hovered over overlay.surface', 3],
   // Link: text on the page and on cards, at rest and on hover. The underline, not colour, marks it.
   ...['enabled', 'hovered'].flatMap((st) => ['surface.bg', 'surface.raised'].map((bg) => [`link.text.${st}`, bg, 4.5])),
+  // Tabs: labels are text on the page and on cards; the selected tab's indicator is a UI component.
+  ...['surface.bg', 'surface.raised'].flatMap((bg) => [
+    ['tabs.text.enabled', bg, 4.5],
+    ['tabs.text.selected', bg, 4.5],
+    ['tabs.text.selected', `tabs.surface.hovered over ${bg}`, 4.5],
+    ['tabs.indicator', bg, 3],
+  ]),
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],
