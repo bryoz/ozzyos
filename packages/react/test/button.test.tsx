@@ -52,7 +52,7 @@ describe('Button', () => {
     expect(link.getAttribute('href')).toBe('/docs');
     expect(link.className).toBe('oz-button');
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0][0]).toContain('removed in 0.15.0');
+    expect(warn.mock.calls[0][0]).toContain('removed in 0.16.0');
     warn.mockRestore();
   });
 
