@@ -22,6 +22,8 @@ jobs:
       - name: Build (tokens + WCAG contrast gate, CSS, React, Storybook)
         run: pnpm build
       - run: pnpm typecheck
+      - name: Bundle budget (each component's own code under 10 kB gzipped)
+        run: pnpm --filter @ozzyos/react size
       - name: Install Chromium for story tests
         run: pnpm --filter @ozzyos/storybook exec playwright install --with-deps chromium
       - name: Test (unit, keyboard, axe on every story)

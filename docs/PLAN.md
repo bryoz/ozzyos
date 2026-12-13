@@ -106,7 +106,7 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Next up (Phase 2, in order):**
   1. **Text:** one typography component (`variant` sets the look, `tag` sets the element). Approved (revision 3); in review.
   2. **OzProvider (approved, in review):** one provider an app wraps around everything. It sets the locale (passed to React Aria's `I18nProvider`) and holds the components' built-in words, English by default and translatable once: "(optional)" (hard-coded today in `field.tsx` and Select), "Close", "There’s a problem", "(opens in new tab)", On/Off. Component props stay as one-off overrides. Own proposal and PR.
-- **Phase 4 — Hardening**: docs, deprecation policy, bundle budgets (per-component < 10 kB gz excl. React/React Aria), plugin auto-commit.
+- **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), plugin auto-commit.
 
 ## Costs (unchanged)
 New spend **$0/mo** beyond Figma Professional (~$16/mo annual). Chromatic free (5,000 snapshots/mo), GitHub Actions free (public repo), npm public + jsDelivr free, Tokens Studio paid tier avoided via custom plugin.
