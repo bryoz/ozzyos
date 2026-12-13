@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, within } from 'storybook/test';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { Text } from '../text/index.js';
 import { Tab, TabList, TabPanel, Tabs } from './index.js';
@@ -44,8 +44,11 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
+    // React Aria builds the tab collection after the first render: wait for the tabs before pressing Tab.
+    const overview = await canvas.findByRole('tab', { name: 'Overview' });
+    await waitFor(() => expect(overview).toHaveAttribute('tabindex', '0'));
     await userEvent.tab();
-    await expect(canvas.getByRole('tab', { name: 'Overview' })).toHaveFocus();
+    await expect(overview).toHaveFocus();
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('tab', { name: 'Items' })).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('tabpanel', { name: 'Items' })).toBeVisible();
