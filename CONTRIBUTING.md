@@ -28,6 +28,7 @@
    - Tokens, CSS, React and tests (keyboard, every state, axe).
    - Stories: Default, AllStates (with `allModes`) and ForcedColors.
    - README updates and a changeset.
+   - Run `pnpm -s build`, `pnpm -s lint` and `pnpm -s test` before the PR. `test` includes the Storybook browser tests (every story's play function and axe), which CI and Chromatic run too.
    - **Built-in words:** any word the component shows on its own (not one the app passes in) goes in `packages/react/src/provider/messages.ts`, its English in `packages/react/messages/en.json` and its entry in `builtInWords`. Read it with `useOzMessages()`; never type the word into the component. A test fails if a word is missing, unused or typed in.
    - **`packages/react/AGENTS.md`:** add the component, and any Figma component that isn't a component in code. A test fails if an export is missing.
 4. **A pull request.** The owner merges.
@@ -36,6 +37,8 @@
    - A "↳ Name" library page from "Template · Library page": the library header, then the component sets in rows, then Preview · Light and Preview · Dark side by side. Every colour and size in its component sets uses a variable, and property names match the props (see the table in `packages/react/AGENTS.md`).
    - **A code-first description on every component** (see below).
 6. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
+7. **Update `docs/PLAN.md`:** move the component out of "Next up" and into "Shipped".
+8. **A Lab summary** in the PR description, for the Portfolio Lab: what the component is for, its key decisions in one line each, the Storybook and Figma page names, and the release it ships in. Paste it into the portfolio session as it is.
 
 ## Deprecating and removing
 

@@ -1,10 +1,12 @@
 import { defineConfig } from 'vitest/config';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 
-// Optional: point at a preinstalled Chromium (e.g. sandboxes) instead of Playwright's download.
-const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
+// A preinstalled Chromium instead of Playwright's download: PLAYWRIGHT_CHROMIUM_PATH, or the one cloud sandboxes ship.
+const SANDBOX_CHROMIUM = '/opt/pw-browsers/chromium';
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_PATH ?? (existsSync(SANDBOX_CHROMIUM) ? SANDBOX_CHROMIUM : undefined);
 const dirname = path.dirname(new URL(import.meta.url).pathname);
 
 // Every story is rendered in Chromium and checked with axe (a11y.test = 'error').
