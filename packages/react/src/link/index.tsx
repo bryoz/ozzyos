@@ -1,10 +1,11 @@
 import { forwardRef, type ReactNode } from 'react';
 import { Link as AriaLink, type LinkProps as AriaLinkProps } from 'react-aria-components';
 import { buttonClassName } from '../button/index.js';
+import { useOzMessages } from '../provider/index.js';
 
 type Common = {
   children: ReactNode;
-  /** Read by screen readers after a link that opens in a new tab. Default "(opens in new tab)". */
+  /** Read by screen readers after a link that opens in a new tab. Default: the `opensInNewTab` word from OzProvider ("(opens in new tab)" in English). */
   newTabLabel?: string;
   className?: string;
 };
@@ -41,7 +42,9 @@ export const linkClassName = ({ variant = 'inline', className }: { variant?: 'in
  * Client-side routing works through React Aria's RouterProvider.
  */
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(props, ref) {
-  const { variant, buttonVariant, size, fullWidth, className, children, newTabLabel = '(opens in new tab)', target, rel, ...rest } = props;
+  const { variant, buttonVariant, size, fullWidth, className, children, newTabLabel: ownNewTabLabel, target, rel, ...rest } = props;
+  const messages = useOzMessages();
+  const newTabLabel = ownNewTabLabel || messages.opensInNewTab;
   const cls =
     variant === 'button'
       ? buttonClassName({ variant: buttonVariant, size, fullWidth, className })

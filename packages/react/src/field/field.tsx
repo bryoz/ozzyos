@@ -11,6 +11,7 @@ import {
 } from 'react-aria-components';
 import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
+import { useOzMessages } from '../provider/index.js';
 
 export type FieldProps = Omit<
   AriaTextFieldProps,
@@ -63,6 +64,7 @@ type FieldBaseProps = FieldProps & {
 };
 
 export function Field(props: FieldBaseProps) {
+  const { optional: optionalText } = useOzMessages();
   const {
     rows,
     inputRef,
@@ -94,7 +96,7 @@ export function Field(props: FieldBaseProps) {
   const labelContent = (
     <>
       {label}
-      {!isRequired && <span className="oz-field__optional"> (optional)</span>}
+      {!isRequired && <span className="oz-field__optional"> {optionalText}</span>}
     </>
   );
 

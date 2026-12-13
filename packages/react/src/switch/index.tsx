@@ -3,6 +3,7 @@ import { Switch as AriaSwitch, type SwitchProps as AriaSwitchProps } from 'react
 import { ChoiceText, joinIds } from '../choice/choice.js';
 import { useFormField } from '../form/context.js';
 import { kebab, type ControlState } from '../states.js';
+import { useOzMessages } from '../provider/index.js';
 
 type AriaOmit = 'children' | 'className' | 'style' | 'isDisabled' | 'isReadOnly';
 
@@ -13,7 +14,7 @@ export type SwitchProps = Omit<AriaSwitchProps, AriaOmit> & {
   description?: ReactNode;
   /** What the switch can do. Default `enabled`. Display only shows the label and "On" or "Off" as text. */
   controlState?: ControlState;
-  /** Display only: the words for each value. Default "On" and "Off". */
+  /** Display only: the words for each value. Default: the `on` and `off` words from OzProvider ("On" and "Off" in English). */
   displayText?: { on: ReactNode; off: ReactNode };
   className?: string;
 };
@@ -24,7 +25,9 @@ export type SwitchProps = Omit<AriaSwitchProps, AriaOmit> & {
  * flip it back and explain nearby. Behaviour from React Aria Switch; styling from `.oz-switch`.
  */
 export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(function Switch(props, ref) {
-  const { children, description, controlState: ownControlState = 'enabled', displayText = { on: 'On', off: 'Off' }, className, ...rest } = props;
+  const { children, description, controlState: ownControlState = 'enabled', displayText: ownDisplayText, className, ...rest } = props;
+  const messages = useOzMessages();
+  const displayText = { on: ownDisplayText?.on ?? messages.on, off: ownDisplayText?.off ?? messages.off };
   // Inside a Form: its control state applies too. A switch has no value states.
   const { controlState } = useFormField({ controlState: ownControlState, valueState: 'neutral' });
   const labelId = useId();

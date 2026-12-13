@@ -24,6 +24,7 @@ import { joinIds } from '../choice/choice.js';
 import { ValueStateMessage } from '../field/field.js';
 import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
+import { useOzMessages } from '../provider/index.js';
 
 /** `auto` (default): the native picker on touch devices, our list everywhere else. */
 export type SelectPresentation = 'auto' | 'native' | 'custom';
@@ -158,6 +159,7 @@ const LIST_MAX_HEIGHT = 8.5 * 44 + 2 * 4 + 2 * 1;
  * (a real <select>) on touch devices. Styling from `.oz-select` in `@ozzyos/css`.
  */
 export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props, ref) {
+  const { optional: optionalText } = useOzMessages();
   const {
     label,
     description,
@@ -200,7 +202,7 @@ export const Select = forwardRef<HTMLElement, SelectProps>(function Select(props
   const labelContent = (
     <>
       {label}
-      {!isRequired && <span className="oz-field__optional"> (optional)</span>}
+      {!isRequired && <span className="oz-field__optional"> {optionalText}</span>}
     </>
   );
   const message = showMessage && (

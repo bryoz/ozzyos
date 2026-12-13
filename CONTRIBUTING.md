@@ -28,6 +28,7 @@
    - Tokens, CSS, React and tests (keyboard, every state, axe).
    - Stories: Default, AllStates (with `allModes`) and ForcedColors.
    - README updates and a changeset.
+   - **Built-in words:** any word the component shows on its own (not one the app passes in) goes in `packages/react/src/provider/messages.ts`, its English in `packages/react/messages/en.json` and its entry in `builtInWords`. Read it with `useOzMessages()`; never type the word into the component. A test fails if a word is missing, unused or typed in.
    - **`packages/react/AGENTS.md`:** add the component, and any Figma component that isn't a component in code. A test fails if an export is missing.
 4. **A pull request.** The owner merges.
 5. **Figma:**

@@ -7,7 +7,8 @@ You're building UI with `@ozzyos/react`, perhaps from a Figma design. Follow the
 - Import components from `@ozzyos/react`, and the styles once with `import '@ozzyos/css'`. Set `data-brand` and `data-theme` on `<html>`.
 - Use an OzzyOS component whenever one exists. Don't rebuild one from `<div>`s, and don't copy the class names or styles that Figma's design-to-code output gives you.
 - For anything else, style with the semantic CSS variables (`--oz-surface-*`, `--oz-fg-*`, `--oz-border-*`, `--oz-space-*`, `--oz-radius-*`, `--oz-focus`). Never use raw colours, raw sizes or the `--oz-color-*` primitives.
-- For type, choose the HTML element for meaning and an `oz-text-*` class for the look: `<h2 className="oz-text-heading-md">`.
+- For type, use `<Text>`: `tag` for meaning, `variant` for the look: `<Text variant="heading-md" tag="h2">`. In plain HTML, an `oz-text-*` class does the same.
+- Wrap the app once in `<OzProvider>`. Don't pass `closeLabel`, `cancelLabel`, `errorSummaryTitle`, `newTabLabel` or `displayText` just to translate: put the language in the provider (see Language and routing).
 
 ## Reading a Figma design
 
@@ -68,6 +69,14 @@ These Figma components aren't components in code. Don't build them:
 - Pass errors by field name: `<Form errors={{ email: 'Enter an email address' }}>`. Give each field a `name`.
 - Switch a whole form between edit and view with `controlState` on the `Form`.
 - Don't disable the submit button to show errors. Validate on submit.
+
+## Language and routing
+
+- `<OzProvider locale="fr-FR" messages={fr} navigate={router.push}>` at the root. It renders nothing.
+- `messages` translates the components' built-in words: `optional`, `close`, `cancel`, `errorSummaryTitle`, `opensInNewTab`, `on`, `off`. The English list ships as `@ozzyos/react/messages/en.json`; `builtInWords` says where each appears. A missing word falls back to English.
+- A component prop wins over the provider, for one-off wording.
+- `useOzMessages()` gives your own components the same words, so "(optional)" matches everywhere. `enMessages` is the English list.
+- Set `lang` and `dir` on `<html>` yourself, on the server. `navigate` (and `useHref`) connect `Link` to the router.
 
 ## Example
 
