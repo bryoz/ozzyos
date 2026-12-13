@@ -1,5 +1,17 @@
 # @ozzyos/react
 
+## 0.14.0
+
+### Minor Changes
+
+- 123d13f: Add `OzProvider`: wrap your app once to set the `locale` (passed to React Aria), translate the components' built-in words with `messages`, and optionally connect `Link` to your router with `navigate` and `useHref`. Without it everything stays English. Component props such as `closeLabel` still win.
+
+  The built-in words (`optional`, `close`, `cancel`, `errorSummaryTitle`, `opensInNewTab`, `on`, `off`) now live in one list. "(optional)" can be translated for the first time. The English list ships as `@ozzyos/react/messages/en.json`; `builtInWords` says where each appears and `useOzMessages()` gives your own components the same words.
+
+- 27f4c36: Add `Text`: one typography component. `variant` sets the look (the existing text styles, default `body-md`) and `tag` sets the element (`p` default, `span`, `div`, `h1`–`h6`, `label` with a required `htmlFor`, `code`); neither is inferred from the other. `tone` (`default` | `muted` | `error` | `success`) uses the fg colours. An h tag fills a dialog's title slot; `slot="description"` links a description. `lang` and `dir` pass through.
+
+  CSS: `.oz-text` (no margins, `text-wrap: pretty` for non-headings), `.oz-text-tone-*`, and letter spacing turns off on `.oz-text-*` for Arabic, Persian, Urdu, Chinese, Japanese and Korean.
+
 ## 0.13.0
 
 ### Minor Changes
