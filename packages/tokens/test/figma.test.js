@@ -45,6 +45,17 @@ for (const brand of brands()) {
     assert.ok(!byName.has('link/underline-offset'));
   });
 
+  test(`figma/${brand}: tabs tokens`, () => {
+    const byName = new Map(figmaData(brand).component.map((v) => [v.name, v]));
+    assert.deepEqual(byName.get('tabs/indicator').value, { alias: 'brand/primary', collection: 'color' });
+    assert.deepEqual(byName.get('tabs/indicator').scopes, ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR']);
+    assert.deepEqual(byName.get('tabs/text/enabled').scopes, ['TEXT_FILL']);
+    assert.deepEqual(byName.get('tabs/divider').value, { alias: 'border/strong', collection: 'color' });
+    assert.deepEqual(byName.get('tabs/min-height').value, { alias: 'field/min-height', collection: 'component' });
+    assert.deepEqual(byName.get('tabs/min-height').scopes, ['WIDTH_HEIGHT']);
+    assert.deepEqual(byName.get('tabs/padding-inline').value, { alias: 'space/4', collection: 'base' });
+  });
+
   test(`figma/${brand}: dialog tokens; motion tokens stay CSS only`, () => {
     const data = figmaData(brand);
     const byName = new Map(data.component.map((v) => [v.name, v]));

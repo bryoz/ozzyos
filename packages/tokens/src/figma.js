@@ -47,7 +47,7 @@ const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
 const PARTS = {
   FLOAT: ['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
-  COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state'],
+  COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state', 'indicator', 'divider'],
 };
 const componentScopes = (name, type) => {
   // The part nearest the end that names what it styles: field.border.regular → border, form.summary.radius → radius.
@@ -65,6 +65,8 @@ const componentScopes = (name, type) => {
   if (part === 'mark' || part === 'check') return ['STROKE_COLOR', 'SHAPE_FILL'];
   if (part === 'thumb' || part === 'backdrop') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
+  if (part === 'indicator') return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
+  if (part === 'divider') return ['STROKE_COLOR', 'FRAME_FILL', 'SHAPE_FILL'];
   if (part === 'value-state') return ['STROKE_COLOR', 'TEXT_FILL', 'SHAPE_FILL'];
   return ['TEXT_FILL'];
 };

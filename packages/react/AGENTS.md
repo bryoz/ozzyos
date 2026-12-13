@@ -36,6 +36,7 @@ These Figma components aren't components in code. Don't build them:
 | Error summary | `<Form errorSummary errors={…}>` |
 | Bottom sheet | a `<Dialog>`; it becomes a sheet below 30rem |
 | Dialog close button, Backdrop | added by `<Dialog>` and `<AlertDialog>` |
+| Tab list | `<TabList aria-label>` inside `<Tabs>`; each Tab is a `<Tab id>`. Tab `Selected = True` → `defaultSelectedKey` on `Tabs`. Draw the panel as a `<TabPanel id>` with the same id |
 
 ## Link or Button
 
@@ -63,6 +64,7 @@ These Figma components aren't components in code. Don't build them:
 | A form | `Form`, with `FormSection` for groups and `FormActions` for the buttons |
 | A task on top of the page | `Dialog` inside a `DialogTrigger`; `variant="drawer"` for a side panel |
 | Confirm one action | `AlertDialog` |
+| Views of one thing on one page (2 to 6) | `Tabs` with a `TabList aria-label` of `Tab id`s and one `TabPanel id` per tab. Not for page navigation (Links) or steps |
 
 ## Forms
 
