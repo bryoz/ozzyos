@@ -28,3 +28,5 @@ export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs/in
 export * from './icon/index.js';
 export { Badge } from './badge/index.js';
 export type { BadgeProps, BadgeTone } from './badge/index.js';
+export { Alert } from './alert/index.js';
+export type { AlertProps, AlertTone } from './alert/index.js';

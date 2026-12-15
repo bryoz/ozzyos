@@ -9,7 +9,7 @@ import en from '../../messages/en.json';
 export type OzMessages = {
   /** After the label of a field or group that isn't required. */
   optional: string;
-  /** Accessible name of a dialog's close button. */
+  /** Accessible name of a Dialog's or Alert's close button. */
   close: string;
   /** An alert dialog's cancel button. */
   cancel: string;
@@ -29,7 +29,7 @@ export const enMessages: OzMessages = en;
 /** Where each word appears and the prop that overrides it, for the docs page and AI tools. */
 export const builtInWords: Record<keyof OzMessages, { usedBy: string; prop?: string }> = {
   optional: { usedBy: 'TextField, TextArea, Select, CheckboxGroup and RadioGroup, after the label when not required' },
-  close: { usedBy: 'Dialog, the close button’s accessible name', prop: 'closeLabel' },
+  close: { usedBy: 'Dialog and Alert, the close button’s accessible name', prop: 'closeLabel' },
   cancel: { usedBy: 'AlertDialog, the cancel button', prop: 'cancelLabel' },
   errorSummaryTitle: { usedBy: 'Form, the error summary heading', prop: 'errorSummaryTitle' },
   opensInNewTab: { usedBy: 'Link with target="_blank", read by screen readers', prop: 'newTabLabel' },
