@@ -70,6 +70,7 @@ These Figma components aren't components in code. Don't build them:
 | A short status ("Paid", "Overdue") | `<Badge tone="success">Paid</Badge>`; `showIcon` for the tone's icon. Read-only: never a button, link or filter, and no counters |
 | A message about the page or a task ("Payment failed", "Trial ends in 3 days") | `<Alert tone="warning" title="…">Body</Alert>`. `announce` only when it appears after an action. One `action` at most (a Link or ghost Button); `onDismiss` for a dismiss button. Not for field errors (on the field), a failed submit (Form's error summary) or a brief "Saved" |
 | An icon-only control | `<Button aria-label="Copy link"><Icon icon={IconCopy} /></Button>`, never an Icon in a clickable div |
+| A label on hover or focus (names an icon-only button, or shows a cut-short label in full) | `<TooltipTrigger><Button aria-label="Copy link">…</Button><Tooltip>Copy link</Tooltip></TooltipTrigger>`. Plain text matching the `aria-label`. Never the only place for information (touch has no hover), never on a disabled control, no links or buttons inside |
 | Views of one thing on one page (2 to 6) | `Tabs` with a `TabList aria-label` of `Tab id`s and one `TabPanel id` per tab. Not for page navigation (Links) or steps |
 
 ## Icons

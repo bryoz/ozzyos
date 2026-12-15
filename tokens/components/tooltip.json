@@ -1,0 +1,14 @@
+{
+  "tooltip": {
+    "$description": "Tooltip: a short text label on hover or keyboard focus. An inverse surface in every mode, with an edge so it shows on dark pages. Aliases only, apart from max-width and delay.",
+    "surface": { "$type": "color", "$value": "{surface.strong}", "$description": "Background, dark in every mode" },
+    "text": { "$type": "color", "$value": "{fg.on-tertiary}", "$description": "Text on the tooltip (4.5:1)" },
+    "border": { "$type": "color", "$value": "{border.strong}", "$description": "1px edge. The fill matches the page in dark modes, so the edge shows its shape (3:1)" },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Corners" },
+    "padding-block": { "$type": "dimension", "$value": "{space.1}", "$description": "Above and below the text" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.2}", "$description": "Left and right of the text" },
+    "max-width": { "$type": "dimension", "$value": "16rem", "$description": "Then the text wraps" },
+    "offset": { "$type": "dimension", "$value": "{space.2}", "$description": "Gap between the trigger and the tooltip. React reads 8px from code; keep them equal" },
+    "delay": { "$type": "duration", "$value": "600ms", "$description": "Hover delay before it opens. Keyboard focus opens it at once. Code only" }
+  }
+}

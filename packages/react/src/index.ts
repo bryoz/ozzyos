@@ -30,3 +30,5 @@ export { Badge } from './badge/index.js';
 export type { BadgeProps, BadgeTone } from './badge/index.js';
 export { Alert } from './alert/index.js';
 export type { AlertProps, AlertTone } from './alert/index.js';
+export { Tooltip, TooltipTrigger } from './tooltip/index.js';
+export type { TooltipProps, TooltipTriggerProps } from './tooltip/index.js';

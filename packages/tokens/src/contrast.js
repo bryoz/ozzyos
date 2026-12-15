@@ -88,6 +88,9 @@ const PAIRS = [
   // Alert: text on its card; the icon glyph on its status circle (the accent itself is decorative).
   ['alert.text', 'alert.surface', 4.5],
   ...['info', 'success', 'warning', 'error'].map((t) => [`alert.glyph.${t}`, `alert.accent.${t}`, 3]),
+  // Tooltip: text on its inverse fill; the fill can match a dark page, so its edge must show there.
+  ['tooltip.text', 'tooltip.surface', 4.5],
+  ...['surface.bg', 'surface.raised'].map((bg) => ['tooltip.border', bg, 3]),
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],
