@@ -1,5 +1,15 @@
 # @ozzyos/react
 
+## 0.17.0
+
+### Minor Changes
+
+- 8712b12: Add Alert: a message in the page about the page or a task, in four tones (info, success, warning, error) with fixed status icons. A raised card with a decorative status accent; optional title (a heading with `headingLevel`), one action and a dismiss button. Silent by default; `announce` gives `role="status"`, or `role="alert"` for an error. On dismiss, focus moves to the next focusable element. New `alert` component tokens (aliases only) with contrast checks; `.oz-alert` in `@ozzyos/css`; `<Alert>` in `@ozzyos/react`. The `close` message now also names Alert's dismiss button.
+- 642473e: Add Badge: a short, read-only status label in five tones (neutral, info, success, warning, error), with an optional tone icon. Neutral has a 1px edge, since its fill matches the page in dark modes. New `badge` component tokens (aliases only) and contrast checks for every tone; `.oz-badge` in `@ozzyos/css`; `<Badge>` in `@ozzyos/react`.
+- ba06f0d: ### Removed
+
+  - `Button` `href`, deprecated in 0.13.0 and due for removal in 0.16.0. Use `<Link href variant="button">` for a link that looks like a button. `Button` now always renders a `<button>`, and its ref is an `HTMLButtonElement`.
+
 ## 0.16.0
 
 ### Minor Changes
