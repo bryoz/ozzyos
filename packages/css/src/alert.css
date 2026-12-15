@@ -1,0 +1,122 @@
+/*
+ * .oz-alert — a message in the page about the page or a task: a problem, a warning, a confirmation.
+ * Markup (@ozzyos/react <Alert>):
+ *   .oz-alert[data-tone] > .oz-alert__icon + .oz-alert__main > (.oz-alert__text > .oz-alert__title? + .oz-alert__body) + .oz-alert__action?
+ *                        + button.oz-alert__dismiss?
+ * data-tone: info (default), success, warning, error. The status icon is a circle in the tone's colour with a glyph inside.
+ * The accent on the start edge is decorative: the icon and the words carry the meaning.
+ * A role only when announced: role="status", or role="alert" for an error. Without React, add it only when inserting the Alert.
+ * On narrow cards the action wraps under the body; the dismiss button stays top right (top left in RTL).
+ */
+@layer oz.components {
+  .oz-alert {
+    --_accent: var(--oz-alert-accent-info);
+    --_glyph: var(--oz-alert-glyph-info);
+
+    position: relative;
+    display: flex;
+    gap: var(--oz-alert-gap);
+    align-items: flex-start;
+    padding: var(--oz-alert-padding);
+    padding-inline-start: calc(var(--oz-alert-padding) + var(--oz-alert-accent-width));
+    overflow: hidden;
+    border: 1px solid var(--oz-alert-border);
+    border-radius: var(--oz-alert-radius);
+    background: var(--oz-alert-surface);
+    color: var(--oz-alert-text);
+  }
+
+  .oz-alert::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--oz-alert-accent-width);
+    background: var(--_accent);
+  }
+
+  .oz-alert[data-tone='success'] { --_accent: var(--oz-alert-accent-success); --_glyph: var(--oz-alert-glyph-success); }
+  .oz-alert[data-tone='warning'] { --_accent: var(--oz-alert-accent-warning); --_glyph: var(--oz-alert-glyph-warning); }
+  .oz-alert[data-tone='error'] { --_accent: var(--oz-alert-accent-error); --_glyph: var(--oz-alert-glyph-error); }
+
+  .oz-alert__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--oz-alert-icon-size);
+    block-size: var(--oz-alert-icon-size);
+
+    /* Centre the circle on the first line of text. */
+    margin-block-start: calc((var(--oz-text-body-sm-size) * var(--oz-text-body-sm-line-height) - var(--oz-alert-icon-size)) / 2);
+    border-radius: var(--oz-radius-full);
+    background: var(--_accent);
+    color: var(--_glyph);
+  }
+
+  .oz-alert__main {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: var(--oz-space-2) var(--oz-alert-gap);
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  .oz-alert__text {
+    display: grid;
+    flex: 1 1 18rem;
+    gap: var(--oz-space-1);
+    min-inline-size: 0;
+  }
+
+  .oz-alert__title {
+    margin: 0;
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    letter-spacing: var(--oz-text-label-md-tracking);
+  }
+
+  .oz-alert__body {
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+    letter-spacing: var(--oz-text-body-sm-tracking);
+  }
+
+  .oz-alert__body > :where(p) { margin: 0; }
+  .oz-alert__body > :where(p + p) { margin-block-start: var(--oz-space-2); }
+
+  .oz-alert__action { flex: none; }
+
+  .oz-alert__dismiss {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--oz-alert-dismiss-size);
+    block-size: var(--oz-alert-dismiss-size);
+
+    /* The touch target overhangs the padding so the glyph lines up with the text. */
+    margin-block: calc((var(--oz-alert-dismiss-size) - var(--oz-alert-icon-size)) / -2);
+    margin-inline-end: calc(var(--oz-space-3) * -1);
+    padding: 0;
+    border: 0;
+    border-radius: var(--oz-radius-sm);
+    background: transparent;
+    color: var(--oz-alert-text);
+    cursor: pointer;
+  }
+
+  .oz-alert__dismiss:where(:hover, [data-hovered]) { background: var(--oz-surface-hover); }
+
+  /* Inset, so the card's overflow doesn't clip the ring. */
+  .oz-alert__dismiss:focus-visible { outline-offset: -2px; }
+
+  @media (forced-colors: active) {
+    .oz-alert::before { background: CanvasText; }
+    .oz-alert__icon { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+    .oz-alert__dismiss:focus-visible { outline-color: Highlight; }
+  }
+}

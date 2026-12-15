@@ -24,6 +24,7 @@ Each Figma component's description starts with the code to use, then maps its pr
 | `Control state = Enabled / Disabled / Read only / Display only` | `controlState="enabled" / "disabled" / "readOnly" / "displayOnly"` |
 | `Value state = Neutral / Error` | `valueState="neutral" / "error"` |
 | `variant`, `size`, `Size`, `Orientation` | the same prop, lower case |
+| Alert `Tone = Error …` / `Show title`, `Show action`, `Dismissible` | `tone="error" …` / `title`, `action`, `onDismiss` |
 | Badge `Tone = Success …` / `Show icon` | `tone="success" …` / `showIcon` |
 | Text `Variant = Heading L …` / `Tag` / `Tone` | `variant="heading-lg" …` / `tag` / `tone` |
 | `Visual state`, `Focused` | **No prop.** The browser sets them. Never pass them. |
@@ -67,6 +68,7 @@ These Figma components aren't components in code. Don't build them:
 | Confirm one action | `AlertDialog` |
 | An icon beside a label | `<Icon icon={IconCheck} />` (decorative). Only an icon that stands alone gets `label` |
 | A short status ("Paid", "Overdue") | `<Badge tone="success">Paid</Badge>`; `showIcon` for the tone's icon. Read-only: never a button, link or filter, and no counters |
+| A message about the page or a task ("Payment failed", "Trial ends in 3 days") | `<Alert tone="warning" title="…">Body</Alert>`. `announce` only when it appears after an action. One `action` at most (a Link or ghost Button); `onDismiss` for a dismiss button. Not for field errors (on the field), a failed submit (Form's error summary) or a brief "Saved" |
 | An icon-only control | `<Button aria-label="Copy link"><Icon icon={IconCopy} /></Button>`, never an Icon in a clickable div |
 | Views of one thing on one page (2 to 6) | `Tabs` with a `TabList aria-label` of `Tab id`s and one `TabPanel id` per tab. Not for page navigation (Links) or steps |
 

@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: { index: 'src/index.ts', 'provider/index': 'src/provider/index.tsx', 'button/index': 'src/button/index.tsx', 'link/index': 'src/link/index.tsx', 'text/index': 'src/text/index.tsx', 'text-field/index': 'src/text-field/index.tsx', 'text-area/index': 'src/text-area/index.tsx', 'checkbox/index': 'src/checkbox/index.tsx', 'radio/index': 'src/radio/index.tsx', 'switch/index': 'src/switch/index.tsx', 'select/index': 'src/select/index.tsx', 'form/index': 'src/form/index.tsx', 'dialog/index': 'src/dialog/index.tsx', 'tabs/index': 'src/tabs/index.tsx', 'icon/index': 'src/icon/index.tsx', 'badge/index': 'src/badge/index.tsx' },
+  entry: { index: 'src/index.ts', 'provider/index': 'src/provider/index.tsx', 'button/index': 'src/button/index.tsx', 'link/index': 'src/link/index.tsx', 'text/index': 'src/text/index.tsx', 'text-field/index': 'src/text-field/index.tsx', 'text-area/index': 'src/text-area/index.tsx', 'checkbox/index': 'src/checkbox/index.tsx', 'radio/index': 'src/radio/index.tsx', 'switch/index': 'src/switch/index.tsx', 'select/index': 'src/select/index.tsx', 'form/index': 'src/form/index.tsx', 'dialog/index': 'src/dialog/index.tsx', 'tabs/index': 'src/tabs/index.tsx', 'icon/index': 'src/icon/index.tsx', 'badge/index': 'src/badge/index.tsx', 'alert/index': 'src/alert/index.tsx' },
   format: ['esm'],
   dts: true,
   sourcemap: true,

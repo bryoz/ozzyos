@@ -1,0 +1,28 @@
+{
+  "alert": {
+    "$description": "Alert: a message in the page about the page or a task. A raised card with a status accent. All aliases of existing tokens; no new colours.",
+    "surface": { "$type": "color", "$value": "{surface.raised}", "$description": "Background in every tone" },
+    "border": { "$type": "color", "$value": "{border.default}", "$description": "1px edge" },
+    "text": { "$type": "color", "$value": "{fg.default}", "$description": "Title and body" },
+    "accent": {
+      "$type": "color",
+      "info": { "$value": "{status.info}", "$description": "Accent and icon circle. Decorative: the icon and text carry the meaning" },
+      "success": { "$value": "{status.success}", "$description": "Accent and icon circle. Decorative: the icon and text carry the meaning" },
+      "warning": { "$value": "{status.warning}", "$description": "Accent and icon circle (fill-only colour). Decorative: yellow can't reach 3:1 on a light surface" },
+      "error": { "$value": "{status.error}", "$description": "Accent and icon circle. Decorative: the icon and text carry the meaning" }
+    },
+    "glyph": {
+      "$type": "color",
+      "info": { "$value": "{status.on-info}", "$description": "Glyph inside the info icon circle" },
+      "success": { "$value": "{status.on-success}", "$description": "Glyph inside the success icon circle" },
+      "warning": { "$value": "{status.on-warning}", "$description": "Glyph inside the warning icon circle" },
+      "error": { "$value": "{status.on-error}", "$description": "Glyph inside the error icon circle" }
+    },
+    "accent-width": { "$type": "dimension", "$value": "4px", "$description": "Start edge, logical: right in RTL" },
+    "icon-size": { "$type": "dimension", "$value": "{icon.size.md}", "$description": "The status icon circle" },
+    "radius": { "$type": "dimension", "$value": "{radius.md}", "$description": "Corners" },
+    "padding": { "$type": "dimension", "$value": "{space.4}", "$description": "Inside the card" },
+    "gap": { "$type": "dimension", "$value": "{space.3}", "$description": "Icon to text, text to dismiss" },
+    "dismiss-size": { "$type": "dimension", "$value": "{dialog.close-size}", "$description": "The dismiss button's touch target, as Dialog's close button" }
+  }
+}
