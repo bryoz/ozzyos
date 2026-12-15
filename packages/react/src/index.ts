@@ -25,3 +25,4 @@ export { Dialog, AlertDialog, DialogTrigger } from './dialog/index.js';
 export type { DialogProps, AlertDialogProps, DialogTriggerProps, DialogContent } from './dialog/index.js';
 export { Tabs, TabList, Tab, TabPanel } from './tabs/index.js';
 export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs/index.js';
+export * from './icon/index.js';

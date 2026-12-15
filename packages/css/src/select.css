@@ -13,7 +13,7 @@
  *     <label class="oz-field__label" for="speed">Delivery speed</label>
  *     <span class="oz-select__control">
  *       <select class="oz-field__input oz-select__trigger" id="speed">…</select>
- *       <svg class="oz-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+ *       <svg class="oz-icon oz-icon--sm oz-select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" pathLength="1"/></svg>
  *     </span>
  *   </div>
  *
@@ -71,13 +71,17 @@
     width: 1rem;
     height: 1rem;
     color: var(--oz-field-text-enabled);
+    pointer-events: none;
+    translate: 0 -50%;
+  }
+
+  /* Markup from before Icon (a 16-unit drawing). */
+  .oz-select__chevron:not(.oz-icon) {
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
-    pointer-events: none;
-    translate: 0 -50%;
   }
 
   /* The custom trigger holds its own chevron, so it is positioned against the trigger. */
@@ -139,6 +143,10 @@
     width: 1rem;
     height: 1rem;
     color: var(--oz-option-check);
+  }
+
+  /* Markup from before Icon (a 16-unit drawing). */
+  .oz-option__check:not(.oz-icon) {
     fill: none;
     stroke: currentColor;
     stroke-width: 2;

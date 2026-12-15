@@ -12,6 +12,7 @@ import {
 import { Button } from '../button/index.js';
 import { FormActions } from '../form/index.js';
 import { useOzMessages } from '../provider/index.js';
+import { Icon, IconClose } from '../icon/index.js';
 
 export { DialogTrigger };
 export type { DialogTriggerProps };
@@ -129,9 +130,7 @@ function Panel({
             </div>
             {close && (
               <AriaButton slot="close" className="oz-dialog__close" aria-label={closeLabel}>
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M2 2 14 14M14 2 2 14" />
-                </svg>
+                <Icon icon={IconClose} size="sm" />
               </AriaButton>
             )}
           </div>

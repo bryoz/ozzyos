@@ -94,7 +94,7 @@ Select in plain HTML is the native version: a real `<select>` styled as a field.
       <option value="standard">Standard</option>
       <option value="express">Express</option>
     </select>
-    <svg class="oz-select__chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+    <svg class="oz-icon oz-icon--sm oz-select__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
   </span>
 </div>
 ```
@@ -129,7 +129,7 @@ Dialog in plain HTML: the classes style a native `<dialog>` opened with `showMod
       <h2 class="oz-dialog__title" id="rename-title">Rename project</h2>
       <p class="oz-dialog__description" id="rename-desc">The new name shows everywhere straight away.</p>
     </div>
-    <button class="oz-dialog__close" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 14 14M14 2 2 14"/></svg></button>
+    <button class="oz-dialog__close" aria-label="Close"><svg class="oz-icon oz-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <div class="oz-dialog__body"><!-- fields --></div>
   <div class="oz-form-actions">

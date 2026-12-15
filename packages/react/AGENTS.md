@@ -64,7 +64,17 @@ These Figma components aren't components in code. Don't build them:
 | A form | `Form`, with `FormSection` for groups and `FormActions` for the buttons |
 | A task on top of the page | `Dialog` inside a `DialogTrigger`; `variant="drawer"` for a side panel |
 | Confirm one action | `AlertDialog` |
+| An icon beside a label | `<Icon icon={IconCheck} />` (decorative). Only an icon that stands alone gets `label` |
+| An icon-only control | `<Button aria-label="Copy link"><Icon icon={IconCopy} /></Button>`, never an Icon in a clickable div |
 | Views of one thing on one page (2 to 6) | `Tabs` with a `TabList aria-label` of `Tab id`s and one `TabPanel id` per tab. Not for page navigation (Links) or steps |
+
+## Icons
+
+- Import the component and the icon data: `import { Icon, IconChevronDown } from '@ozzyos/react'`. Pass data, never a name string.
+- Icons take the colour of the text around them. There's no colour prop; don't set `fill` or `stroke`.
+- `size`: `sm` (16), `md` (20, default) or `lg` (24). `animation`: `spin` (loaders), `draw` (once, on success), `rotate` (open and closed) or `pulse`. Don't animate for decoration.
+- Figma `Icon / name` → the matching `Icon` export. Don't paste the SVG from Figma's code output.
+- The set: `IconAlertCircle`, `IconAlertTriangle`, `IconArrowRight`, `IconCheck`, `IconCheckCircle`, `IconChevronDown`, `IconChevronLeft`, `IconChevronRight`, `IconChevronUp`, `IconClose`, `IconCopy`, `IconExternalLink`, `IconInfo`, `IconLoader`, `IconMenu`, `IconMinus`, `IconMoreHorizontal`, `IconPlus`, `IconSearch`. If none fits, ask for one to be added to `packages/css/icons`; don't draw a new SVG inline.
 
 ## Forms
 
