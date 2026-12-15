@@ -33,7 +33,7 @@ Links: a bare `<a>` already gets the link look. Add `.oz-link--standalone` for a
 Without a build step:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.15/dist/ozzyos.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.17/dist/ozzyos.css" />
 ```
 
 Individual layers are available too, e.g. `@ozzyos/css/button.css`.
