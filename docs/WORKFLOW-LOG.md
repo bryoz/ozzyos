@@ -34,6 +34,7 @@ As of 0.15.0 (15 Dec 2026), from git and GitHub:
 | Tabs | #47 | 0.15.0 | 6 h 1 m | 3 | 463 / 3 | Divider invisible in some modes; flaky keyboard story | – | – | – |
 | Icon (placeholder set, pipeline, 4 animations) | #51 | 0.16.0 | 1 h 46 m | 2 (+1 merge) | 700 / 25 | Merge conflict with the 0.15.1 release | – | – | – |
 | Badge | #53 | 0.17.0 | 13 m | 3 (+1 merge) | 250 / 40 | Neutral edge added (fill matched dark pages); CI caught Button `href` overdue for removal, removed in the PR | – | – | – |
+| Alert | #55 | 0.17.0 | 11 m | 1 | 437 / 6 | Focus check relied on layout (none in jsdom); glyphs too small at 16px. Figma scope fix pushed after merge, carried into the next PR | – | – | – |
 
 The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
 

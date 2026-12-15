@@ -140,7 +140,7 @@ Link the stylesheet from a CDN. Pin a version so a future major release can't ch
   <head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.15/dist/ozzyos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.17/dist/ozzyos.css" />
   </head>
   <body>
     <article class="oz-prose">…</article>

@@ -3,7 +3,7 @@
 ## Context
 One design system for (a) client marketing/blog sites and (b) **SaaS apps**, with per-client branding. WordPress integration is **out of scope** for this spec (to be addressed later). Requirements: Storybook + Chromatic, Style Dictionary with Figma Variables generated from the tokens, Figma components, npm distribution. Repo `bryoz/ozzyos` is **public**.
 
-Built so far (0.15.0): pnpm/Turborepo monorepo, DTCG tokens (2 brands × light/dark), Style Dictionary → CSS/JS/JSON, WCAG contrast gate, Figma variables and text styles generated from the tokens, `@ozzyos/css` foundation, 12 React components (see Phases), Storybook 10 (react-vite) with axe on every story, CI/Chromatic/Changesets workflows with npm trusted publishing, bundle budget and deprecation policy. How each part was made: [`WORKFLOW-LOG.md`](WORKFLOW-LOG.md).
+Built so far (0.17.0): pnpm/Turborepo monorepo, DTCG tokens (2 brands × light/dark), Style Dictionary → CSS/JS/JSON, WCAG contrast gate, Figma variables and text styles generated from the tokens, `@ozzyos/css` foundation, 15 React components (see Phases) and an icon pipeline (`packages/css/icons`, rules in [`ICONS.md`](ICONS.md)), Storybook 10 (react-vite) with axe on every story, CI/Chromatic/Changesets workflows with npm trusted publishing, bundle budget and deprecation policy. How each part was made: [`WORKFLOW-LOG.md`](WORKFLOW-LOG.md).
 
 **Changes in v2:** React replaces Lit as the component framework (SaaS developer experience: accessible primitives, form libraries, SSR). WordPress theme work and the `theme.json` token output are removed from scope.
 
@@ -94,6 +94,12 @@ Uses semantic HTML/React Aria primitive; APG keyboard pattern implemented and te
 
 1. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
 
+## Open issues (process)
+
+1. **A red PR can be merged.** The 0.16.0 release PR (#52) failed `build` (Button `href` was due for removal) and was merged anyway, so every later branch failed until #53 removed it. Fix: in GitHub branch protection for `main`, require the `build` check. Only the owner can change this setting.
+2. **Commits pushed after a merge are lost.** A Figma scope fix was pushed to a branch after its PR (#55) merged and had to be carried into the next PR. Check that a PR is still open before pushing to it.
+3. **The icons are placeholders.** The sourced set replaces `packages/css/icons/*.svg` and the Figma `Icon / name` components together.
+
 Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 
 ## Phases & outcomes
@@ -101,8 +107,8 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
-- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge.
-- **Next up (Phase 2):** Alert (in review), then Tooltip, Menu, Disclosure. Then the gaps found by using OzzyOS in a real product (likely Card, Toast, empty state, app shell).
+- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert.
+- **Next up (Phase 2):** Tooltip, Menu, Disclosure. Then the gaps found by using OzzyOS in a real product (likely Card, Toast, empty state, app shell).
 - **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 
 ## 1.0 criteria
