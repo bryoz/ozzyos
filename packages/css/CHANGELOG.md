@@ -1,5 +1,12 @@
 # @ozzyos/css
 
+## 0.15.1
+
+### Patch Changes
+
+- 6dac556: README: the CDN example pins `@ozzyos/css@0.15` instead of the out-of-date `0.5`.
+  - @ozzyos/tokens@0.15.1
+
 ## 0.15.0
 
 ### Minor Changes
