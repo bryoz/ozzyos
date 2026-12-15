@@ -24,6 +24,7 @@ Each Figma component's description starts with the code to use, then maps its pr
 | `Control state = Enabled / Disabled / Read only / Display only` | `controlState="enabled" / "disabled" / "readOnly" / "displayOnly"` |
 | `Value state = Neutral / Error` | `valueState="neutral" / "error"` |
 | `variant`, `size`, `Size`, `Orientation` | the same prop, lower case |
+| Badge `Tone = Success …` / `Show icon` | `tone="success" …` / `showIcon` |
 | Text `Variant = Heading L …` / `Tag` / `Tone` | `variant="heading-lg" …` / `tag` / `tone` |
 | `Visual state`, `Focused` | **No prop.** The browser sets them. Never pass them. |
 
@@ -65,6 +66,7 @@ These Figma components aren't components in code. Don't build them:
 | A task on top of the page | `Dialog` inside a `DialogTrigger`; `variant="drawer"` for a side panel |
 | Confirm one action | `AlertDialog` |
 | An icon beside a label | `<Icon icon={IconCheck} />` (decorative). Only an icon that stands alone gets `label` |
+| A short status ("Paid", "Overdue") | `<Badge tone="success">Paid</Badge>`; `showIcon` for the tone's icon. Read-only: never a button, link or filter, and no counters |
 | An icon-only control | `<Button aria-label="Copy link"><Icon icon={IconCopy} /></Button>`, never an Icon in a clickable div |
 | Views of one thing on one page (2 to 6) | `Tabs` with a `TabList aria-label` of `Tab id`s and one `TabPanel id` per tab. Not for page navigation (Links) or steps |
 

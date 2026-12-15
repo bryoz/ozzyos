@@ -1,0 +1,29 @@
+{
+  "badge": {
+    "$description": "Badge: a short, read-only status label. All aliases of existing tokens; no new colours. Never clickable.",
+    "surface": {
+      "$type": "color",
+      "neutral": { "$value": "{surface.highlight}", "$description": "Neutral badge fill" },
+      "info": { "$value": "{status.info}", "$description": "Info badge fill" },
+      "success": { "$value": "{status.success}", "$description": "Success badge fill" },
+      "warning": { "$value": "{status.warning}", "$description": "Warning badge fill" },
+      "error": { "$value": "{status.error}", "$description": "Error badge fill" }
+    },
+    "text": {
+      "$type": "color",
+      "neutral": { "$value": "{fg.default}", "$description": "Text and icon on a neutral badge" },
+      "info": { "$value": "{status.on-info}", "$description": "Text and icon on an info badge" },
+      "success": { "$value": "{status.on-success}", "$description": "Text and icon on a success badge" },
+      "warning": { "$value": "{status.on-warning}", "$description": "Text and icon on a warning badge" },
+      "error": { "$value": "{status.on-error}", "$description": "Text and icon on an error badge" }
+    },
+    "border": {
+      "$type": "color",
+      "neutral": { "$value": "{border.strong}", "$description": "Edge of a neutral badge. Its fill matches the page in dark modes, so the edge shows its shape (3:1)" }
+    },
+    "radius": { "$type": "dimension", "$value": "{radius.full}", "$description": "Pill shape" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.2}", "$description": "Left and right of the label" },
+    "padding-block": { "$type": "dimension", "$value": "{space.1}", "$description": "Above and below the label" },
+    "gap": { "$type": "dimension", "$value": "{space.1}", "$description": "Between the icon and the label" }
+  }
+}

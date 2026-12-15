@@ -1,0 +1,46 @@
+/*
+ * .oz-badge — a short, read-only status label: "Paid", "Draft", "Overdue".
+ * Markup (@ozzyos/react <Badge>):
+ *   <span class="oz-badge" data-tone="success"><svg class="oz-icon oz-icon--sm" aria-hidden="true">…</svg>Paid</span>
+ * data-tone: neutral (default, no attribute needed), info, success, warning, error.
+ * Neutral has a 1px edge: its fill matches the page in dark modes. The status fills don't need one.
+ * Never interactive: no hover, focus or click. The word carries the meaning; colour and icon only support it.
+ */
+@layer oz.components {
+  .oz-badge {
+    --_surface: var(--oz-badge-surface-neutral);
+    --_text: var(--oz-badge-text-neutral);
+    --_edge: inset 0 0 0 1px var(--oz-badge-border-neutral);
+
+    display: inline-flex;
+    gap: var(--oz-badge-gap);
+    align-items: center;
+    max-inline-size: 100%;
+    padding-block: var(--oz-badge-padding-block);
+    padding-inline: var(--oz-badge-padding-inline);
+    border-radius: var(--oz-badge-radius);
+    background: var(--_surface);
+    box-shadow: var(--_edge);
+    color: var(--_text);
+    font-family: var(--oz-text-label-sm-family);
+    font-size: var(--oz-text-label-sm-size);
+    font-weight: var(--oz-text-label-sm-weight);
+    line-height: var(--oz-text-label-sm-line-height);
+    letter-spacing: var(--oz-text-label-sm-tracking);
+    text-transform: var(--oz-text-label-sm-case);
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .oz-badge[data-tone='info'] { --_surface: var(--oz-badge-surface-info); --_text: var(--oz-badge-text-info); --_edge: none; }
+  .oz-badge[data-tone='success'] { --_surface: var(--oz-badge-surface-success); --_text: var(--oz-badge-text-success); --_edge: none; }
+  .oz-badge[data-tone='warning'] { --_surface: var(--oz-badge-surface-warning); --_text: var(--oz-badge-text-warning); --_edge: none; }
+  .oz-badge[data-tone='error'] { --_surface: var(--oz-badge-surface-error); --_text: var(--oz-badge-text-error); --_edge: none; }
+
+  .oz-badge > .oz-icon { flex: none; }
+
+  /* Fills disappear in forced colours: keep the pill's edge. */
+  @media (forced-colors: active) {
+    .oz-badge { border: 1px solid CanvasText; }
+  }
+}
