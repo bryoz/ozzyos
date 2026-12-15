@@ -26,3 +26,5 @@ export type { DialogProps, AlertDialogProps, DialogTriggerProps, DialogContent }
 export { Tabs, TabList, Tab, TabPanel } from './tabs/index.js';
 export type { TabsProps, TabListProps, TabProps, TabPanelProps } from './tabs/index.js';
 export * from './icon/index.js';
+export { Badge } from './badge/index.js';
+export type { BadgeProps, BadgeTone } from './badge/index.js';

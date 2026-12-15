@@ -101,8 +101,8 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
-- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs.
-- **Next up (Phase 2):** Icon, Badge, Alert, then Tooltip, Menu, Disclosure. Then the gaps found by using OzzyOS in a real product (likely Card, Toast, empty state, app shell).
+- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands).
+- **Next up (Phase 2):** Badge, Alert, then Tooltip, Menu, Disclosure. Then the gaps found by using OzzyOS in a real product (likely Card, Toast, empty state, app shell).
 - **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 
 ## 1.0 criteria

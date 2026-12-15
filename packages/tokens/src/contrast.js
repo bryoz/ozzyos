@@ -81,6 +81,10 @@ const PAIRS = [
     // The divider shows the list's edge in every mode, though the indicator alone marks the selected tab.
     ['tabs.divider', bg, 3],
   ]),
+  // Badge: the label is text on its own fill.
+  ...['neutral', 'info', 'success', 'warning', 'error'].map((t) => [`badge.text.${t}`, `badge.surface.${t}`, 4.5]),
+  // The neutral fill can match the page, so its edge must show on every surface.
+  ...['surface.bg', 'surface.raised'].map((bg) => ['badge.border.neutral', bg, 3]),
   // Button hover is a translucent layer: check the label on it over each surface a button sits on.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['fg.default', `button.surface.hovered over ${bg}`, 4.5],
