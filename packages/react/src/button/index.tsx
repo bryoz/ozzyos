@@ -1,12 +1,6 @@
 import type { ControlState } from '../states.js';
-import { warnDeprecated } from '../deprecated.js';
 import { forwardRef, type ReactNode } from 'react';
-import {
-  Button as AriaButton,
-  Link as AriaLink,
-  type ButtonProps as AriaButtonProps,
-  type LinkProps as AriaLinkProps,
-} from 'react-aria-components';
+import { Button as AriaButton, type ButtonProps as AriaButtonProps } from 'react-aria-components';
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'link';
 type Size = 'sm' | 'md' | 'lg';
@@ -35,14 +29,7 @@ type Common = AccessibleName & {
   className?: string;
 };
 
-type AsButton = Common & Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'isDisabled'> & { href?: undefined };
-/** @deprecated Use `<Link variant="button">` for a link that looks like a button. Removed in 0.16.0. */
-type AsLink = Common & Omit<AriaLinkProps, 'children' | 'className' | 'style' | 'isDisabled'> & {
-  /** @deprecated Use `<Link href variant="button">`. Removed in 0.16.0. */
-  href: string;
-};
-
-export type ButtonProps = AsButton | AsLink;
+export type ButtonProps = Common & Omit<AriaButtonProps, 'children' | 'className' | 'style' | 'isDisabled'>;
 
 export const buttonClassName = ({
   variant = 'primary',
@@ -65,21 +52,16 @@ export const buttonClassName = ({
 /**
  * Action control. Renders a `<button>`: screen readers say "button"; Enter and Space press it.
  * `variant="link"` makes it look like a link. For navigation, use `Link` (`variant="button"` to look like this).
- * `href` still renders an `<a>` but is deprecated in favour of `<Link variant="button">`, and removed in 0.16.0.
  * Behaviour (press, keyboard, focus-visible, disabled) comes from React Aria;
  * styling comes from `.oz-button` in `@ozzyos/css`.
  */
-export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(props, ref) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(props, ref) {
   const { variant, size, fullWidth, className, controlState, ...rest } = props;
   const cls = buttonClassName({ variant, size, fullWidth, className });
   const state = controlState ?? 'enabled';
   const common = { className: cls, isDisabled: state === 'disabled', 'data-control-state': state };
 
-  if (rest.href !== undefined) {
-    warnDeprecated('Button.href', 'Button `href` is deprecated and will be removed in 0.16.0. Use <Link href variant="button"> for a link that looks like a button.');
-    return <AriaLink {...(rest as AriaLinkProps)} {...common} ref={ref as React.Ref<HTMLAnchorElement>} />;
-  }
   return (
-    <AriaButton type="button" {...(rest as AriaButtonProps)} {...common} ref={ref as React.Ref<HTMLButtonElement>} />
+    <AriaButton type="button" {...rest} {...common} ref={ref} />
   );
 });

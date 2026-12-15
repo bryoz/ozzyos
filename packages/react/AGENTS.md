@@ -47,7 +47,7 @@ These Figma components aren't components in code. Don't build them:
   - Looks like a button: `<Link href="/start" variant="button" buttonVariant="primary" size="md">`. In Figma this is a Link with a Button drawn inside it. Output one `<Link>`, never a `<Button>` inside a `<Link>`.
 - **It does something on this page** (submit, open, save, show more): `<Button onPress>`. It renders a `<button>`.
   - Looks like a link: `<Button variant="link" onPress>Show details</Button>`.
-- Don't give Button an `href`. It's deprecated.
+- Button has no `href`. A link that looks like a button is `<Link variant="button">`.
 
 ## Choosing a component
 

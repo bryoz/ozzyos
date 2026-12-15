@@ -45,17 +45,6 @@ describe('Button', () => {
     expect(screen.getByRole('button', { name: 'Off' }).getAttribute('data-control-state')).toBe('disabled');
   });
 
-  it('still renders a link when href is set, and warns once in development (deprecated: use Link variant="button")', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    render(<><Button href="/docs">Docs</Button><Button href="/help">Help</Button></>);
-    const link = screen.getByRole('link', { name: 'Docs' });
-    expect(link.getAttribute('href')).toBe('/docs');
-    expect(link.className).toBe('oz-button');
-    expect(warn).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls[0][0]).toContain('removed in 0.16.0');
-    warn.mockRestore();
-  });
-
   it('supports icon-only buttons via aria-label', () => {
     render(<Button aria-label="Close"><svg aria-hidden="true" /></Button>);
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
