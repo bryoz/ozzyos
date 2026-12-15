@@ -42,11 +42,11 @@ const components = Object.assign(
     .map((f) => typed(read(`components/${f}`))),
 );
 /** '0.75rem' | '2px' → px */
-const px = (v) => (v.endsWith('rem') ? remPx(v) : parseFloat(v));
+const px = (v) => (typeof v === 'number' ? v : v.endsWith('rem') ? remPx(v) : parseFloat(v));
 
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
 const PARTS = {
-  FLOAT: ['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
+  FLOAT: ['stroke-width', 'min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
   COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state', 'indicator', 'divider'],
 };
 const componentScopes = (name, type) => {
@@ -57,7 +57,7 @@ const componentScopes = (name, type) => {
     if (['min-height', 'max-width', 'size', 'close-size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
     if (part === 'radius' || part === 'focus-radius') return ['CORNER_RADIUS'];
     if (part === 'underline') return ['ALL_SCOPES']; // Figma has no scope for underline thickness
-    if (part === 'border-width') return ['STROKE_FLOAT'];
+    if (part === 'border-width' || part === 'stroke-width') return ['STROKE_FLOAT'];
     return ['GAP'];
   }
   // A selected choice control uses its surface colour for the border too.

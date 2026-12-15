@@ -7,6 +7,7 @@
   p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    /* Except the loader icon, which pulses slowly instead (icon.css): a stopped spinner looks broken. */
+    *:not(.oz-icon--spin), *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   }
 }

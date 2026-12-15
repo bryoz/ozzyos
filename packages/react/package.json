@@ -81,10 +81,14 @@
       "types": "./dist/tabs/index.d.ts",
       "import": "./dist/tabs/index.js"
     },
+    "./icon": {
+      "types": "./dist/icon/index.d.ts",
+      "import": "./dist/icon/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "node scripts/icons.mjs && tsup",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "size": "node scripts/size.mjs"

@@ -5,7 +5,8 @@ These are the rules each icon must meet before it joins OzzyOS. They're written 
 ## Files
 
 - One SVG per icon, named in kebab case: `chevron-down.svg`, `alert-circle.svg`.
-- Put them in `packages/react/icons/`. Record each icon's source and licence in `packages/react/icons/SOURCES.md`.
+- Put them in `packages/css/icons/`: one source for the CSS sprite and the React `Icon*` exports. Record each icon's source and licence in `packages/css/icons/SOURCES.md`.
+- After adding or changing one, run `pnpm build`. The build checks every rule below and fails with the file name. Then list a new icon in `packages/react/AGENTS.md` (a test checks).
 - **Licence:** MIT, ISC or our own work. Nothing that needs attribution on the page, and nothing under a non-commercial licence.
 
 ## Grid and drawing
@@ -37,7 +38,7 @@ Animation lives in CSS (`.oz-icon--spin`, `--draw`, `--rotate`, `--pulse`), not 
 
 Durations and easings come from the `motion.*` tokens (`tokens/core/typography.json`). An icon never animates on its own: the component or app chooses when.
 
-## First set (20)
+## First set (19)
 
 | Icon | Replaces or used by |
 |---|---|

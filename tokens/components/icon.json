@@ -1,0 +1,22 @@
+{
+  "icon": {
+    "$description": "Icon: sizes, stroke and movement. No colour tokens: an icon takes currentColor from the text around it.",
+    "size": {
+      "$type": "dimension",
+      "sm": { "$value": "1rem", "$description": "16px. Inline with label-sm and body-sm text" },
+      "md": { "$value": "1.25rem", "$description": "20px. The default: buttons, fields, alerts" },
+      "lg": { "$value": "1.5rem", "$description": "24px. Standalone, beside headings" }
+    },
+    "stroke-width": { "$type": "number", "$value": 1.75, "$description": "In the 24-unit grid, so it scales with the size" },
+    "spin": {
+      "duration": { "$type": "duration", "$value": "800ms", "$description": "One turn of the loader. CSS only" }
+    },
+    "draw": {
+      "duration": { "$type": "duration", "$value": "{motion.duration.normal}", "$description": "Each stroke drawing on. CSS only" }
+    },
+    "rotate": {
+      "duration": { "$type": "duration", "$value": "{motion.duration.normal}", "$description": "Turning open and closed. CSS only" }
+    },
+    "easing": { "$type": "cubicBezier", "$value": "{motion.easing.standard}", "$description": "Draw and rotate. CSS only" }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "@ozzyos/css",
   "version": "0.15.0",
-  "description": "OzzyOS light-DOM CSS foundation: reset, typography, prose, layout, buttons",
+  "description": "OzzyOS light-DOM CSS foundation: reset, typography, prose, layout, components and icons",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -17,10 +17,12 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "icons"
   ],
   "exports": {
     ".": "./dist/ozzyos.css",
+    "./icons.svg": "./dist/icons.svg",
     "./*": "./src/*"
   },
   "style": "./dist/ozzyos.css",

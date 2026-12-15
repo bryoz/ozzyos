@@ -1,0 +1,59 @@
+/**
+ * Icon: a stroke drawing that takes the text colour around it (currentColor).
+ *
+ *   <svg class="oz-icon oz-icon--md" aria-hidden="true"><use href="/icons.svg#oz-icon-check"/></svg>
+ *
+ * The sprite is @ozzyos/css/icons.svg; serve it from your site. React renders the same classes with
+ * the paths inline (<Icon icon={IconCheck}>). Sizes: --sm 16px, --md 20px (default), --lg 24px.
+ * Movement, chosen by the app or component: --spin (loader), --draw (strokes draw on, in order),
+ * --rotate (turned 180°, animated both ways), --pulse (opacity breathes).
+ * Decorative icons are aria-hidden. One that stands alone has role="img" and aria-label.
+ */
+@layer oz.components {
+  .oz-icon {
+    display: inline-block;
+    flex: none;
+    width: var(--oz-icon-size-md);
+    height: var(--oz-icon-size-md);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--oz-icon-stroke-width);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+    transition: rotate var(--oz-icon-rotate-duration) var(--oz-icon-easing);
+  }
+
+  .oz-icon--sm { width: var(--oz-icon-size-sm); height: var(--oz-icon-size-sm); }
+  .oz-icon--lg { width: var(--oz-icon-size-lg); height: var(--oz-icon-size-lg); }
+
+  .oz-icon--spin { animation: oz-icon-spin var(--oz-icon-spin-duration) linear infinite; }
+  .oz-icon--rotate { rotate: 180deg; }
+  .oz-icon--pulse { animation: oz-icon-pulse 1.6s ease-in-out infinite; }
+
+  /* Each stroke draws on in drawing order; filled dots fade in after. Elements carry pathLength="1". */
+  .oz-icon--draw > [pathLength] {
+    stroke-dasharray: 1;
+    animation: oz-icon-draw var(--oz-icon-draw-duration) var(--oz-icon-easing) backwards;
+  }
+  .oz-icon--draw > :not([pathLength]) { animation: oz-icon-fade var(--oz-icon-draw-duration) var(--oz-icon-easing) backwards; }
+  .oz-icon--draw > :nth-child(2) { animation-delay: var(--oz-icon-draw-duration); }
+  .oz-icon--draw > :nth-child(3) { animation-delay: calc(var(--oz-icon-draw-duration) * 2); }
+  .oz-icon--draw > :nth-child(n + 4) { animation-delay: calc(var(--oz-icon-draw-duration) * 3); }
+
+  @keyframes oz-icon-spin { to { rotate: 360deg; } }
+
+  @keyframes oz-icon-pulse { 50% { opacity: 0.4; } }
+
+  @keyframes oz-icon-draw { from { stroke-dashoffset: 1; } }
+
+  @keyframes oz-icon-fade { from { opacity: 0; } }
+
+  /* Reduced motion: still icons, except the loader, which pulses slowly so it still looks alive.
+   * reset.css leaves .oz-icon--spin out of its global rule for this. */
+  @media (prefers-reduced-motion: reduce) {
+    .oz-icon { transition: none; }
+    .oz-icon--draw > *, .oz-icon--pulse { animation: none; }
+    .oz-icon--spin { animation: oz-icon-pulse 2.4s ease-in-out infinite; }
+  }
+}

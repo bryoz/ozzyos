@@ -25,6 +25,7 @@ import { ValueStateMessage } from '../field/field.js';
 import { useFormField } from '../form/context.js';
 import { kebab, type ControlState, type ValueState } from '../states.js';
 import { useOzMessages } from '../provider/index.js';
+import { Icon, IconCheck, IconChevronDown } from '../icon/index.js';
 
 /** `auto` (default): the native picker on touch devices, our list everywhere else. */
 export type SelectPresentation = 'auto' | 'native' | 'custom';
@@ -100,11 +101,7 @@ const NativeContext = createContext(false);
 const ValueContext = createContext<{ value: string | null } | null>(null);
 
 function Chevron() {
-  return (
-    <svg className="oz-select__chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path d="m4 6 4 4 4-4" />
-    </svg>
-  );
+  return <Icon icon={IconChevronDown} size="sm" className="oz-select__chevron" />;
 }
 
 /** One option. Plain text, so it reads the same in our list and in the native picker. */
@@ -125,9 +122,7 @@ export function SelectOption({ id, children, isDisabled }: SelectOptionProps) {
         <>
           <span>{children}</span>
           {isSelected && (
-            <svg className="oz-option__check" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-              <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
-            </svg>
+            <Icon icon={IconCheck} size="sm" className="oz-option__check" />
           )}
         </>
       )}
