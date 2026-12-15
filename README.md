@@ -31,7 +31,7 @@ OzzyOS ships as three npm packages. Most apps need `@ozzyos/css`; React apps add
 | [`@ozzyos/react`](https://www.npmjs.com/package/@ozzyos/react) | Accessible React components on React Aria, styled by `@ozzyos/css` | React 18+ apps |
 | [`@ozzyos/tokens`](https://www.npmjs.com/package/@ozzyos/tokens) | The tokens alone, as CSS variables, JS and JSON | Your own CSS, charts, native apps or other tooling |
 
-The three packages share one version number and release together, so install matching versions (for example all at `0.5.x`).
+The three packages share one version number and release together, so install matching versions (for example all at `0.15.x`).
 
 Docs with every component and state: [storybook.bryanmcdowall.com](https://storybook.bryanmcdowall.com/).
 
@@ -140,7 +140,7 @@ Link the stylesheet from a CDN. Pin a version so a future major release can't ch
   <head>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/manrope@5/index.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.5/dist/ozzyos.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ozzyos/css@0.15/dist/ozzyos.css" />
   </head>
   <body>
     <article class="oz-prose">…</article>

@@ -1,0 +1,42 @@
+# Workflow log
+
+How each part of OzzyOS was made: what the AI agent did, what the owner did, how long it took and what went wrong. This is the evidence for the case study, so it records only what happened. Leave a cell as "–" when nobody knows the answer; don't estimate after the fact.
+
+For every new component, the PR's Lab summary includes a log entry (see step 8 in `CONTRIBUTING.md`). Copy it here when the PR merges.
+
+## How the work is split
+
+As of 0.15.0 (15 Dec 2026), from git and GitHub:
+
+- **Code:** every non-merge commit in the repository (63) was written by Claude in a Claude Code session, on a `claude/*` branch. The owner wrote none of them directly.
+- **Decisions and review:** the owner approved each proposal, reviewed in the session, and merged every pull request. No review comments are on GitHub because review happened in the session, so the session transcripts are the only record of review rounds.
+- **Releases:** 16 version PRs, opened by the Changesets bot and merged by the owner.
+- **Figma:** variables and text styles come from `packages/tokens/figma/sync.js`, which the agent runs through the Figma MCP server. Component sets and doc pages were built with AI help and refined by hand. Their split isn't in git.
+
+## Components
+
+"Open → merge" is elapsed time on the PR, which includes waiting for review overnight. It is not working time. "Fix-ups" are commits in that PR after the first, plus later PRs that fixed the component.
+
+| Component | PR | Release | Open → merge | Commits | Lines + / − | Fix-ups | Owner hours | Owner changes | What went wrong |
+|---|---|---|---|---|---|---|---|---|---|
+| Button | scaffold (66ae81f, c0aa4c6) | 0.5.0 | – | – | – | #21 hover not visible on cards; `isDisabled` replaced by `controlState` in 0.6.0 | – | – | – |
+| Typography (tokens, classes) | #11 | 0.5.0 | 2 h 10 m | 1 | 788 / 36 | – | – | – | – |
+| TextField and UI element states | #17 | 0.6.0 | 35 m | 5 | 695 / 24 | Success value state dropped in the PR; #32 disabled descriptions, with an axe exemption | – | – | – |
+| TextArea | #19 | 0.7.0 | 10 h 41 m (overnight) | 2 | 440 / 113 | – | – | – | – |
+| Checkbox, CheckboxGroup, RadioGroup | #23 | 0.8.0 | 4 h 23 m | 1 | 1023 / 12 | #34 ticks and dots off-centre | – | – | – |
+| Switch | #25 | 0.9.0 | 19 m | 2 | 387 / 6 | – | – | – | – |
+| Select | #27 | 0.10.0 | 39 m | 3 | 1235 / 20 | Figma export scope for option checks | – | – | – |
+| Form, FormSection, FormActions | #30 | 0.11.0 | 12 m | 1 | 954 / 33 | – | – | – | – |
+| Dialog, AlertDialog, DialogTrigger | #35 | 0.12.0 | 1 h 56 m | 2 | 924 / 15 | Scrolling body not reachable by keyboard (fixed in the PR) | – | – | – |
+| Link | #37 | 0.13.0 | 47 m | 3 | 414 / 26 | Link/Button variant split (1320d88, #41) | – | – | – |
+| Text | #42 | 0.14.0 | 9 m | 2 | 297 / 3 | – | – | – | – |
+| OzProvider and built-in words | #44 | 0.14.0 | 10 h 5 m (overnight) | 1 | 300 / 17 | – | – | – | – |
+| Tabs | #47 | 0.15.0 | 6 h 1 m | 3 | 463 / 3 | Divider invisible in some modes; flaky keyboard story | – | – | – |
+
+The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
+
+## Template for a new entry
+
+```md
+| Name | #PR | 0.N.0 | Xh Ym | n | + / − | what was fixed after the first commit | hours | what the owner changed (design, API, words) | one thing that went wrong, and the fix |
+```
