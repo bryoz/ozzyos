@@ -39,6 +39,7 @@
 6. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
 7. **Update `docs/PLAN.md`:** move the component out of "Next up" and into "Shipped".
 8. **A Lab summary** in the PR description, for the Portfolio Lab: what the component is for, its key decisions in one line each, the Storybook and Figma page names, and the release it ships in. Paste it into the portfolio session as it is.
+9. **A workflow log entry** in the Lab summary, and copied into `docs/WORKFLOW-LOG.md` once the PR merges: the PR's commits and lines changed, the fixes after the first commit, the owner's hours, what the owner changed (design, API, words), and one thing that went wrong and how it was fixed. Record only what happened: write "–" rather than an estimate.
 
 ## Deprecating and removing
 

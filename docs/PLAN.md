@@ -1,15 +1,15 @@
 # OzzyOS Design System — Plan (v2: React)
 
 ## Context
-One design system for (a) client marketing/blog sites and (b) **SaaS apps**, with per-client branding. WordPress integration is **out of scope** for this spec (to be addressed later). Requirements: Storybook + Chromatic, Style Dictionary with two-way Figma token/Variable sync, Figma components, npm distribution. Repo `bryoz/ozzyos` is **public**.
+One design system for (a) client marketing/blog sites and (b) **SaaS apps**, with per-client branding. WordPress integration is **out of scope** for this spec (to be addressed later). Requirements: Storybook + Chromatic, Style Dictionary with Figma Variables generated from the tokens, Figma components, npm distribution. Repo `bryoz/ozzyos` is **public**.
 
-Built so far: pnpm/Turborepo monorepo, DTCG tokens (2 brands × light/dark), Style Dictionary → CSS/JS/JSON, WCAG contrast gate, `@ozzyos/css` foundation, `@ozzyos/react` `Button`, Storybook 10 (react-vite) with axe on every story, CI/Chromatic/Changesets workflows with npm trusted publishing.
+Built so far (0.15.0): pnpm/Turborepo monorepo, DTCG tokens (2 brands × light/dark), Style Dictionary → CSS/JS/JSON, WCAG contrast gate, Figma variables and text styles generated from the tokens, `@ozzyos/css` foundation, 12 React components (see Phases), Storybook 10 (react-vite) with axe on every story, CI/Chromatic/Changesets workflows with npm trusted publishing, bundle budget and deprecation policy. How each part was made: [`WORKFLOW-LOG.md`](WORKFLOW-LOG.md).
 
 **Changes in v2:** React replaces Lit as the component framework (SaaS developer experience: accessible primitives, form libraries, SSR). WordPress theme work and the `theme.json` token output are removed from scope.
 
 Decisions:
 - **React components** on React Aria Components; framework-free tokens + CSS remain usable by any site.
-- **Figma Professional** → custom private plugin for DTCG ↔ Variables sync; no Code Connect.
+- **Figma Professional**, no Code Connect. Tokens → Figma Variables only (`packages/tokens/figma/sync.js`, run through the Figma MCP server). The Figma → DTCG direction is dropped: code and `tokens/` are the source of truth, so a token change starts in a PR and Figma follows. A two-way plugin would add a second place to edit values and a merge problem, for no gain with one owner.
 - **Multi-brand themes** via `data-brand` / `data-theme` attributes.
 - **Public npm + jsDelivr CDN**, Changesets, npm trusted publishing (OIDC).
 
@@ -25,7 +25,6 @@ ozzyos/
     css/        @ozzyos/css      reset, base, layout, prose, + per-component CSS             [partly done]
     react/      @ozzyos/react    React components on React Aria Components [Button done]
   apps/storybook/                Storybook 10 (react-vite)
-  figma/plugin/                  private plugin: DTCG ↔ Figma Variables
 ```
 
 ### React components (`@ozzyos/react`)
@@ -35,7 +34,7 @@ ozzyos/
 - Server-rendering friendly by default (no window access at render).
 
 ### Token pipeline (unchanged, built)
-Core → semantic → brand; CSS scopes `[data-brand][data-theme]`; contrast gate in build; Style Dictionary outputs CSS/JS/JSON. Figma plugin: export Variables → DTCG JSON → PR; import JSON → create/update collections & modes. Pro mode-count limits may require one Figma file per brand.
+Core → semantic → brand; CSS scopes `[data-brand][data-theme]`; contrast gate in build; Style Dictionary outputs CSS/JS/JSON. Figma: `pnpm --filter @ozzyos/tokens figma` writes a script per brand that creates or updates collections, modes and text styles by name and never deletes. Pro mode-count limits may require one Figma file per brand.
 
 ### Storybook + Chromatic
 - Switch to `@storybook/react-vite`; keep brand/mode toolbar decorator, a11y addon (`test: 'error'`), Chromatic modes (house brand light+dark default; full matrix opt-in via `allModes`).
@@ -93,22 +92,33 @@ Uses semantic HTML/React Aria primitive; APG keyboard pattern implemented and te
 
 ## Open issues (colour)
 
-1. **Story a11y tests not yet run on the palette change.** Axe-in-browser story tests need CI (the local container lacks the pinned Chromium).
-2. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
+1. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
 
 Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 
 ## Phases & outcomes
 - **Phase 0 — Foundations** ✅ (pipeline green; secrets/npm setup pending on your side).
-- **Phase 1 — Tokens + CSS + Figma plugin**: tokens ✅, CSS foundation ✅ partial, Figma plugin v1. *Outcome:* Figma ↔ JSON round trip < 15 min; brand switch = one attribute; contrast gate green.
+- **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
 - **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs.
-- **Next up (Phase 2):** not yet planned.
-- **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), plugin auto-commit.
+- **Next up (Phase 2):** Icon, Badge, Alert, then Tooltip, Menu, Disclosure. Then the gaps found by using OzzyOS in a real product (likely Card, Toast, empty state, app shell).
+- **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 
-## Costs (unchanged)
-New spend **$0/mo** beyond Figma Professional (~$16/mo annual). Chromatic free (5,000 snapshots/mo), GitHub Actions free (public repo), npm public + jsDelivr free, Tokens Studio paid tier avoided via custom plugin.
+## 1.0 criteria
+1.0 means the API is stable enough for other people's products. All of these must be true:
+
+- [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu and Disclosure.
+- [ ] **Used in a real product:** at least one of the owner's products, besides the portfolio, runs on OzzyOS with its own brand in `tokens/brands/`.
+- [ ] **Manual accessibility pass:** every exported component has its screen reader results (VoiceOver + Safari, NVDA + Firefox) in Storybook, with the date and versions.
+- [ ] **Preference modes:** Chromatic covers forced colours, reduced motion and a 320 px viewport for core components.
+- [ ] **Stable API:** two minor releases in a row with no removals.
+- [ ] **Docs current:** README, package READMEs, `AGENTS.md` and this plan match the release.
+
+Not required for 1.0: languages other than English, right-to-left layout, marketing patterns.
+
+## Costs
+New spend **$0/mo** beyond Figma Professional (~$16/mo annual). Chromatic free (5,000 snapshots/mo), GitHub Actions free (public repo), npm public + jsDelivr free, Tokens Studio paid tier avoided: a generated script syncs variables.
 
 ## Critical review (v2)
 **Pros**
@@ -120,9 +130,9 @@ New spend **$0/mo** beyond Figma Professional (~$16/mo annual). Chromatic free (
 - **Client marketing sites are not yet served** beyond tokens + CSS; the WordPress integration is deferred and will need behaviour re-implemented for interactive components (React won't run in a PHP theme).
 - **No drop-in components for non-React sites** (only CSS via CDN).
 - **React Aria is a sizeable dependency** for SaaS bundles; tree-shaken per component.
-- Remaining risks from v1: hobby-scale scope, homemade Figma plugin, no Code Connect, Chromatic free cap, Figma/code double maintenance.
+- Remaining risks from v1: hobby-scale scope, one-way Figma sync, no Code Connect, Chromatic free cap, Figma/code double maintenance.
 
-**Cut first if short on time:** SaaS patterns, Next example app, plugin auto-commit, full Chromatic brand matrix.
+**Cut first if short on time:** SaaS patterns, Next example app, full Chromatic brand matrix.
 
 ## Verification
 - `pnpm build && pnpm test`: tokens + contrast gate, CSS, `@ozzyos/react` (Vitest + axe), Storybook build.
