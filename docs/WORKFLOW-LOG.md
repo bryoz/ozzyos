@@ -32,6 +32,7 @@ As of 0.15.0 (15 Dec 2026), from git and GitHub:
 | Text | #42 | 0.14.0 | 9 m | 2 | 297 / 3 | – | – | – | – |
 | OzProvider and built-in words | #44 | 0.14.0 | 10 h 5 m (overnight) | 1 | 300 / 17 | – | – | – | – |
 | Tabs | #47 | 0.15.0 | 6 h 1 m | 3 | 463 / 3 | Divider invisible in some modes; flaky keyboard story | – | – | – |
+| Icon (placeholder set, pipeline, 4 animations) | #51 | 0.16.0 | 1 h 46 m | 2 (+1 merge) | 700 / 25 | Merge conflict with the 0.15.1 release | – | – | – |
 
 The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
 
