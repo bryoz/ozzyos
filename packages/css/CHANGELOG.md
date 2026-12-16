@@ -1,5 +1,21 @@
 # @ozzyos/css
 
+## 0.18.0
+
+### Minor Changes
+
+- ad49b36: Add `Tooltip` and `TooltipTrigger`: a short text label on hover (after 600ms) or keyboard focus (at once), mostly to name an icon-only button. An inverse surface in every mode with a 1px edge, no arrow, top by default. New `tooltip/*` tokens, `.oz-tooltip` in `@ozzyos/css`, and `@ozzyos/react/tooltip`.
+
+### Patch Changes
+
+- c221e04: Figma export: `accent` tokens are scoped as fills, `glyph` tokens as strokes and fills, Badge `text` tokens also as strokes and fills (they colour its icon), and `icon-size`, `dismiss-size` and `accent-width` as width and height.
+
+  The CDN examples in the READMEs pin `@ozzyos/css@0.17`.
+
+- Updated dependencies [c221e04]
+- Updated dependencies [ad49b36]
+  - @ozzyos/tokens@0.18.0
+
 ## 0.17.0
 
 ### Minor Changes
