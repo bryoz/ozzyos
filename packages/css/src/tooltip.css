@@ -1,0 +1,36 @@
+/*
+ * .oz-tooltip — a short text label shown on hover or keyboard focus, mostly to name an icon-only button.
+ * Markup (@ozzyos/react <TooltipTrigger> + <Tooltip>, positioned by React Aria):
+ *   <div class="oz-tooltip" role="tooltip" data-placement="top">Copy link</div>
+ * Text only, a few words. Never the only place for information: touch has no hover.
+ * No arrow. An inverse surface in every mode, with a 1px edge so it shows on dark pages.
+ */
+@layer oz.components {
+  .oz-tooltip {
+    box-sizing: border-box;
+    max-inline-size: var(--oz-tooltip-max-width);
+    padding-block: var(--oz-tooltip-padding-block);
+    padding-inline: var(--oz-tooltip-padding-inline);
+    border: 1px solid var(--oz-tooltip-border);
+    border-radius: var(--oz-tooltip-radius);
+    background: var(--oz-tooltip-surface);
+    color: var(--oz-tooltip-text);
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+    letter-spacing: var(--oz-text-body-sm-tracking);
+    overflow-wrap: break-word;
+  }
+
+  .oz-tooltip[data-entering] { animation: oz-tooltip-in var(--oz-motion-duration-fast) var(--oz-motion-easing-standard); }
+  .oz-tooltip[data-exiting] { animation: oz-tooltip-in var(--oz-motion-duration-fast) var(--oz-motion-easing-standard) reverse; }
+
+  @keyframes oz-tooltip-in {
+    from { opacity: 0; }
+  }
+
+  @media (forced-colors: active) {
+    .oz-tooltip { border-color: CanvasText; background: Canvas; color: CanvasText; }
+  }
+}

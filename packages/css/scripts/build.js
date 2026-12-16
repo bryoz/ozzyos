@@ -5,7 +5,7 @@ import { readIcons, sprite } from './icons.js';
 const require = createRequire(import.meta.url);
 
 const tokens = readFileSync(require.resolve('@ozzyos/tokens/css'), 'utf8');
-const layers = ['reset', 'base', 'type', 'layout', 'icon', 'prose', 'link', 'button', 'field', 'choice', 'switch', 'select', 'form', 'dialog', 'tabs', 'badge', 'alert'];
+const layers = ['reset', 'base', 'type', 'layout', 'icon', 'prose', 'link', 'button', 'field', 'choice', 'switch', 'select', 'form', 'dialog', 'tabs', 'badge', 'alert', 'tooltip'];
 const body = layers.map((l) => readFileSync(new URL(`../src/${l}.css`, import.meta.url), 'utf8')).join('\n');
 
 mkdirSync(new URL('../dist/', import.meta.url), { recursive: true });
