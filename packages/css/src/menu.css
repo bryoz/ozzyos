@@ -1,0 +1,88 @@
+/*
+ * .oz-menu — a list of actions that opens from a button (@ozzyos/react <MenuTrigger> + <Menu>).
+ * Markup, positioned by React Aria:
+ *   <div class="oz-menu__popover">
+ *     <div class="oz-menu" role="menu">
+ *       <div class="oz-option oz-menu__item" role="menuitem"><svg class="oz-icon oz-icon--sm" aria-hidden="true">…</svg>Edit</div>
+ *       <div class="oz-menu__separator" role="separator"></div>
+ *       <div class="oz-option oz-menu__item" role="menuitem" data-tone="destructive">Delete</div>
+ *     </div>
+ *   </div>
+ * The popover matches Select's list (overlay.*); items are options (option.*) with a label-md label.
+ * Actions only: no selection and no submenus.
+ */
+@layer oz.components {
+  .oz-menu__popover {
+    box-sizing: border-box;
+    min-width: max(var(--trigger-width), 12rem);
+    max-width: min(24rem, calc(100vw - 16px));
+    padding: var(--oz-overlay-padding);
+    overflow-y: auto;
+    border: var(--oz-overlay-border-width) solid var(--oz-overlay-border);
+    border-radius: var(--oz-overlay-radius);
+    background: var(--oz-overlay-surface);
+    box-shadow: var(--oz-overlay-shadow);
+  }
+
+  .oz-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Focus sits on an item, never on the list itself, except for a moment while it opens. */
+  .oz-menu:focus:not([data-focus-visible]) { outline: 2px solid transparent; }
+
+  .oz-menu__item {
+    justify-content: flex-start;
+    gap: var(--oz-space-3);
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    text-decoration: none;
+  }
+
+  .oz-menu__item:where([data-tone='destructive']) { color: var(--oz-menu-text-destructive); }
+  .oz-menu__item:where([data-disabled]) { color: var(--oz-field-text-disabled); }
+  .oz-menu__item > .oz-icon { flex: none; }
+  .oz-menu__item:where(:has(.oz-menu__description)) { padding-block: var(--oz-space-2); }
+
+  .oz-menu__item-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .oz-menu__description {
+    color: var(--oz-menu-description);
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+
+  .oz-menu__item:where([data-disabled]) .oz-menu__description { color: inherit; }
+
+  .oz-menu__separator {
+    height: 1px;
+    margin-block: var(--oz-space-1);
+    border: 0;
+    background: var(--oz-menu-separator);
+  }
+
+  .oz-menu__section-heading {
+    padding: var(--oz-space-2) var(--oz-option-padding-inline) var(--oz-space-1);
+    color: var(--oz-field-description);
+    font-family: var(--oz-text-label-sm-family);
+    font-size: var(--oz-text-label-sm-size);
+    font-weight: var(--oz-text-label-sm-weight);
+    line-height: var(--oz-text-label-sm-line-height);
+  }
+
+  /* Hover, focus and forced-colour item states come from .oz-option (select.css). */
+  @media (forced-colors: active) {
+    .oz-menu__popover { border-color: CanvasText; }
+    .oz-menu__separator { background: CanvasText; }
+    .oz-menu__item:where([data-disabled]) { color: GrayText; }
+  }
+}

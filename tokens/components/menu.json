@@ -1,0 +1,11 @@
+{
+  "menu": {
+    "$description": "Menu: a list of actions that opens from a button. The popover reuses overlay.*, items reuse option.*, so Menu and Select stay the same. Aliases only.",
+    "text": {
+      "$type": "color",
+      "destructive": { "$value": "{fg.error}", "$description": "Label and icon of a destructive item (4.5:1 on the menu and its hover)" }
+    },
+    "description": { "$type": "color", "$value": "{fg.muted}", "$description": "Second line under an item's label" },
+    "separator": { "$type": "color", "$value": "{border.default}", "$description": "Line between groups. Decorative: the group headings and spacing carry the grouping" }
+  }
+}

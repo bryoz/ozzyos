@@ -88,6 +88,11 @@ const PAIRS = [
   // Alert: text on its card; the icon glyph on its status circle (the accent itself is decorative).
   ['alert.text', 'alert.surface', 4.5],
   ...['info', 'success', 'warning', 'error'].map((t) => [`alert.glyph.${t}`, `alert.accent.${t}`, 3]),
+  // Menu: destructive labels and descriptions on the menu, and on an item's hover over it.
+  ...['menu.text.destructive', 'menu.description'].flatMap((fg) => [
+    [fg, 'overlay.surface', 4.5],
+    [fg, 'option.surface.hovered over overlay.surface', 4.5],
+  ]),
   // Tooltip: text on its inverse fill; the fill can match a dark page, so its edge must show there.
   ['tooltip.text', 'tooltip.surface', 4.5],
   ...['surface.bg', 'surface.raised'].map((bg) => ['tooltip.border', bg, 3]),
