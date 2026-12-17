@@ -41,6 +41,26 @@
           "Times New Roman",
           "serif"
         ]
+      },
+      "montserrat": {
+        "$value": [
+          "Montserrat",
+          "Montserrat Variable",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ]
+      },
+      "merriweather": {
+        "$value": [
+          "Merriweather",
+          "Merriweather Variable",
+          "Georgia",
+          "Cambria",
+          "Times New Roman",
+          "serif"
+        ]
       }
     },
     "size": {

@@ -21,11 +21,23 @@ test('large text is 24px, or 18.66px bold (WCAG 2)', () => {
   assert.ok(!isLarge('0.9em', 700));
 });
 
-test('built-in brands allow any text on the spotlight, so get no large-text CSS', () => {
+test('Ozzy and Example client allow any text on the spotlight, so get no large-text CSS', () => {
   assert.equal(built.brand['spotlight-text'], 'any');
   assert.equal(spotlightCss('ozzy', built, true), '');
-  const css = readFileSync(new URL('../dist/css/tokens.css', import.meta.url), 'utf8');
-  assert.doesNotMatch(css, /spotlight text is large only/);
+  for (const brand of ['ozzy', 'example-client']) {
+    const css = readFileSync(new URL(`../dist/css/themes/${brand}-light.css`, import.meta.url), 'utf8');
+    assert.doesNotMatch(css, /spotlight text is large only/, brand);
+  }
+});
+
+test('OZARIN is large text only: its theme and the bundle carry the rule, scoped to the brand', () => {
+  const tokens = JSON.parse(readFileSync(new URL('../dist/json/ozarin-light.json', import.meta.url), 'utf8'));
+  assert.equal(tokens.brand['spotlight-text'], 'large');
+  for (const file of ['themes/ozarin-light.css', 'tokens.css']) {
+    const css = readFileSync(new URL(`../dist/css/${file}`, import.meta.url), 'utf8');
+    assert.match(css, /\[data-brand="ozarin"\] \.oz-surface-spotlight \{\n {2}--oz-text-/, file);
+    assert.doesNotMatch(css, /:root:not\(\[data-brand\]\) \.oz-surface-spotlight/, `${file}: not the default brand`);
+  }
 });
 
 test('a large-text brand steps every small style up to 19px bold and leaves large ones alone', () => {

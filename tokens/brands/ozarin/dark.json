@@ -1,0 +1,148 @@
+{
+  "surface": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.umber.5}"
+    },
+    "raised": {
+      "$value": "{color.umber.15}"
+    },
+    "highlight": {
+      "$value": "{color.umber.20}"
+    },
+    "hover": {
+      "$value": "rgba(255, 248, 242, 0.1)",
+      "$description": "Hover layer for quiet controls (secondary and ghost buttons): fg.default at low opacity, so it shows on any surface"
+    },
+    "scrim": {
+      "$value": "rgba(0, 0, 0, 0.64)",
+      "$description": "Dims the page behind a modal overlay (Dialog). Decorative: the overlay's border and shadow carry its edge"
+    },
+    "tertiary": {
+      "$value": "{color.umber.40}"
+    },
+    "strong": {
+      "$value": "{color.umber.5}"
+    }
+  },
+  "fg": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.umber.98}"
+    },
+    "muted": {
+      "$value": "{color.umber.75}"
+    },
+    "action": {
+      "$value": "{color.umber.98}"
+    },
+    "action-hover": {
+      "$value": "{color.umber.85}"
+    },
+    "on-tertiary": {
+      "$value": "{color.white}"
+    },
+    "disabled": {
+      "$value": "rgba(255, 248, 242, 0.3)"
+    },
+    "error": {
+      "$value": "{color.red.90}"
+    },
+    "success": {
+      "$value": "{color.green.90}"
+    },
+    "info": {
+      "$value": "{color.umber.75}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.umber.25}"
+    },
+    "strong": {
+      "$value": "{color.umber.75}"
+    }
+  },
+  "brand": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.umber.98}"
+    },
+    "primary-vendor": {
+      "$value": "{color.orange.40}"
+    },
+    "primary-hover": {
+      "$value": "{color.umber.85}"
+    },
+    "on-primary": {
+      "$value": "{color.umber.10}"
+    },
+    "spotlight": {
+      "$value": "{color.orange.50}"
+    },
+    "on-spotlight": {
+      "$value": "{color.white}"
+    },
+    "link-underline": {
+      "$value": "{color.orange.50}"
+    },
+    "link-underline-hover": {
+      "$value": "{color.orange.60}"
+    }
+  },
+  "focus": {
+    "$value": "{color.orange.50}",
+    "$type": "color"
+  },
+  "status": {
+    "$type": "color",
+    "warning": {
+      "$value": "{color.yellow.80}"
+    },
+    "on-warning": {
+      "$value": "{color.midnight}"
+    },
+    "error": {
+      "$value": "{color.red.40}"
+    },
+    "on-error": {
+      "$value": "{color.stone.98}"
+    },
+    "success": {
+      "$value": "{color.green.50}"
+    },
+    "on-success": {
+      "$value": "{color.stone.98}"
+    },
+    "info": {
+      "$value": "{color.neutral.600}"
+    },
+    "on-info": {
+      "$value": "{color.white}"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Elevation. Same geometry in both modes; only the colours change, so Figma can bind them to Light and Dark variables.",
+    "overlay": {
+      "$value": [
+        {
+          "color": "rgba(0, 0, 0, 0.48)",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.32)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Anything that floats above the page: Select's list now, Dialog and Menu later. Stronger in dark mode so it still reads on dark surfaces."
+    }
+  }
+}
