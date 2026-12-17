@@ -6,8 +6,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DIST, MODES, brands } from './config.js';
 
+/** The spotlight pair's minimum follows the brand's setting: 4.5:1 for text at any size, 3:1 for large text only. */
+export const spotlightMin = (tokens) => (tokens.brand?.['spotlight-text'] === 'large' ? 3 : 4.5);
+
 const PAIRS = [
-  // [foreground, background, minimum ratio]
+  // [foreground, background, minimum ratio, or a function of the brand's tokens]
   ['fg.default', 'surface.bg', 4.5],
   ['fg.default', 'surface.raised', 4.5],
   ['fg.default', 'surface.highlight', 4.5],
@@ -18,7 +21,11 @@ const PAIRS = [
   ['fg.action-hover', 'surface.bg', 4.5],
   ['brand.on-primary', 'brand.primary', 4.5],
   ['brand.on-primary', 'brand.primary-hover', 4.5],
-  ['brand.on-spotlight', 'brand.spotlight', 4.5],
+  // Spotlight sections: text and the inverted primary button use the brand pair; edges and focus are UI (3:1).
+  ['brand.on-spotlight', 'brand.spotlight', spotlightMin],
+  ['spotlight.action.text', 'spotlight.action.surface', spotlightMin],
+  ['spotlight.border', 'brand.spotlight', 3],
+  ['spotlight.focus', 'brand.spotlight', 3],
   // Vendors choose the text on their primary, usually white (palette rule 6).
   ['#ffffff', 'brand.primary-vendor', 4.5],
   ['color.stone.98', 'brand.primary-vendor', 4.5],
@@ -163,6 +170,20 @@ export function luminance(hex) {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
+/** APCA lightness contrast (Lc, 0.0.98G-4g), text on background. Reported for large-text spotlight pairs, never gated. */
+export function apca(text, bg) {
+  const y = (hex) => {
+    const n = hex.replace('#', '');
+    const [r, g, b] = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255);
+    const v = 0.2126729 * r ** 2.4 + 0.7151522 * g ** 2.4 + 0.072175 * b ** 2.4;
+    return v > 0.022 ? v : v + (0.022 - v) ** 1.414;
+  };
+  const [t, b] = [y(text), y(bg)];
+  if (Math.abs(b - t) < 0.0005) return 0;
+  const c = b > t ? (b ** 0.56 - t ** 0.57) * 1.14 : (b ** 0.65 - t ** 0.62) * 1.14;
+  return (Math.abs(c) < 0.1 ? 0 : c - Math.sign(c) * 0.027) * 100;
+}
+
 export function contrast(a, b) {
   const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (l1 + 0.05) / (l2 + 0.05);
@@ -177,7 +198,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         failures++;
         console.error(`✗ ${brand}/${mode}: ${p}`);
       }
-      for (const [fg, bg, min] of PAIRS) {
+      if (spotlightMin(tokens) === 3) {
+        const lc = Math.abs(apca(get(tokens, 'brand.on-spotlight'), get(tokens, 'brand.spotlight')));
+        console.log(`ℹ ${brand}/${mode}: spotlight is large text only; APCA Lc ${lc.toFixed(0)} (Lc 60 for 19px bold, Lc 45 for headings)`);
+      }
+      for (const [fg, bg, rule] of PAIRS) {
+        const min = typeof rule === 'function' ? rule(tokens) : rule;
         const ratio = contrast(get(tokens, fg), get(tokens, bg));
         if (ratio < min) {
           failures++;

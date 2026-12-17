@@ -92,7 +92,7 @@
     },
     "spotlight": {
       "$value": "{color.gold.50}",
-      "$description": "One per view: upgrade, 'new', mascot. Fill with white text. Never status, never text on light surfaces."
+      "$description": "Featured content only: .oz-surface-spotlight blocks, 'new', mascot. Fill with white text. Never status, never text on light surfaces."
     },
     "on-spotlight": {
       "$value": "{color.white}"

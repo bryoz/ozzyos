@@ -70,6 +70,7 @@ import '@ozzyos/css';
 - `data-theme` is `light` (the default) or `dark`. Both use the same token names; only the values change.
 - Attributes can be nested: put `data-theme="dark"` on any element to switch that part of the page.
 - `class="oz-surface-strong"` makes a heavy band (hero, footer) that uses the dark values in either theme.
+- `class="oz-surface-spotlight"` makes a Spotlight section for featured content (a hero, a date block, cover art) on the brand's spotlight colour. Text, links, edges and focus inside use the spotlight pair, and the primary button inverts. Keep forms, status and long text on page surfaces.
 
 OzzyOS doesn't switch themes on its own. To follow the operating system, set the attribute before first paint:
 

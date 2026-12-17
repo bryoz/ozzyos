@@ -1,0 +1,11 @@
+{
+  "spotlight": {
+    "$description": "Spotlight section (.oz-surface-spotlight): featured content on the brand's spotlight fill. Everything inside uses the checked brand.on-spotlight / brand.spotlight pair. Aliases only.",
+    "action": {
+      "surface": { "$type": "color", "$value": "{brand.on-spotlight}", "$description": "Primary button fill inside the section: inverted, so it stands out from the block" },
+      "text": { "$type": "color", "$value": "{brand.spotlight}", "$description": "Primary button label inside the section" }
+    },
+    "border": { "$type": "color", "$value": "{brand.on-spotlight}", "$description": "Edges inside the section: secondary buttons, dividers (3:1 on the fill)" },
+    "focus": { "$type": "color", "$value": "{brand.on-spotlight}", "$description": "Focus ring inside the section (3:1 on the fill)" }
+  }
+}
