@@ -1,0 +1,77 @@
+/*
+ * .oz-disclosure — a heading button that shows or hides the content under it. Several in a
+ * .oz-disclosure-group make an accordion. Markup (@ozzyos/react <Disclosure>):
+ *   <div class="oz-disclosure" data-expanded="true">
+ *     <h3 class="oz-disclosure__heading">
+ *       <button class="oz-disclosure__trigger" slot="trigger" aria-expanded="true" aria-controls="p1">
+ *         <span class="oz-disclosure__title">How do refunds work?</span>
+ *         <svg class="oz-icon oz-icon--rotate oz-disclosure__chevron" aria-hidden="true">…</svg>
+ *       </button>
+ *     </h3>
+ *     <div class="oz-disclosure__panel" id="p1" role="group">…</div>
+ *   </div>
+ * Closed panels are hidden="until-found", so find-in-page still opens them. No height animation:
+ * only the chevron turns.
+ */
+@layer oz.components {
+  .oz-disclosure {
+    border-block-end: 1px solid var(--oz-disclosure-border);
+  }
+
+  .oz-disclosure__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  .oz-disclosure__trigger {
+    display: flex;
+    gap: var(--oz-space-3);
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--oz-disclosure-min-height);
+    margin: 0;
+    padding-block: var(--oz-space-2);
+    padding-inline: var(--oz-disclosure-padding-inline);
+    border: 0;
+    border-radius: var(--oz-disclosure-radius);
+    background: transparent;
+    color: var(--oz-disclosure-trigger-text);
+    font-family: var(--oz-text-label-md-family);
+    font-size: var(--oz-text-label-md-size);
+    font-weight: var(--oz-text-label-md-weight);
+    line-height: var(--oz-text-label-md-line-height);
+    text-align: start;
+    cursor: pointer;
+    outline-offset: -2px;
+  }
+
+  .oz-disclosure__trigger:where([data-hovered]) { background: var(--oz-disclosure-trigger-surface-hovered); }
+  .oz-disclosure__trigger:focus:not([data-focus-visible]) { outline: 2px solid transparent; }
+  .oz-disclosure__trigger[data-focus-visible] { outline: 2px solid var(--oz-field-focused); }
+  .oz-disclosure__trigger:where([data-disabled]) { color: var(--oz-fg-disabled); cursor: default; }
+
+  .oz-disclosure__chevron {
+    flex: none;
+    width: var(--oz-disclosure-chevron-size);
+    height: var(--oz-disclosure-chevron-size);
+  }
+
+  .oz-disclosure__panel:where(:not([hidden])) {
+    padding: var(--oz-space-1) var(--oz-disclosure-padding-inline) var(--oz-space-4);
+    color: var(--oz-fg-default);
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+
+  /* The chevron still turns under reduced motion (it shows state); icon.css only drops the transition. */
+
+  @media (forced-colors: active) {
+    .oz-disclosure { border-block-end-color: CanvasText; }
+    .oz-disclosure__trigger { color: ButtonText; }
+    .oz-disclosure__trigger:where([data-disabled]) { color: GrayText; }
+  }
+}

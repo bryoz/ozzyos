@@ -101,6 +101,10 @@
       "types": "./dist/menu/index.d.ts",
       "import": "./dist/menu/index.js"
     },
+    "./disclosure": {
+      "types": "./dist/disclosure/index.d.ts",
+      "import": "./dist/disclosure/index.js"
+    },
     "./package.json": "./package.json"
   },
   "scripts": {

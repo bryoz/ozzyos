@@ -1,0 +1,17 @@
+{
+  "disclosure": {
+    "$description": "Disclosure: a heading button that shows or hides the content under it; several make an accordion. Aliases only.",
+    "trigger": {
+      "text": { "$type": "color", "$value": "{fg.default}", "$description": "Trigger label and chevron" },
+      "surface": {
+        "$type": "color",
+        "hovered": { "$value": "{surface.hover}", "$description": "Trigger hover fill" }
+      }
+    },
+    "border": { "$type": "color", "$value": "{border.strong}", "$description": "Divider under each item (3:1), so the edge of each section is visible" },
+    "min-height": { "$type": "dimension", "$value": "{field.min-height}", "$description": "Trigger height, a 44px touch target" },
+    "padding-inline": { "$type": "dimension", "$value": "{space.3}", "$description": "Trigger and panel sides" },
+    "radius": { "$type": "dimension", "$value": "{radius.sm}", "$description": "Trigger hover and focus shape" },
+    "chevron-size": { "$type": "dimension", "$value": "{icon.size.md}", "$description": "Chevron, 20px" }
+  }
+}
