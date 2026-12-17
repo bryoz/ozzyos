@@ -93,6 +93,12 @@ const PAIRS = [
     [fg, 'overlay.surface', 4.5],
     [fg, 'option.surface.hovered over overlay.surface', 4.5],
   ]),
+  // Disclosure: the trigger label on its hover over each surface; the divider shows each section's edge.
+  ...['surface.bg', 'surface.raised'].flatMap((bg) => [
+    ['disclosure.trigger.text', bg, 4.5],
+    ['disclosure.trigger.text', `disclosure.trigger.surface.hovered over ${bg}`, 4.5],
+    ['disclosure.border', bg, 3],
+  ]),
   // Tooltip: text on its inverse fill; the fill can match a dark page, so its edge must show there.
   ['tooltip.text', 'tooltip.surface', 4.5],
   ...['surface.bg', 'surface.raised'].map((bg) => ['tooltip.border', bg, 3]),

@@ -46,7 +46,7 @@ const px = (v) => (typeof v === 'number' ? v : v.endsWith('rem') ? remPx(v) : pa
 
 /** Figma scopes for a component token, from its part name (field.border.regular → border). */
 const PARTS = {
-  FLOAT: ['stroke-width', 'min-height', 'max-width', 'size', 'close-size', 'icon-size', 'dismiss-size', 'accent-width', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
+  FLOAT: ['stroke-width', 'min-height', 'max-width', 'size', 'close-size', 'icon-size', 'dismiss-size', 'accent-width', 'chevron-size', 'width', 'height', 'thumb-size', 'radius', 'focus-radius', 'border-width', 'underline'],
   COLOR: ['surface', 'backdrop', 'mark', 'check', 'thumb', 'border', 'focused', 'value-state', 'indicator', 'divider', 'separator', 'accent', 'glyph', 'text'],
 };
 const componentScopes = (name, type) => {
@@ -54,7 +54,7 @@ const componentScopes = (name, type) => {
   const parts = name.split('.').slice(1);
   const part = [...parts].reverse().find((p) => PARTS[type].includes(p)) ?? parts[0];
   if (type === 'FLOAT') {
-    if (['min-height', 'max-width', 'size', 'close-size', 'icon-size', 'dismiss-size', 'accent-width', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
+    if (['min-height', 'max-width', 'size', 'close-size', 'icon-size', 'dismiss-size', 'accent-width', 'chevron-size', 'width', 'height', 'thumb-size'].includes(part)) return ['WIDTH_HEIGHT'];
     if (part === 'radius' || part === 'focus-radius') return ['CORNER_RADIUS'];
     if (part === 'underline') return ['ALL_SCOPES']; // Figma has no scope for underline thickness
     if (part === 'border-width' || part === 'stroke-width') return ['STROKE_FLOAT'];
@@ -66,7 +66,7 @@ const componentScopes = (name, type) => {
   if (part === 'thumb' || part === 'backdrop' || part === 'accent') return ['FRAME_FILL', 'SHAPE_FILL'];
   // Icon strokes and dots take these colours too.
   if (part === 'glyph') return ['STROKE_COLOR', 'SHAPE_FILL'];
-  if (part === 'text' && (name.startsWith('badge.') || name.startsWith('menu.'))) return ['TEXT_FILL', 'STROKE_COLOR', 'SHAPE_FILL'];
+  if (part === 'text' && (name.startsWith('badge.') || name.startsWith('menu.') || name.startsWith('disclosure.'))) return ['TEXT_FILL', 'STROKE_COLOR', 'SHAPE_FILL'];
   if (part === 'border' || part === 'focused') return ['STROKE_COLOR', 'EFFECT_COLOR'];
   if (part === 'indicator') return ['FRAME_FILL', 'SHAPE_FILL', 'STROKE_COLOR'];
   if (part === 'divider' || part === 'separator') return ['STROKE_COLOR', 'FRAME_FILL', 'SHAPE_FILL'];

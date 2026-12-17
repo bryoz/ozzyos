@@ -34,3 +34,5 @@ export { Tooltip, TooltipTrigger } from './tooltip/index.js';
 export type { TooltipProps, TooltipTriggerProps } from './tooltip/index.js';
 export { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger } from './menu/index.js';
 export type { MenuProps, MenuItemProps, MenuSectionProps, MenuTriggerProps } from './menu/index.js';
+export { Disclosure, DisclosureGroup } from './disclosure/index.js';
+export type { DisclosureProps, DisclosureGroupProps } from './disclosure/index.js';
