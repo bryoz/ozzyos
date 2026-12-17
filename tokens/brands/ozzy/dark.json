@@ -83,6 +83,12 @@
     },
     "on-spotlight": {
       "$value": "{color.white}"
+    },
+    "link-underline": {
+      "$value": "{color.stone.98}"
+    },
+    "link-underline-hover": {
+      "$value": "{color.stone.90}"
     }
   },
   "focus": {

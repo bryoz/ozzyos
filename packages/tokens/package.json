@@ -16,11 +16,18 @@
     "provenance": true
   },
   "files": [
-    "dist"
+    "dist",
+    "types"
   ],
   "exports": {
-    "./css": "./dist/css/tokens.css",
-    "./css/*": "./dist/css/*",
+    "./css": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/css/tokens.css"
+    },
+    "./css/*": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/css/*"
+    },
     "./js/*": "./dist/js/*",
     "./json/*": "./dist/json/*",
     "./package.json": "./package.json"

@@ -78,6 +78,7 @@ const colorScopes = (name) => {
   const [group] = name.split('.');
   const leaf = name.split('.').pop();
   if (leaf.startsWith('on-')) return ['TEXT_FILL', 'SHAPE_FILL'];
+  if (leaf.startsWith('link-underline')) return ['TEXT_FILL']; // Text decoration colour is set with the text fills
   if (group === 'surface' || group === 'status') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (group === 'fg') return ['TEXT_FILL', 'SHAPE_FILL'];
   if (group === 'border') return ['STROKE_COLOR'];

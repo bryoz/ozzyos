@@ -18,12 +18,19 @@
   "files": [
     "dist",
     "src",
-    "icons"
+    "icons",
+    "types"
   ],
   "exports": {
-    ".": "./dist/ozzyos.css",
+    ".": {
+      "types": "./types/css.d.ts",
+      "default": "./dist/ozzyos.css"
+    },
     "./icons.svg": "./dist/icons.svg",
-    "./*": "./src/*"
+    "./*": {
+      "types": "./types/css.d.ts",
+      "default": "./src/*"
+    }
   },
   "style": "./dist/ozzyos.css",
   "scripts": {

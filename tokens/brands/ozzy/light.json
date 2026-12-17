@@ -96,6 +96,14 @@
     },
     "on-spotlight": {
       "$value": "{color.white}"
+    },
+    "link-underline": {
+      "$value": "{color.cobalt.30}",
+      "$description": "Link underline colour. Same as fg.action by default; a brand can set its own (3:1 against the page, checked by the build)."
+    },
+    "link-underline-hover": {
+      "$value": "{color.cobalt.10}",
+      "$description": "Link underline colour on hover"
     }
   },
   "focus": {

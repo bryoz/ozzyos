@@ -5,6 +5,10 @@ import { DIST, MODES, brands, selectorFor, sourcesFor } from './config.js';
 
 const isCore = (token) => token.filePath.includes(`${path.sep}core${path.sep}`);
 
+/** Tokens that alias a brand token keep the reference in CSS (`var(--oz-brand-font-body)`), so a site
+ * that overrides a brand token, like its fonts, changes everything built on it. Other aliases are resolved. */
+const refersToBrand = (token) => /^\{brand\./.test(String(token.original.$value ?? token.original.value));
+
 const scopedCss = [];
 
 for (const brand of brands()) {
@@ -21,7 +25,7 @@ for (const brand of brands()) {
             destination: `themes/${name}.css`,
             format: 'css/variables',
             filter: (t) => !isCore(t),
-            options: { selector: selectorFor(brand, mode), outputReferences: false },
+            options: { selector: selectorFor(brand, mode), outputReferences: refersToBrand },
           },
         ],
       },

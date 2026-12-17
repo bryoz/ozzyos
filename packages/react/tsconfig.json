@@ -1,6 +1,6 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "jsx": "react-jsx", "resolveJsonModule": true, "noEmit": true, "types": ["vitest/globals"] },
+  "compilerOptions": { "jsx": "react-jsx", "resolveJsonModule": true, "noEmit": true, "types": ["vitest/globals"], "noUncheckedSideEffectImports": true },
   "include": ["src", "test"],
   "exclude": ["src/**/*.stories.tsx"]
 }
