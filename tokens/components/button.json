@@ -3,7 +3,54 @@
     "$description": "Button component tokens. Only what Button can't take straight from semantic tokens; the rest (brand.primary, fg.action, border.strong…) is used directly.",
     "surface": {
       "$type": "color",
-      "hovered": { "$value": "{surface.hover}", "$description": "Secondary and ghost, Visual state Hovered. Translucent, so it shows on the page and on cards" }
+      "hovered": {
+        "$value": "{surface.hover}",
+        "$description": "Secondary and ghost, Visual state Hovered. Translucent, so it shows on the page and on cards"
+      }
+    },
+    "size": {
+      "sm": {
+        "$type": "dimension",
+        "$description": "Small (--sm)",
+        "min-height": {
+          "$value": "2.25rem",
+          "$description": "Height; at least 24px for target size (WCAG 2.5.8)"
+        },
+        "padding-block": {
+          "$value": "{space.1}"
+        },
+        "padding-inline": {
+          "$value": "{space.3}"
+        }
+      },
+      "md": {
+        "$type": "dimension",
+        "$description": "Default: 44px tall, for comfortable touch",
+        "min-height": {
+          "$value": "2.75rem",
+          "$description": "Height; at least 24px for target size (WCAG 2.5.8)"
+        },
+        "padding-block": {
+          "$value": "{space.2}"
+        },
+        "padding-inline": {
+          "$value": "{space.5}"
+        }
+      },
+      "lg": {
+        "$type": "dimension",
+        "$description": "Large (--lg). Inside a large-text-only Spotlight section every button uses this size",
+        "min-height": {
+          "$value": "3.25rem",
+          "$description": "Height; at least 24px for target size (WCAG 2.5.8)"
+        },
+        "padding-block": {
+          "$value": "{space.3}"
+        },
+        "padding-inline": {
+          "$value": "{space.6}"
+        }
+      }
     }
   }
 }

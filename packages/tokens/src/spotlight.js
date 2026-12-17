@@ -1,6 +1,6 @@
 // Large-text rule for Spotlight sections. A brand whose spotlight pair only passes for large text
 // (brand.spotlight-text: "large", 3:1) gets CSS that steps every smaller text style up to 19px bold
-// inside .oz-surface-spotlight, so small text can't land on the fill by mistake.
+// inside .oz-surface-spotlight, and every button to the large size, so small text can't land on the fill by mistake.
 
 /** WCAG 2 large text: 24px, or 18.66px bold. 19px bold is the floor used here. */
 export const LARGE_MIN = '1.1875rem';
@@ -33,6 +33,11 @@ export function largeTextDeclarations(tokens) {
   // Components that size text from the scale directly (Button --sm and --lg).
   for (const [step, size] of Object.entries(tokens.font?.size ?? {})) {
     if (!isLarge(size, BOLD)) out.push(`  --oz-font-size-${step}: max(${size}, ${LARGE_MIN});`);
+  }
+  // Buttons: every size takes the large size, so the 19px bold label sits in proportion.
+  const sizes = tokens.button?.size ?? {};
+  for (const size of Object.keys(sizes).filter((k) => k !== 'lg' && sizes.lg)) {
+    for (const prop of Object.keys(sizes[size])) out.push(`  --oz-button-size-${size}-${prop}: var(--oz-button-size-lg-${prop});`);
   }
   return out;
 }

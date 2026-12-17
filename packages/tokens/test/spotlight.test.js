@@ -40,6 +40,16 @@ test('a large-text brand steps every small style up to 19px bold and leaves larg
   assert.doesNotMatch(decl, /--oz-font-size-xl/);
 });
 
+test('a large-text brand gives every button the large size', () => {
+  const decl = largeTextDeclarations(asLarge).join('\n');
+  for (const size of ['sm', 'md']) {
+    for (const prop of ['min-height', 'padding-block', 'padding-inline']) {
+      assert.match(decl, new RegExp(`--oz-button-size-${size}-${prop}: var\\(--oz-button-size-lg-${prop}\\);`), `${size} ${prop}`);
+    }
+  }
+  assert.doesNotMatch(decl, /^ {2}--oz-button-size-lg-/m, "the large size itself is unchanged");
+});
+
 test('the large-text block is scoped to the brand, and to the default brand where no data-brand is set', () => {
   const css = spotlightCss('ozzy', asLarge, true);
   assert.match(css, /:root:not\(\[data-brand\]\) \.oz-surface-spotlight,\n\[data-brand="ozzy"\] \.oz-surface-spotlight \{/);

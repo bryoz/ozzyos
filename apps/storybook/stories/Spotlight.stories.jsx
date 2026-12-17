@@ -1,4 +1,5 @@
 import { Button, Link, Text } from '@ozzyos/react';
+import { expect, within } from 'storybook/test';
 import { allModes } from '../.storybook/modes.js';
 import { spotlightCss } from '../../../packages/tokens/src/spotlight.js';
 import ozzyLight from '../../../packages/tokens/dist/json/ozzy-light.json';
@@ -56,7 +57,8 @@ export const InPage = {
 const demo = { ...ozzyLight, brand: { ...ozzyLight.brand, 'spotlight-text': 'large' } };
 const largeCss = spotlightCss('large-text-demo', demo);
 
-/** A brand whose spotlight pair passes only for large text: every smaller text style inside steps up to 19px bold. */
+/** A brand whose spotlight pair passes only for large text: every smaller text style inside steps up to 19px bold,
+ * and every button takes the large size so the label sits in proportion. */
 export const LargeTextOnly = {
   render: () => (
     // A real brand sets these in its theme scope; the demo sets them on a wrapper, so the aliases built on them are re-read here too.
@@ -68,4 +70,13 @@ export const LargeTextOnly = {
       <Feature title="Large text only" />
     </div>
   ),
+  play: async ({ canvasElement }) => {
+    for (const name of ['Get tickets', 'Add to calendar', 'Share']) {
+      const button = within(canvasElement).getByRole('button', { name });
+      const style = getComputedStyle(button);
+      await expect(style.fontSize).toBe('19px');
+      await expect(style.fontWeight).toBe('700');
+      await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(52);
+    }
+  },
 };

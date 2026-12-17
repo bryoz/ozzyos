@@ -12,8 +12,8 @@
     align-items: center;
     justify-content: center;
     gap: var(--oz-space-2);
-    min-height: 2.75rem; /* ≥ 24px target size (WCAG 2.5.8); 44px for comfort */
-    padding: var(--oz-space-2) var(--oz-space-5);
+    min-height: var(--oz-button-size-md-min-height); /* ≥ 24px target size (WCAG 2.5.8); 44px for comfort */
+    padding: var(--oz-button-size-md-padding-block) var(--oz-button-size-md-padding-inline);
     border: 1px solid transparent;
     border-radius: var(--oz-brand-radius-control);
     background: var(--oz-brand-primary);
@@ -43,8 +43,8 @@
   .oz-surface-spotlight .oz-button:not(.oz-button--secondary, .oz-button--ghost, :disabled, [data-disabled]):where(:hover, [data-hovered]) { background: transparent; color: var(--oz-brand-on-spotlight); border-color: var(--oz-spotlight-border); }
   .oz-surface-spotlight :is(.oz-button--secondary, .oz-button--ghost):not(:disabled, [data-disabled]):where(:hover, [data-hovered]) { background: var(--oz-spotlight-action-surface); color: var(--oz-spotlight-action-text); }
 
-  .oz-button--sm { min-height: 2.25rem; padding: var(--oz-space-1) var(--oz-space-3); font-size: var(--oz-font-size-sm); }
-  .oz-button--lg { min-height: 3.25rem; padding: var(--oz-space-3) var(--oz-space-6); font-size: var(--oz-font-size-md); }
+  .oz-button--sm { min-height: var(--oz-button-size-sm-min-height); padding: var(--oz-button-size-sm-padding-block) var(--oz-button-size-sm-padding-inline); font-size: var(--oz-font-size-sm); }
+  .oz-button--lg { min-height: var(--oz-button-size-lg-min-height); padding: var(--oz-button-size-lg-padding-block) var(--oz-button-size-lg-padding-inline); font-size: var(--oz-font-size-md); }
   .oz-button--full { display: flex; width: 100%; }
 
   .oz-button:where(:disabled, [aria-disabled="true"], [data-disabled], [data-control-state="disabled"]) { background: transparent; color: var(--oz-fg-disabled); border-color: var(--oz-fg-disabled); cursor: not-allowed; }

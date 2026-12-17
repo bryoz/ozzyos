@@ -49,7 +49,7 @@ Dark scopes (`[data-theme="dark"]`, `.oz-surface-strong`) set their own values, 
 `brand.spotlight-text` says what text can sit on a brand's spotlight fill (`.oz-surface-spotlight` in `@ozzyos/css`):
 
 - `any` (the built-in brands): `brand.on-spotlight` on `brand.spotlight` must be 4.5:1, so text of any size is fine.
-- `large`: the pair only has to reach 3:1, which WCAG 2 allows for large text. The build then writes a rule that steps every text style smaller than large up to 19px bold inside spotlight sections, and the contrast gate reports the pair's APCA score.
+- `large`: the pair only has to reach 3:1, which WCAG 2 allows for large text. The build then writes a rule that steps every text style smaller than large up to 19px bold inside spotlight sections and gives every button there the large size, and the contrast gate reports the pair's APCA score.
 
 The gate checks the pair against the setting, so a brand can't claim `large` to get a failing pair through.
 
