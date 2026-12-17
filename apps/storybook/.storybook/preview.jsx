@@ -1,10 +1,13 @@
-// Fonts are the app's job, not @ozzyos/css's: load the three families the ozzy brand uses.
+// Fonts are the app's job, not @ozzyos/css's: load the families the built-in brands use.
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
+// OZARIN (provisional fonts). Merriweather's bold must load too: the orange blocks rely on 19px bold.
+import '@fontsource-variable/montserrat';
+import '@fontsource-variable/merriweather';
 import '@ozzyos/css';
 
-const BRANDS = ['ozzy', 'example-client'];
+const BRANDS = ['ozzy', 'example-client', 'ozarin'];
 
 /** Applies brand + mode attributes to <html>, mirroring how sites consume the tokens. */
 const withTheme = (Story, { globals, viewMode }) => {

@@ -318,6 +318,87 @@
       "300": {
         "$value": "#fcd34d"
       }
+    },
+    "orange": {
+      "$description": "OZARIN orange. 50 is the brand orange: white text on it passes for large text only (3.21:1).",
+      "5": {
+        "$value": "#2b0e00"
+      },
+      "10": {
+        "$value": "#421500"
+      },
+      "20": {
+        "$value": "#6b2200"
+      },
+      "30": {
+        "$value": "#962f00"
+      },
+      "40": {
+        "$value": "#cc4400",
+        "$description": "Deep orange: white text at any size (4.78:1)"
+      },
+      "50": {
+        "$value": "#ff5500",
+        "$description": "Brand orange. Fills with large white text; underlines and bars"
+      },
+      "60": {
+        "$value": "#ff7a3d"
+      },
+      "70": {
+        "$value": "#ff9a5c"
+      },
+      "80": {
+        "$value": "#ffbe94"
+      },
+      "90": {
+        "$value": "#ffdfca"
+      },
+      "95": {
+        "$value": "#fff0e6"
+      }
+    },
+    "umber": {
+      "$description": "OZARIN warm neutrals: paper and night, text, muted text and edges.",
+      "5": {
+        "$value": "#15110e",
+        "$description": "Night: dark page"
+      },
+      "10": {
+        "$value": "#1a1410",
+        "$description": "Text on paper"
+      },
+      "15": {
+        "$value": "#221b16",
+        "$description": "Dark cards"
+      },
+      "20": {
+        "$value": "#2e241e",
+        "$description": "Dark image placeholder"
+      },
+      "25": {
+        "$value": "#3a302a",
+        "$description": "Dark edges"
+      },
+      "40": {
+        "$value": "#6b5e55",
+        "$description": "Muted text on paper"
+      },
+      "75": {
+        "$value": "#c2b6ac",
+        "$description": "Muted text on night"
+      },
+      "85": {
+        "$value": "#e2d6cc",
+        "$description": "Light edges"
+      },
+      "90": {
+        "$value": "#f1e3d6",
+        "$description": "Light image placeholder"
+      },
+      "98": {
+        "$value": "#fff8f2",
+        "$description": "Paper: light page"
+      }
     }
   }
 }

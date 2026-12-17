@@ -15,7 +15,7 @@ npm i @ozzyos/tokens
 | `@ozzyos/tokens/js/ozzy-light.js` | ES module constants, with TypeScript types |
 | `@ozzyos/tokens/json/ozzy-light.json` | Nested JSON |
 
-Brands: `ozzy`, `example-client`. Themes: `light`, `dark`.
+Brands: `ozzy`, `example-client`, `ozarin` (the first site built on OzzyOS; large-text-only spotlight). Themes: `light`, `dark`.
 
 ```ts
 import * as ozzy from '@ozzyos/tokens/js/ozzy-light.js';

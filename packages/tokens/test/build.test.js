@@ -159,3 +159,22 @@ test('link underline colour is a token, defaulting to the link colour', () => {
   assert.equal(value('brand-link-underline'), value('fg-action'));
   assert.equal(value('brand-link-underline-hover'), value('fg-action-hover'));
 });
+
+test('OZARIN: paper and night, orange only as the spotlight fill and the link underline', () => {
+  const light = read('css/themes/ozarin-light.css');
+  const dark = read('css/themes/ozarin-dark.css');
+  assert.match(light, /\[data-brand="ozarin"\] \{/);
+  for (const [name, value] of [
+    ['surface-bg', '#fff8f2'],
+    ['fg-default', '#1a1410'],
+    ['fg-action', '#1a1410'],
+    ['brand-spotlight', '#ff5500'],
+    ['brand-on-spotlight', '#ffffff'],
+    ['brand-link-underline', '#ff5500'],
+  ]) assert.match(light, new RegExp(`--oz-${name}: ${value};`), `light ${name}`);
+  for (const [name, value] of [
+    ['surface-bg', '#15110e'],
+    ['fg-default', '#fff8f2'],
+    ['brand-spotlight', '#ff5500'],
+  ]) assert.match(dark, new RegExp(`--oz-${name}: ${value};`), `dark ${name}`);
+});

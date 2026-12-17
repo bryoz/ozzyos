@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "$description": "OZARIN: paper and night, with orange as a place. Orange blocks (Spotlight sections) take large white text only; elsewhere orange is never text, only underlines and bars. Fonts are provisional.",
+    "font": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": "{font.family.montserrat}"
+      },
+      "heading": {
+        "$type": "fontFamily",
+        "$value": "{font.family.montserrat}"
+      },
+      "body": {
+        "$type": "fontFamily",
+        "$value": "{font.family.merriweather}"
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": "{font.family.jetbrains-mono}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "control": {
+        "$value": "{radius.md}"
+      },
+      "surface": {
+        "$value": "{radius.lg}"
+      }
+    },
+    "spotlight-text": {
+      "$type": "string",
+      "$value": "large",
+      "$description": "Text allowed on the spotlight fill: 'any' (brand.on-spotlight on brand.spotlight is 4.5:1 or more) or 'large' (3:1 or more, so text inside .oz-surface-spotlight steps up to 19px bold). The build checks the pair against this."
+    }
+  }
+}
