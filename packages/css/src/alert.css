@@ -79,7 +79,7 @@
   }
 
   .oz-alert__body {
-    font-family: var(--oz-text-body-sm-family);
+    font-family: var(--oz-brand-font-label);
     font-size: var(--oz-text-body-sm-size);
     font-weight: var(--oz-text-body-sm-weight);
     line-height: var(--oz-text-body-sm-line-height);

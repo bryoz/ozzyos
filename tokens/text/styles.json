@@ -239,7 +239,7 @@
       "$description": "Buttons, field labels",
       "family": {
         "$type": "fontFamily",
-        "$value": "{brand.font.body}"
+        "$value": "{brand.font.label}"
       },
       "size": {
         "$type": "dimension",
@@ -265,7 +265,7 @@
       "$description": "Badges, table headers",
       "family": {
         "$type": "fontFamily",
-        "$value": "{brand.font.body}"
+        "$value": "{brand.font.label}"
       },
       "size": {
         "$type": "dimension",
@@ -291,7 +291,7 @@
       "$description": "Eyebrows, section markers",
       "family": {
         "$type": "fontFamily",
-        "$value": "{brand.font.body}"
+        "$value": "{brand.font.label}"
       },
       "size": {
         "$type": "dimension",

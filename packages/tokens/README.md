@@ -44,6 +44,10 @@ Tokens built on a brand token keep the reference: `--oz-text-body-md-family` is 
 
 Dark scopes (`[data-theme="dark"]`, `.oz-surface-strong`) set their own values, so override them there too. Overrides skip the build's contrast checks: for anything beyond a small change, add a brand instead (`tokens/brands/<name>/`).
 
+## Fonts
+
+A brand sets five font roles in `base.json`: `display`, `heading`, `body`, `label` and `mono`. `body` is for body copy only (paragraphs, prose, Disclosure panels). `label` is for labels and interface text: buttons, field values, checkbox and radio labels, menus, tooltips, badges, alerts and overlines. Fonts are the site's job to load.
+
 ## Spotlight sections and large text
 
 `brand.spotlight-text` says what text can sit on a brand's spotlight fill (`.oz-surface-spotlight` in `@ozzyos/css`):

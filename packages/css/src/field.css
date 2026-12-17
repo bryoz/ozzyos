@@ -37,7 +37,7 @@
   .oz-field__description,
   .oz-field__message {
     margin: 0;
-    font-family: var(--oz-text-body-sm-family);
+    font-family: var(--oz-brand-font-label);
     font-size: var(--oz-text-body-sm-size);
     font-weight: var(--oz-text-body-sm-weight);
     line-height: var(--oz-text-body-sm-line-height);
@@ -53,7 +53,7 @@
     border-radius: var(--oz-field-radius);
     background: var(--oz-field-surface-enabled);
     color: var(--oz-field-text-enabled);
-    font-family: var(--oz-text-body-md-family);
+    font-family: var(--oz-brand-font-label);
     font-size: var(--oz-text-body-md-size);
     font-weight: var(--oz-text-body-md-weight);
     line-height: var(--oz-text-body-md-line-height);
@@ -139,7 +139,7 @@
   .oz-field__value {
     margin: 0;
     color: var(--oz-field-text-enabled);
-    font-family: var(--oz-text-body-md-family);
+    font-family: var(--oz-brand-font-label);
     font-size: var(--oz-text-body-md-size);
     line-height: var(--oz-text-body-md-line-height);
     overflow-wrap: anywhere;

@@ -121,7 +121,7 @@
     padding-inline: var(--oz-option-padding-inline);
     border-radius: var(--oz-option-radius);
     color: var(--oz-field-text-enabled);
-    font-family: var(--oz-text-body-md-family);
+    font-family: var(--oz-brand-font-label);
     font-size: var(--oz-text-body-md-size);
     font-weight: var(--oz-text-body-md-weight);
     line-height: var(--oz-text-body-md-line-height);
