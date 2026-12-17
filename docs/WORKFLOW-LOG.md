@@ -39,6 +39,7 @@ As of 0.15.0 (15 Dec 2026), from git and GitHub:
 | Menu | #59 | 0.19.0 | 16 h 51 m | 1 | 412 / 8 | Focus returns a frame after close, so tests wait for it; axe flagged descriptions outside the item's name (now part of it); `outline: none` caught by lint. Two changes from the proposal, recorded as revision 2 | – | – | – |
 | Disclosure | #61 | 0.19.0 | 1 h 5 m | 2 | 349 / 7 | Built on top of the open Menu branch, so it was cherry-picked onto main once #59 merged. React Aria's group defaults to one open item; OzzyOS flips it. No changes from the proposal | – | – | – |
 | Spotlight section (surface, large-text rule, button size tokens) | #64 | 0.20.0 | 39 m | 2 | 373 / 13 | The demo story's button label read the house gold until the alias was re-read on its wrapper. Buttons in large-text sections first kept their own size; the owner compared four options and chose the large size, added in a second commit | – | – | – |
+| OZARIN brand, and `brand.decoration` | #65 | 0.20.0 | 2 h 26 m | 2 | 506 / 7 | Contrast gate passed on the first run; an axe sweep of every story in OZARIN light and dark (Storybook's own runs only Ozzy) found nothing. The quote bar showed white in OZARIN dark because it used the primary colour, so `brand.decoration` was added in a second commit | – | – | – |
 
 The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
 
