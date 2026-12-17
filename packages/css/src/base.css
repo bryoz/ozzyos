@@ -25,11 +25,12 @@
   a {
     color: var(--oz-link-text-enabled);
     text-decoration: underline;
+    text-decoration-color: var(--oz-link-underline-color-enabled);
     text-decoration-thickness: var(--oz-link-underline-enabled);
     text-underline-offset: var(--oz-link-underline-offset);
   }
 
-  a:hover { color: var(--oz-link-text-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
+  a:hover { color: var(--oz-link-text-hovered); text-decoration-color: var(--oz-link-underline-color-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
   a:focus-visible { border-radius: var(--oz-link-focus-radius); }
   :focus-visible { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
   code, kbd, pre { font-family: var(--oz-text-code-family); font-size: var(--oz-text-code-size); }

@@ -139,3 +139,23 @@ test('shadowProblems flags a layer it cannot paint', () => {
   const bad = { shadow: { overlay: [{ color: 'blue', offsetX: '0px', offsetY: '4', blur: '16px' }] } };
   assert.deepEqual(shadowProblems(bad), ['shadow.overlay[0]: colour blue', 'shadow.overlay[0]: offsetY 4']);
 });
+
+test('tokens built on brand tokens keep the reference, so overriding a brand token flows through', () => {
+  for (const file of ['ozzy-light', 'ozzy-dark', 'example-client-light']) {
+    const css = read(`css/themes/${file}.css`);
+    assert.match(css, /--oz-text-display-lg-family: var\(--oz-brand-font-display\);/, file);
+    assert.match(css, /--oz-text-body-md-family: var\(--oz-brand-font-body\);/, file);
+    assert.match(css, /--oz-field-radius: var\(--oz-brand-radius-control\);/, file);
+    // Brand tokens themselves stay resolved values.
+    assert.match(css, /--oz-brand-font-body: [^v]/, file);
+  }
+});
+
+test('link underline colour is a token, defaulting to the link colour', () => {
+  const css = read('css/themes/ozzy-light.css');
+  assert.match(css, /--oz-link-underline-color-enabled: var\(--oz-brand-link-underline\);/);
+  assert.match(css, /--oz-link-underline-color-hovered: var\(--oz-brand-link-underline-hover\);/);
+  const value = (name) => css.match(new RegExp(`--oz-${name}: ([^;]+);`))[1];
+  assert.equal(value('brand-link-underline'), value('fg-action'));
+  assert.equal(value('brand-link-underline-hover'), value('fg-action-hover'));
+});

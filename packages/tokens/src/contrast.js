@@ -72,6 +72,8 @@ const PAIRS = [
   ['option.check', 'option.surface.hovered over overlay.surface', 3],
   // Link: text on the page and on cards, at rest and on hover. The underline, not colour, marks it.
   ...['enabled', 'hovered'].flatMap((st) => ['surface.bg', 'surface.raised'].map((bg) => [`link.text.${st}`, bg, 4.5])),
+  // The underline is what marks a link when its text is the body colour, so it must be visible: 3:1, like a UI component.
+  ...['enabled', 'hovered'].flatMap((st) => ['surface.bg', 'surface.raised'].map((bg) => [`link.underline-color.${st}`, bg, 3])),
   // Tabs: labels are text on the page and on cards; the selected tab's indicator is a UI component.
   ...['surface.bg', 'surface.raised'].flatMap((bg) => [
     ['tabs.text.enabled', bg, 4.5],

@@ -18,12 +18,13 @@
     letter-spacing: inherit;
     text-align: inherit;
     text-decoration: underline;
+    text-decoration-color: var(--oz-link-underline-color-enabled);
     text-decoration-thickness: var(--oz-link-underline-enabled);
     text-underline-offset: var(--oz-link-underline-offset);
     cursor: pointer;
   }
 
-  .oz-link:where(:hover, [data-hovered]) { color: var(--oz-link-text-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
+  .oz-link:where(:hover, [data-hovered]) { color: var(--oz-link-text-hovered); text-decoration-color: var(--oz-link-underline-color-hovered); text-decoration-thickness: var(--oz-link-underline-hovered); }
 
   /* Plain HTML gets :focus-visible; React Aria sets data-focus-visible. */
   .oz-link:where(:focus-visible, [data-focus-visible]) { outline: 2px solid var(--oz-focus); outline-offset: 2px; }
@@ -41,7 +42,7 @@
   .oz-link__new-tab { display: inline-block; margin-inline-start: 0.15em; }
 
   /* Only a <button> styled as a link can be disabled; links can't. */
-  .oz-link:where(:disabled, [data-disabled]) { color: var(--oz-fg-disabled); text-decoration-thickness: var(--oz-link-underline-enabled); cursor: not-allowed; }
+  .oz-link:where(:disabled, [data-disabled]) { color: var(--oz-fg-disabled); text-decoration-color: currentColor; text-decoration-thickness: var(--oz-link-underline-enabled); cursor: not-allowed; }
 
   @media (forced-colors: active) {
     .oz-link, .oz-link:where(:hover, [data-hovered]) { color: LinkText; }

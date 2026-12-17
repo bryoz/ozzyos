@@ -119,6 +119,7 @@
     font-size: var(--oz-text-body-md-size);
     line-height: var(--oz-text-body-md-line-height);
     text-decoration: underline;
+    text-decoration-color: currentColor; /* Error links keep an error-coloured underline, whatever the brand's link underline */
     text-decoration-thickness: var(--oz-link-underline-enabled);
     text-underline-offset: var(--oz-link-underline-offset);
   }

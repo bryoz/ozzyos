@@ -31,6 +31,19 @@ chart.setColor(ozzy.FgAction);
 
 Use the semantic tokens (`surface`, `fg`, `border`, `brand`, `focus`, `status`, `shadow`, `text`). They have the same names in light and dark and in every brand. The `color.*` primitives are fixed values for building themes, not for UI code.
 
+## Changing brand tokens in a site
+
+Tokens built on a brand token keep the reference: `--oz-text-body-md-family` is `var(--oz-brand-font-body)`, and `--oz-link-underline-color-enabled` is `var(--oz-brand-link-underline)`. Overriding a `--oz-brand-*` token on the same element as the theme changes everything built on it:
+
+```css
+:root {
+  --oz-brand-font-heading: 'Montserrat', sans-serif;
+  --oz-brand-link-underline: #ff5500; /* dark link text with an orange underline */
+}
+```
+
+Dark scopes (`[data-theme="dark"]`, `.oz-surface-strong`) set their own values, so override them there too. Overrides skip the build's contrast checks: for anything beyond a small change, add a brand instead (`tokens/brands/<name>/`).
+
 ## Figma
 
 The [OzzyOS Figma file](https://www.figma.com/design/wWcUabM90AW5QOTDJ0pNM3/OzzyOS) mirrors these tokens as variables and text styles. Code is the source of truth: change the JSON in `tokens/`, then sync Figma.
