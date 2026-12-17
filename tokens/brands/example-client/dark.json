@@ -89,6 +89,9 @@
     },
     "link-underline-hover": {
       "$value": "{color.neutral.200}"
+    },
+    "decoration": {
+      "$value": "{color.white}"
     }
   },
   "focus": {

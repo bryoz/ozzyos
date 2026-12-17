@@ -38,6 +38,9 @@ const PAIRS = [
   ...['error', 'success', 'info'].map((s) => [`fg.${s}`, 'surface.bg', 4.5]),
   // Warning and error must not be confused: their fills need a clear lightness gap.
   ['status.warning', 'status.error', 3],
+  // Decoration (quote bars, progress bars) isn't text, but it must show: 3:1 like a UI component.
+  ['brand.decoration', 'surface.bg', 3],
+  ['brand.decoration', 'surface.raised', 3],
   ['border.strong', 'surface.bg', 3],
   ['border.strong', 'surface.raised', 3],
   // Focus ring must be visible against every surface it can sit on (WCAG 2.4.11 / 1.4.11).

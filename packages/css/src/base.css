@@ -20,6 +20,7 @@
     --oz-link-text-hovered: var(--oz-brand-on-spotlight);
     --oz-link-underline-color-enabled: var(--oz-brand-on-spotlight);
     --oz-link-underline-color-hovered: var(--oz-brand-on-spotlight);
+    --oz-brand-decoration: var(--oz-brand-on-spotlight);
     --oz-brand-primary: var(--oz-spotlight-action-surface);
     --oz-brand-on-primary: var(--oz-spotlight-action-text);
 

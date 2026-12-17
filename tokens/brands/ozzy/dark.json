@@ -89,6 +89,9 @@
     },
     "link-underline-hover": {
       "$value": "{color.stone.90}"
+    },
+    "decoration": {
+      "$value": "{color.stone.98}"
     }
   },
   "focus": {
