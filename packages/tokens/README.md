@@ -44,6 +44,15 @@ Tokens built on a brand token keep the reference: `--oz-text-body-md-family` is 
 
 Dark scopes (`[data-theme="dark"]`, `.oz-surface-strong`) set their own values, so override them there too. Overrides skip the build's contrast checks: for anything beyond a small change, add a brand instead (`tokens/brands/<name>/`).
 
+## Spotlight sections and large text
+
+`brand.spotlight-text` says what text can sit on a brand's spotlight fill (`.oz-surface-spotlight` in `@ozzyos/css`):
+
+- `any` (the built-in brands): `brand.on-spotlight` on `brand.spotlight` must be 4.5:1, so text of any size is fine.
+- `large`: the pair only has to reach 3:1, which WCAG 2 allows for large text. The build then writes a rule that steps every text style smaller than large up to 19px bold inside spotlight sections and gives every button there the large size, and the contrast gate reports the pair's APCA score.
+
+The gate checks the pair against the setting, so a brand can't claim `large` to get a failing pair through.
+
 ## Figma
 
 The [OzzyOS Figma file](https://www.figma.com/design/wWcUabM90AW5QOTDJ0pNM3/OzzyOS) mirrors these tokens as variables and text styles. Code is the source of truth: change the JSON in `tokens/`, then sync Figma.

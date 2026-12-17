@@ -1,7 +1,8 @@
 import StyleDictionary from 'style-dictionary';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { DIST, MODES, brands, selectorFor, sourcesFor } from './config.js';
+import { DEFAULT_BRAND, DIST, MODES, brands, selectorFor, sourcesFor } from './config.js';
+import { spotlightCss } from './spotlight.js';
 
 const isCore = (token) => token.filePath.includes(`${path.sep}core${path.sep}`);
 
@@ -59,8 +60,16 @@ for (const brand of brands()) {
   }
 }
 
-// Single all-in-one stylesheet: core + every brand × mode scope.
+// Spotlight sections: brands whose spotlight pair passes only for large text get the large-text rule,
+// in their light theme file (it applies in both modes) and so in the bundle.
 const cssDir = path.join(DIST, 'css');
+for (const brand of brands()) {
+  const tokens = JSON.parse(readFileSync(path.join(DIST, 'json', `${brand}-light.json`), 'utf8'));
+  const css = spotlightCss(brand, tokens, brand === DEFAULT_BRAND);
+  if (css) writeFileSync(path.join(cssDir, `themes/${brand}-light.css`), readFileSync(path.join(cssDir, `themes/${brand}-light.css`), 'utf8') + css);
+}
+
+// Single all-in-one stylesheet: core + every brand × mode scope.
 const bundle = ['core.css', ...scopedCss]
   .map((f) => readFileSync(path.join(cssDir, f), 'utf8'))
   .join('\n');

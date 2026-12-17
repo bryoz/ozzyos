@@ -27,6 +27,11 @@
       "surface": {
         "$value": "{radius.lg}"
       }
+    },
+    "spotlight-text": {
+      "$type": "string",
+      "$value": "any",
+      "$description": "Text allowed on the spotlight fill: 'any' (brand.on-spotlight on brand.spotlight is 4.5:1 or more) or 'large' (3:1 or more, so text inside .oz-surface-spotlight steps up to 19px bold). The build checks the pair against this."
     }
   }
 }

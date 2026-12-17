@@ -7,6 +7,7 @@ You're building UI with `@ozzyos/react`, perhaps from a Figma design. Follow the
 - Import components from `@ozzyos/react`, and the styles once with `import '@ozzyos/css'`. Set `data-brand` and `data-theme` on `<html>`.
 - Use an OzzyOS component whenever one exists. Don't rebuild one from `<div>`s, and don't copy the class names or styles that Figma's design-to-code output gives you.
 - For anything else, style with the semantic CSS variables (`--oz-surface-*`, `--oz-fg-*`, `--oz-border-*`, `--oz-space-*`, `--oz-radius-*`, `--oz-focus`). Never use raw colours, raw sizes or the `--oz-color-*` primitives.
+- For a block of featured content on the brand colour (hero, date block, cover art), add `className="oz-surface-spotlight"` to its container and use Button, Link and Text as usual inside it. Never put fields, Badge, Alert or Tooltip inside one.
 - For type, use `<Text>`: `tag` for meaning, `variant` for the look: `<Text variant="heading-md" tag="h2">`. In plain HTML, an `oz-text-*` class does the same.
 - Wrap the app once in `<OzProvider>`. Don't pass `closeLabel`, `cancelLabel`, `errorSummaryTitle`, `newTabLabel` or `displayText` just to translate: put the language in the provider (see Language and routing).
 
