@@ -1,5 +1,12 @@
 # @ozzyos/react
 
+## 0.19.0
+
+### Minor Changes
+
+- 0893d1a: Add `Disclosure` and `DisclosureGroup`: a heading with a button that shows or hides the content under it, and an accordion of several. Several items open at once by default; closed panels stay searchable with find-in-page. New `disclosure/*` tokens, `.oz-disclosure` in `@ozzyos/css` and `@ozzyos/react/disclosure`.
+- 01a33e7: Add `Menu`: `MenuTrigger`, `Menu`, `MenuItem`, `MenuSection` and `MenuSeparator`, a list of actions that opens from a button. Items take an icon, a description, a destructive tone, a disabled state or an `href`. Actions only, with no selection or submenus. The popover and items reuse `overlay/*` and `option/*`, so Menu matches Select. New `menu/*` tokens, `.oz-menu` in `@ozzyos/css` and `@ozzyos/react/menu`.
+
 ## 0.18.0
 
 ### Minor Changes
