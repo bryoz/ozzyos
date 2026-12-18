@@ -42,6 +42,7 @@ As of 0.15.0 (15 Dec 2026), from git and GitHub:
 | OZARIN brand | #65 | 0.20.0 | 2 h 26 m | 2 | 506 / 7 | Contrast gate passed on the first run; an axe sweep of every story in OZARIN light and dark (Storybook's own runs only Ozzy) found nothing. The quote bar showed white in OZARIN dark because it used the primary colour; the fix (`brand.decoration`) was pushed after the merge had started and missed it, so it moved to the next PR | – | – | – |
 | Decoration and label font tokens | #66 | 0.20.0 | 8 h 26 m | 3 | 75 / 16 | Carried the `brand.decoration` fix that missed #65. The owner then split fonts: sans-serif for labels and interface text, the serif for body copy only, so `brand.font.label` was added and component interface text moved onto it | – | – | – |
 | OZARIN body font (Figtree) | #67 | 0.20.0 | 26 m | 1 | 23 / 22 | The owner compared Merriweather, Source Sans 3 and Figtree in a rendered review page and chose Figtree. Merriweather had never been released, so it was swapped out rather than deprecated | – | – | – |
+| Card and Post preview | #68 | 0.21.0 | 2 h 22 m | 2 | 708 / 5 | The first proposal was one Card with a stretched title link. The owner split it: Card became a plain surface for any content, and the link behaviour moved to Post preview, built on Card. Proposal examples were changed from OZARIN content to general news | – | – | – |
 
 The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
 
