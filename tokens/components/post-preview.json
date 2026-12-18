@@ -1,0 +1,16 @@
+{
+  "post-preview": {
+    "$description": "Post preview: one post, episode or event that links to it, built on Card (which gives the surface, edge and corners). All aliases; no new colours.",
+    "border": {
+      "$type": "color",
+      "hovered": { "$value": "{border.strong}", "$description": "The Card's edge on hover. The title's underline is what marks hover; the edge supports it" }
+    },
+    "title": { "$type": "color", "$value": "{fg.default}", "$description": "Title (the link); underlined on hover" },
+    "meta": { "$type": "color", "$value": "{fg.muted}", "$description": "Eyebrow and meta" },
+    "media": {
+      "radius": { "$type": "dimension", "$value": "{brand.radius.control}", "$description": "Media in horizontal and plain previews" }
+    },
+    "padding": { "$type": "dimension", "$value": "{card.padding.md}", "$description": "Around the text, under edge-to-edge media" },
+    "gap": { "$type": "dimension", "$value": "{space.2}", "$description": "Between eyebrow, title, description and meta" }
+  }
+}

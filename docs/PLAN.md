@@ -107,14 +107,14 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
-- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0).
+- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0), Spotlight section (0.20.0). Card and Post preview are coded and in review.
 - **Next up (Phase 2):** using OzzyOS in a real product, OZARIN.com. First fixes from it: stylesheet type declarations, brand overrides that flow through, and a link underline colour (0.20.0, release pending), and the Spotlight section (`.oz-surface-spotlight`, with a large-text-only setting for brands like OZARIN's orange; merged, releases in 0.20.0). The OZARIN brand (`tokens/brands/ozarin/`: Montserrat for display, headings and labels, Figtree for body copy), `brand.decoration` and `brand.font.label` are merged and release in 0.20.0. Next: the components the site needs (likely Card, audio player, event date, rating, pagination).
 - **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 
 ## 1.0 criteria
 1.0 means the API is stable enough for other people's products. All of these must be true:
 
-- [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu and Disclosure.
+- [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu, Disclosure, Card and Post preview.
 - [ ] **Used in a real product:** at least one of the owner's products, besides the portfolio, runs on OzzyOS with its own brand in `tokens/brands/`.
 - [ ] **Manual accessibility pass:** every exported component has its screen reader results (VoiceOver + Safari, NVDA + Firefox) in Storybook, with the date and versions.
 - [ ] **Preference modes:** Chromatic covers forced colours, reduced motion and a 320 px viewport for core components.

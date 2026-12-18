@@ -26,6 +26,8 @@ Each Figma component's description starts with the code to use, then maps its pr
 | `Value state = Neutral / Error` | `valueState="neutral" / "error"` |
 | `variant`, `size`, `Size`, `Orientation` | the same prop, lower case |
 | Alert `Tone = Error …` / `Show title`, `Show action`, `Dismissible` | `tone="error" …` / `title`, `action`, `onDismiss` |
+| Card `Padding = MD …` | `padding="md" …` |
+| Post preview `Orientation` / `Surface` / `Show media`, `Show description`, `Show meta`, `Show action` | `orientation` / `surface` / `media`, `description`, `meta`, `action` |
 | Badge `Tone = Success …` / `Show icon` | `tone="success" …` / `showIcon` |
 | Disclosure `Expanded` / `Control state = Disabled` / `Title` | `defaultExpanded` / `controlState="disabled"` / `title`; add `headingLevel` to fit the page outline |
 | Menu item `Tone = Destructive` / `Show icon` / `Show description` / `Control state = Disabled` | `tone="destructive"` / `icon={IconX}` / `description` / `controlState="disabled"` |
@@ -70,6 +72,8 @@ These Figma components aren't components in code. Don't build them:
 | A task on top of the page | `Dialog` inside a `DialogTrigger`; `variant="drawer"` for a side panel |
 | Confirm one action | `AlertDialog` |
 | An icon beside a label | `<Icon icon={IconCheck} />` (decorative). Only an icon that stands alone gets `label` |
+| A box that groups content (a summary, a settings group, a player) | `<Card>…</Card>`. Any content inside; Card adds no heading or actions. `padding` `md` (default), `lg` or `none` (media to the edges); `as="section"` with `aria-labelledby` for a page section, `as="li"` in a `<ul>`. Never clickable, and no Card inside a Card |
+| A preview of a post, episode or event that links to it (feeds, search results) | `<PostPreview href="…" title="…" eyebrow="News · 12 Dec" description="…" meta="4 min read" media={<img src="…" alt="" />} />`. The title is the only link and covers the preview; `headingLevel` (default 3); `orientation="horizontal"` for lists; `surface="plain"` for dense lists; one `action` at most. In a list: a `<ul>` with `as="li"`. Never wrap a Card in a link yourself |
 | A short status ("Paid", "Overdue") | `<Badge tone="success">Paid</Badge>`; `showIcon` for the tone's icon. Read-only: never a button, link or filter, and no counters |
 | A message about the page or a task ("Payment failed", "Trial ends in 3 days") | `<Alert tone="warning" title="…">Body</Alert>`. `announce` only when it appears after an action. One `action` at most (a Link or ghost Button); `onDismiss` for a dismiss button. Not for field errors (on the field), a failed submit (Form's error summary) or a brief "Saved" |
 | An icon-only control | `<Button aria-label="Copy link"><Icon icon={IconCopy} /></Button>`, never an Icon in a clickable div |

@@ -1,0 +1,161 @@
+/*
+ * .oz-post-preview — a preview of one post, episode or event that links to it. Built on .oz-card.
+ * Markup (@ozzyos/react <PostPreview>):
+ *   <article class="oz-card oz-post-preview" data-padding="none" data-orientation="vertical">
+ *     <div class="oz-post-preview__layout">
+ *       <div class="oz-post-preview__media">…</div>
+ *       <div class="oz-post-preview__body">
+ *         <p class="oz-post-preview__eyebrow">News · 12 Dec 2026</p>
+ *         <h3 class="oz-post-preview__title"><a class="oz-post-preview__link" href="…">Title</a></h3>
+ *         <div class="oz-post-preview__description">…</div>
+ *         <p class="oz-post-preview__meta">4 min read</p>
+ *         <div class="oz-post-preview__action">…one Button or Link…</div>
+ *       </div>
+ *     </div>
+ *   </article>
+ * surface="plain" drops .oz-card (and data-padding). data-orientation: vertical (default) or horizontal;
+ * horizontal stacks when the preview is narrower than 24rem (a container query on the preview itself).
+ * data-ratio on the media: 16/9 (default), 1/1, 3/4.
+ * The title link's ::after covers the preview, so all of it is clickable but there is only one link.
+ * Hover underlines the title and darkens the edge; nothing moves. Focus rings the whole preview.
+ */
+@layer oz.components {
+  .oz-post-preview {
+    position: relative;
+    container-type: inline-size;
+    min-inline-size: 0;
+  }
+
+  /* li.oz-card handles raised previews in a list; plain ones need it too. */
+  li.oz-post-preview { list-style: none; }
+
+  .oz-post-preview__layout {
+    display: flex;
+    flex-direction: column;
+    block-size: 100%;
+  }
+
+  .oz-post-preview__media {
+    aspect-ratio: 16 / 9;
+    overflow: clip;
+    background: var(--oz-surface-highlight);
+  }
+  .oz-post-preview__media[data-ratio='1/1'] { aspect-ratio: 1; }
+  .oz-post-preview__media[data-ratio='3/4'] { aspect-ratio: 3 / 4; }
+
+  .oz-post-preview__media > :is(img, picture, video, svg) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  /* Anything else in the media slot (a Spotlight date block) fills it. */
+  .oz-post-preview__media > :not(img, picture, video, svg) { block-size: 100%; }
+
+  .oz-post-preview__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--oz-post-preview-gap);
+    padding: var(--oz-post-preview-padding);
+  }
+
+  .oz-post-preview__eyebrow,
+  .oz-post-preview__meta {
+    margin: 0;
+    color: var(--oz-post-preview-meta);
+    font-family: var(--oz-text-label-sm-family);
+    font-size: var(--oz-text-label-sm-size);
+    font-weight: var(--oz-text-label-sm-weight);
+    line-height: var(--oz-text-label-sm-line-height);
+    letter-spacing: var(--oz-text-label-sm-tracking);
+    text-transform: var(--oz-text-label-sm-case);
+  }
+
+  /* Meta sits at the bottom, so previews in a grid row line up. */
+  .oz-post-preview__meta { margin-block-start: auto; }
+
+  .oz-post-preview__title {
+    margin: 0;
+    color: var(--oz-post-preview-title);
+    font-family: var(--oz-text-heading-sm-family);
+    font-size: var(--oz-text-heading-sm-size);
+    font-weight: var(--oz-text-heading-sm-weight);
+    line-height: var(--oz-text-heading-sm-line-height);
+    letter-spacing: var(--oz-text-heading-sm-tracking);
+    text-transform: var(--oz-text-heading-sm-case);
+  }
+
+  .oz-post-preview__description {
+    margin: 0;
+    font-family: var(--oz-text-body-sm-family);
+    font-size: var(--oz-text-body-sm-size);
+    font-weight: var(--oz-text-body-sm-weight);
+    line-height: var(--oz-text-body-sm-line-height);
+  }
+  .oz-post-preview__description > :where(p) { margin: 0; }
+
+  /* The one link. Its ::after makes the whole preview clickable. */
+  .oz-post-preview__link {
+    color: inherit;
+    text-decoration-line: none;
+    text-decoration-color: var(--oz-link-underline-color-hovered);
+    text-decoration-thickness: var(--oz-link-underline-hovered);
+    text-underline-offset: var(--oz-link-underline-offset);
+  }
+
+  .oz-post-preview__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* The ring goes round the preview, because the preview is the target. */
+  .oz-post-preview__link:focus-visible { outline: 2px solid transparent; }
+
+  .oz-post-preview:has(.oz-post-preview__link:focus-visible) {
+    outline: 2px solid var(--oz-focus);
+    outline-offset: 2px;
+  }
+
+  /* One extra action sits above the link's overlay, so it stays its own target. */
+  .oz-post-preview__action {
+    position: relative;
+    z-index: 2;
+    align-self: flex-start;
+  }
+
+  @media (hover: hover) {
+    .oz-post-preview:hover .oz-post-preview__link { text-decoration-line: underline; }
+    .oz-card.oz-post-preview:hover { border-color: var(--oz-post-preview-border-hovered); }
+  }
+
+  /* Plain: no Card. The media keeps a control radius and the text sits under it without side padding. */
+  .oz-post-preview:not(.oz-card) .oz-post-preview__media { border-radius: var(--oz-post-preview-media-radius); }
+  .oz-post-preview:not(.oz-card) .oz-post-preview__body { padding: var(--oz-space-3) 0 0; }
+  .oz-post-preview:not(.oz-card):has(.oz-post-preview__link:focus-visible) { border-radius: var(--oz-post-preview-media-radius); }
+
+  /* Horizontal: square media at the start, once there's room. */
+  @container (min-width: 24rem) {
+    .oz-post-preview[data-orientation='horizontal'] .oz-post-preview__layout {
+      flex-direction: row;
+      gap: var(--oz-post-preview-padding);
+      align-items: flex-start;
+    }
+    .oz-card.oz-post-preview[data-orientation='horizontal'] .oz-post-preview__layout { padding: var(--oz-post-preview-padding); }
+
+    .oz-post-preview[data-orientation='horizontal'] .oz-post-preview__media {
+      flex: none;
+      inline-size: 6rem;
+      aspect-ratio: 1;
+      border-radius: var(--oz-post-preview-media-radius);
+    }
+    .oz-post-preview[data-orientation='horizontal'] .oz-post-preview__body { padding: 0; }
+  }
+
+  @media (forced-colors: active) {
+    .oz-post-preview:has(.oz-post-preview__link:focus-visible) { outline-color: Highlight; }
+  }
+}

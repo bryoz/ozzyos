@@ -97,6 +97,11 @@ const PAIRS = [
   ...['neutral', 'info', 'success', 'warning', 'error'].map((t) => [`badge.text.${t}`, `badge.surface.${t}`, 4.5]),
   // The neutral fill can match the page, so its edge must show on every surface.
   ...['surface.bg', 'surface.raised'].map((bg) => ['badge.border.neutral', bg, 3]),
+  // Post preview: title and meta on its Card, and on the page for surface="plain".
+  ...['card.surface', 'surface.bg'].flatMap((bg) => [
+    ['post-preview.title', bg, 4.5],
+    ['post-preview.meta', bg, 4.5],
+  ]),
   // Alert: text on its card; the icon glyph on its status circle (the accent itself is decorative).
   ['alert.text', 'alert.surface', 4.5],
   ...['info', 'success', 'warning', 'error'].map((t) => [`alert.glyph.${t}`, `alert.accent.${t}`, 3]),

@@ -1,0 +1,14 @@
+{
+  "card": {
+    "$description": "Card: a raised surface that holds any content. Never interactive. All aliases of existing tokens; no new colours.",
+    "surface": { "$type": "color", "$value": "{surface.raised}", "$description": "Background" },
+    "border": { "$type": "color", "$value": "{border.default}", "$description": "1px edge. Decorative: the content carries the meaning" },
+    "radius": { "$type": "dimension", "$value": "{brand.radius.surface}", "$description": "Corners; content is clipped to them" },
+    "padding": {
+      "$type": "dimension",
+      "md": { "$value": "{space.4}", "$description": "Padding (default)" },
+      "lg": { "$value": "{space.5}", "$description": "Padding, roomy" }
+    },
+    "gap": { "$type": "dimension", "$value": "{space.3}", "$description": "Between children" }
+  }
+}

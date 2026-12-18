@@ -1,0 +1,28 @@
+/*
+ * .oz-card — a raised surface that holds any content: a settings group, a summary, a player.
+ * Markup (@ozzyos/react <Card>):
+ *   <div class="oz-card">…any content…</div>
+ * data-padding: md (default, no attribute needed), lg, none. none is for content that sets its own padding,
+ * such as media that runs to the edges; the corners clip it.
+ * Never interactive: no hover, focus or click. A whole-card link is .oz-post-preview, built on this.
+ */
+@layer oz.components {
+  .oz-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--oz-card-gap);
+    min-inline-size: 0;
+    padding: var(--oz-card-padding-md);
+    border: 1px solid var(--oz-card-border);
+    border-radius: var(--oz-card-radius);
+    background: var(--oz-card-surface);
+    color: var(--oz-fg-default);
+    overflow: clip;
+  }
+
+  .oz-card[data-padding='lg'] { padding: var(--oz-card-padding-lg); }
+  .oz-card[data-padding='none'] { padding: 0; gap: 0; }
+
+  /* A card in a list: no bullet. */
+  li.oz-card { list-style: none; }
+}
