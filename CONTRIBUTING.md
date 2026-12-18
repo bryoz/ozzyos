@@ -31,15 +31,17 @@
    - Run `pnpm -s build`, `pnpm -s lint` and `pnpm -s test` before the PR. `test` includes the Storybook browser tests (every story's play function and axe), which CI and Chromatic run too.
    - **Built-in words:** any word the component shows on its own (not one the app passes in) goes in `packages/react/src/provider/messages.ts`, its English in `packages/react/messages/en.json` and its entry in `builtInWords`. Read it with `useOzMessages()`; never type the word into the component. A test fails if a word is missing, unused or typed in.
    - **`packages/react/AGENTS.md`:** add the component, and any Figma component that isn't a component in code. A test fails if an export is missing.
+   - **Screen reader checks:** add the component to `docs/screen-reader/checks.json`: at least two checks, each naming a story, what to do and what you should hear. They show at the end of its Storybook docs page. A test fails if a component page has none.
 4. **A pull request.** The owner merges.
 5. **Figma:**
    - Variables in the Component collection.
    - A "↳ Name" library page from "Template · Library page": the library header, then the component sets in rows, then Preview · Light and Preview · Dark side by side. Every colour and size in its component sets uses a variable, and property names match the props (see the table in `packages/react/AGENTS.md`).
    - **A code-first description on every component** (see below).
-6. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
-7. **Update `docs/PLAN.md`:** move the component out of "Next up" and into "Shipped".
-8. **A Lab summary** in the PR description, for the Portfolio Lab: what the component is for, its key decisions in one line each, the Storybook and Figma page names, and the release it ships in. Paste it into the portfolio session as it is.
-9. **A workflow log entry** in the Lab summary, and copied into `docs/WORKFLOW-LOG.md` once the PR merges: the PR's commits and lines changed, the fixes after the first commit, the owner's hours, what the owner changed (design, API, words), and one thing that went wrong and how it was fixed. Record only what happened: write "–" rather than an estimate.
+6. **Screen reader results:** before the release that ships it, the owner runs the checks with each target on Accessibility / Screen readers and records them (Accessibility / Record results) in `docs/screen-reader/results.json`. Do the same for a component whose behaviour, markup or wording changes. From 1.0.0 a test fails without them.
+7. **Rename the doc page** to "Name" and set its status to Agreed ("AGREED · REVISION n · IN CODE").
+8. **Update `docs/PLAN.md`:** move the component out of "Next up" and into "Shipped".
+9. **A Lab summary** in the PR description, for the Portfolio Lab: what the component is for, its key decisions in one line each, the Storybook and Figma page names, and the release it ships in. Paste it into the portfolio session as it is.
+10. **A workflow log entry** in the Lab summary, and copied into `docs/WORKFLOW-LOG.md` once the PR merges: the PR's commits and lines changed, the fixes after the first commit, the owner's hours, what the owner changed (design, API, words), and one thing that went wrong and how it was fixed. Record only what happened: write "–" rather than an estimate.
 
 ## Deprecating and removing
 

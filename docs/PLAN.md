@@ -78,7 +78,7 @@ Target: **WCAG 2.2 AA** for every component and pattern. Automated tools catch r
 ### Layer 5 — Manual checklist (per component before first release, per release for changed components)
 - Screen readers: **VoiceOver + Safari** (macOS/iOS), **NVDA + Firefox/Chrome** (Windows; free). Verify name/role/state announcements and live-region toasts.
 - Keyboard-only walkthrough; 200%/400% zoom reflow; Windows High Contrast; reduced motion; touch target ≥ 24×24 px (WCAG 2.5.8); focus not obscured by sticky headers (2.4.11).
-- Results recorded in each component's docs page (Storybook MDX "Accessibility" section: keyboard map, ARIA notes, known limitations, last tested date/AT versions).
+- Checks and results live in `docs/screen-reader/` (`checks.json`, `results.json`). Each component's Storybook docs page ends with its checks and the latest result per target; Accessibility / Screen readers shows coverage and how to test; Accessibility / Record results is the form for a run. A test requires checks for every component page, validates results, and from 1.0.0 requires a passing run on VoiceOver + Safari (macOS) and NVDA + Firefox (Windows).
 
 ### Gates
 | Gate | When | Blocks |
@@ -107,7 +107,7 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
-- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0), Spotlight section (0.20.0). Card and Post preview are coded and in review.
+- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0), Spotlight section (0.20.0), Card and Post preview (0.21.0).
 - **Next up (Phase 2):** using OzzyOS in a real product, OZARIN.com. First fixes from it: stylesheet type declarations, brand overrides that flow through, and a link underline colour (0.20.0, release pending), and the Spotlight section (`.oz-surface-spotlight`, with a large-text-only setting for brands like OZARIN's orange; merged, releases in 0.20.0). The OZARIN brand (`tokens/brands/ozarin/`: Montserrat for display, headings and labels, Figtree for body copy), `brand.decoration` and `brand.font.label` are merged and release in 0.20.0. Next: the components the site needs (likely Card, audio player, event date, rating, pagination).
 - **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 

@@ -6,6 +6,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/montserrat';
 import '@fontsource-variable/figtree';
 import '@ozzyos/css';
+import { DocsPage } from './screen-reader.jsx';
 
 const BRANDS = ['ozzy', 'example-client', 'ozarin'];
 
@@ -53,6 +54,8 @@ export default {
     },
     backgrounds: { disable: true },
     controls: { expanded: true },
+    // Every component's docs page ends with its screen reader checks and results.
+    docs: { page: DocsPage },
     // Keep the default Chromatic matrix small to stay inside the free snapshot budget.
     chromatic: {
       modes: {
