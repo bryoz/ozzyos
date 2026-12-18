@@ -1,5 +1,28 @@
 # @ozzyos/tokens
 
+## 0.20.0
+
+### Minor Changes
+
+- 84a79c9: Fixes for three gaps found by the first site built on OzzyOS:
+
+  - **Stylesheet imports type-check.** `@ozzyos/css` and the `@ozzyos/tokens/css` entry points now have type declarations, so `import '@ozzyos/css'` passes TypeScript 6 and later, which check side-effect imports.
+  - **Brand overrides flow through.** Tokens that alias a brand token keep the reference in CSS: the `--oz-text-*-family` tokens are now `var(--oz-brand-font-*)`, and the same holds for radius and primary colours. Overriding `--oz-brand-font-body` in a site now changes every text style that uses it.
+  - **Link underline colour.** New `brand.link-underline` and `brand.link-underline-hover` tokens, the same as `fg.action` and `fg.action-hover` in the built-in brands, and `link.underline-color.enabled` and `.hovered` component tokens. Links and bare `<a>` use them, so a brand can put a coloured underline under text-coloured links. The build checks the underline at 3:1 against the page. Error links in the form summary keep an underline in their own colour.
+
+- b6563ce: **Decoration colour.** New `brand.decoration` token for decorative marks in the brand colour: quote bars, progress bars, rules. Never text. The build checks it at 3:1 against the page and cards. It matches `brand.primary` in Ozzy and Example client, so nothing changes there; OZARIN sets it to its orange. Prose blockquotes use it (with a logical `border-inline-start`), and inside a Spotlight section it switches to the spotlight text colour.
+- 4a20c5c: **Label font.** New `brand.font.label` for labels and interface text. The `label-md`, `label-sm` and `overline` text styles use it, and so does the interface text in fields, checkboxes and radios, Select, Menu, Tooltip, Alert and the form error summary (at the body sizes they used before). The body font is left for body copy. Ozzy and Example client set it to their body font, so nothing changes there; OZARIN uses Montserrat, with Figtree for body copy.
+- bb93171: **OZARIN brand.** A third built-in brand, `data-brand="ozarin"`: paper (`#fff8f2`) and night (`#15110e`) with text-coloured links underlined in orange. Its spotlight is the brand orange `#ff5500` with white text, large text only (`brand.spotlight-text: "large"`, 3.21:1, APCA Lc 63), so Spotlight sections step text up to 19px bold and buttons to the large size. Fonts: Montserrat for display, headings and labels; Figtree for body copy.
+
+  New core primitives: the `color.orange` and `color.umber` scales, and the `font.family.montserrat` and `font.family.figtree` families.
+
+- 0860ef5: **Spotlight section.** Add `.oz-surface-spotlight` to a block of featured content (a hero, a date block, cover art). It fills with `--oz-brand-spotlight`; text, links, edges and focus inside switch to `--oz-brand-on-spotlight`, and the primary button inverts. Hover swaps between the two spotlight colours.
+
+  - New brand setting `brand.spotlight-text`: `any` (4.5:1, the built-in brands) or `large` (3:1, large text only). The contrast gate checks the spotlight pair against it. For `large` brands the build steps every smaller text style up to 19px bold inside spotlight sections, gives every button there the large size, and reports the pair's APCA score.
+  - New component tokens `spotlight.action.surface`, `spotlight.action.text`, `spotlight.border` and `spotlight.focus`, checked at 3:1 on the fill.
+  - New `button.size.{sm,md,lg}` tokens (`min-height`, `padding-block`, `padding-inline`); Button reads its sizes from them, with no visual change.
+  - `brand.spotlight` is now for featured content, no longer "one per view".
+
 ## 0.19.0
 
 ### Minor Changes
