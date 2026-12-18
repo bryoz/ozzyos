@@ -2,9 +2,9 @@
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
-// OZARIN (provisional fonts). Merriweather's bold must load too: the orange blocks rely on 19px bold.
+// OZARIN. Both bold weights must load: the orange blocks rely on 19px bold.
 import '@fontsource-variable/montserrat';
-import '@fontsource-variable/merriweather';
+import '@fontsource-variable/figtree';
 import '@ozzyos/css';
 
 const BRANDS = ['ozzy', 'example-client', 'ozarin'];

@@ -1,6 +1,6 @@
 {
   "brand": {
-    "$description": "OZARIN: paper and night, with orange as a place. Orange blocks (Spotlight sections) take large white text only; elsewhere orange is never text, only underlines and bars. Fonts are provisional.",
+    "$description": "OZARIN: paper and night, with orange as a place. Orange blocks (Spotlight sections) take large white text only; elsewhere orange is never text, only underlines and bars. Fonts: Montserrat for display, headings and labels; Figtree for body copy.",
     "font": {
       "display": {
         "$type": "fontFamily",
@@ -12,7 +12,7 @@
       },
       "body": {
         "$type": "fontFamily",
-        "$value": "{font.family.merriweather}"
+        "$value": "{font.family.figtree}"
       },
       "label": {
         "$type": "fontFamily",
