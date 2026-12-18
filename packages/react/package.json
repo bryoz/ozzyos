@@ -105,7 +105,15 @@
       "types": "./dist/disclosure/index.d.ts",
       "import": "./dist/disclosure/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./card": {
+      "types": "./dist/card/index.d.ts",
+      "import": "./dist/card/index.js"
+    },
+    "./post-preview": {
+      "types": "./dist/post-preview/index.d.ts",
+      "import": "./dist/post-preview/index.js"
+    }
   },
   "scripts": {
     "build": "node scripts/icons.mjs && tsup",
