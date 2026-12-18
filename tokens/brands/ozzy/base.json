@@ -14,6 +14,11 @@
         "$type": "fontFamily",
         "$value": "{font.family.inter}"
       },
+      "label": {
+        "$type": "fontFamily",
+        "$value": "{font.family.inter}",
+        "$description": "Labels and interface text: buttons, field values, menus, tooltips, badges, overlines. Body copy uses font.body."
+      },
       "mono": {
         "$type": "fontFamily",
         "$value": "{font.family.jetbrains-mono}"

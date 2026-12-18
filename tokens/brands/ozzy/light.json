@@ -104,6 +104,10 @@
     "link-underline-hover": {
       "$value": "{color.cobalt.10}",
       "$description": "Link underline colour on hover"
+    },
+    "decoration": {
+      "$value": "{color.cobalt.10}",
+      "$description": "Decorative marks in the brand colour: quote bars, progress bars, rules. Never text. 3:1 against the page and cards, checked by the build. Same as brand.primary unless a brand sets its own."
     }
   },
   "focus": {

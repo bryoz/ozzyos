@@ -171,6 +171,7 @@ test('OZARIN: paper and night, orange only as the spotlight fill and the link un
     ['brand-spotlight', '#ff5500'],
     ['brand-on-spotlight', '#ffffff'],
     ['brand-link-underline', '#ff5500'],
+    ['brand-decoration', '#ff5500'],
   ]) assert.match(light, new RegExp(`--oz-${name}: ${value};`), `light ${name}`);
   for (const [name, value] of [
     ['surface-bg', '#15110e'],
