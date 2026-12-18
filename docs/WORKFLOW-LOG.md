@@ -40,6 +40,8 @@ As of 0.15.0 (15 Dec 2026), from git and GitHub:
 | Disclosure | #61 | 0.19.0 | 1 h 5 m | 2 | 349 / 7 | Built on top of the open Menu branch, so it was cherry-picked onto main once #59 merged. React Aria's group defaults to one open item; OzzyOS flips it. No changes from the proposal | – | – | – |
 | Spotlight section (surface, large-text rule, button size tokens) | #64 | 0.20.0 | 39 m | 2 | 373 / 13 | The demo story's button label read the house gold until the alias was re-read on its wrapper. Buttons in large-text sections first kept their own size; the owner compared four options and chose the large size, added in a second commit | – | – | – |
 | OZARIN brand | #65 | 0.20.0 | 2 h 26 m | 2 | 506 / 7 | Contrast gate passed on the first run; an axe sweep of every story in OZARIN light and dark (Storybook's own runs only Ozzy) found nothing. The quote bar showed white in OZARIN dark because it used the primary colour; the fix (`brand.decoration`) was pushed after the merge had started and missed it, so it moved to the next PR | – | – | – |
+| Decoration and label font tokens | #66 | 0.20.0 | 8 h 26 m | 3 | 75 / 16 | Carried the `brand.decoration` fix that missed #65. The owner then split fonts: sans-serif for labels and interface text, the serif for body copy only, so `brand.font.label` was added and component interface text moved onto it | – | – | – |
+| OZARIN body font (Figtree) | #67 | 0.20.0 | 26 m | 1 | 23 / 22 | The owner compared Merriweather, Source Sans 3 and Figtree in a rendered review page and chose Figtree. Merriweather had never been released, so it was swapped out rather than deprecated | – | – | – |
 
 The owner fills in the last three columns from memory or the session transcripts where they can. Leave "–" where they can't.
 
