@@ -1,0 +1,4 @@
+{
+  "$comment": "Screen reader results, one entry per run. Record them with the Accessibility / Record results page in Storybook, then paste its output into runs.",
+  "runs": []
+}
