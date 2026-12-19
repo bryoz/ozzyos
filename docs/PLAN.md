@@ -90,6 +90,51 @@ Target: **WCAG 2.2 AA** for every component and pattern. Automated tools catch r
 ### Component definition of done (a11y)
 Uses semantic HTML/React Aria primitive; APG keyboard pattern implemented and tested; visible focus ≥ 3:1; accessible name required by types; states exposed via ARIA; works in forced colors and reduced motion; zero axe violations in all stories/modes; docs page lists keyboard map and AT test results.
 
+## Plan of action (19 December 2026)
+
+Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
+
+**The owner, quick**
+1. Merge #70 (screen reader checks and results).
+2. GitHub branch protection on `main`: require the `build` check (Open issues (process), 1).
+
+**The owner, longer**
+
+3. **Screen reader scope for 1.0:** VoiceOver only, VoiceOver and NVDA (needs Windows: a virtual machine on the Mac, or Windows on the Steam Machine), or none. Then the VoiceOver run, about 2–3 hours, recorded on Accessibility / Record results.
+4. **Icons:** the sourced set replaces the placeholders (Open issues (process), 3).
+5. **OZARIN:** the WordPress export and the S3 details, for the site's own session.
+6. **Workflow log:** the owner's hours and the other owner columns.
+
+**Claude, unblocked**
+
+7. **Preference modes for 1.0:** Chromatic modes for reduced motion and a 320 px viewport (forced colours is done).
+8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
+9. **Component groups:** decide how components are grouped as specialist ones arrive (see Component groups below), before the first OZARIN component.
+10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
+
+**Week 6**
+
+11. **1.0 readiness audit** against the criteria below, including two minor releases with no removals.
+12. **Case study** for the portfolio Lab, from the workflow log.
+13. **Promotion:** launch post, listings and outreach (not started).
+
+Order: 1–2 now; 7–9 next, while the site is built; 3–6 when there's time and 10 as the site needs it; 11–13 last.
+
+## Component groups (proposal)
+
+Specialist components (an audio player, an event date, a review score) shouldn't sit beside Button as if they were the same kind of thing, or hold back 1.0. Proposed:
+
+- **Core:** general-purpose UI, covered by the 1.0 promise. Grouped by job in Storybook, Figma and `AGENTS.md`:
+  - Actions: Button, Link, Menu.
+  - Forms: TextField, TextArea, Checkbox, RadioGroup, Switch, Select, Form.
+  - Feedback: Alert, Badge, Tooltip.
+  - Overlays: Dialog.
+  - Navigation and disclosure: Tabs, Disclosure (Pagination when it comes).
+  - Content: Text, Icon, Card.
+- **Kits:** specialist components for one kind of product, built only on core and tokens (never the other way round), and versioned separately so they can change faster than core. The first is **Publishing**: Post preview, then the audio player, event date and review score.
+
+Open: whether a kit is its own package (`@ozzyos/publishing`, with its own CSS) or a folder in the existing packages marked as not covered by 1.0. Storybook titles can change without breaking links: a story's `id` can be fixed in its meta.
+
 ## Open issues (colour)
 
 1. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
