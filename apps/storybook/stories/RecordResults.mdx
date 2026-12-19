@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ScreenReaderRecorder } from '../.storybook/screen-reader.jsx';
+
+<Meta title="Accessibility/Record results" />
+
+# Record results
+
+One run is one screen reader with one browser, on one device. Fill in the target and versions once, then go through the components, choosing each one from the list. Your answers are kept in this browser until you start a new run, so you can stop and come back.
+
+When you're done, **Copy results** and add them to `docs/screen-reader/results.json`, or paste them to Claude. How to test is on [Accessibility / Screen readers](./?path=/docs/accessibility-screen-readers--docs).
+
+This form is built from OzzyOS components, so recording results is also a test of them.
+
+<ScreenReaderRecorder />

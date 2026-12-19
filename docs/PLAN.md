@@ -78,7 +78,7 @@ Target: **WCAG 2.2 AA** for every component and pattern. Automated tools catch r
 ### Layer 5 — Manual checklist (per component before first release, per release for changed components)
 - Screen readers: **VoiceOver + Safari** (macOS/iOS), **NVDA + Firefox/Chrome** (Windows; free). Verify name/role/state announcements and live-region toasts.
 - Keyboard-only walkthrough; 200%/400% zoom reflow; Windows High Contrast; reduced motion; touch target ≥ 24×24 px (WCAG 2.5.8); focus not obscured by sticky headers (2.4.11).
-- Results recorded in each component's docs page (Storybook MDX "Accessibility" section: keyboard map, ARIA notes, known limitations, last tested date/AT versions).
+- Checks and results live in `docs/screen-reader/` (`checks.json`, `results.json`). Each component's Storybook docs page ends with its checks and the latest result per target; Accessibility / Screen readers shows coverage and how to test; Accessibility / Record results is the form for a run. A test requires checks for every component page, validates results, and from 1.0.0 requires a passing run on VoiceOver + Safari (macOS) and NVDA + Firefox (Windows).
 
 ### Gates
 | Gate | When | Blocks |
@@ -89,6 +89,55 @@ Target: **WCAG 2.2 AA** for every component and pattern. Automated tools catch r
 
 ### Component definition of done (a11y)
 Uses semantic HTML/React Aria primitive; APG keyboard pattern implemented and tested; visible focus ≥ 3:1; accessible name required by types; states exposed via ARIA; works in forced colors and reduced motion; zero axe violations in all stories/modes; docs page lists keyboard map and AT test results.
+
+## Plan of action (19 December 2026)
+
+Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
+
+**The owner, quick**
+1. Merge #70 (screen reader checks and results).
+2. GitHub branch protection on `main`: require the `build` check (Open issues (process), 1).
+
+**The owner, longer**
+
+3. **Screen reader scope for 1.0:** VoiceOver only, VoiceOver and NVDA (needs Windows: a virtual machine on the Mac, or Windows on the Steam Machine), or none. Then the VoiceOver run, about 2–3 hours, recorded on Accessibility / Record results.
+4. **Icons:** the sourced set replaces the placeholders (Open issues (process), 3).
+5. **OZARIN:** the WordPress export and the S3 details, for the site's own session.
+6. **Workflow log:** the owner's hours and the other owner columns.
+
+**Claude, unblocked**
+
+7. **Preference modes for 1.0:** Chromatic modes for reduced motion and a 320 px viewport (forced colours is done).
+8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
+9. **Component groups:** core grouped by job, plus component sets (Blog, Data viz); decide how a set ships, then regroup Storybook, Figma and `AGENTS.md`, before the first OZARIN component (see Component groups below).
+10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
+
+**Week 6**
+
+11. **1.0 readiness audit** against the criteria below, including two minor releases with no removals.
+12. **Case study** for the portfolio Lab, from the workflow log.
+13. **Promotion:** launch post, listings and outreach (not started).
+
+Order: 1–2 now; 7–9 next, while the site is built; 3–6 when there's time and 10 as the site needs it; 11–13 last.
+
+## Component groups (proposal)
+
+As the library grows, specialist components shouldn't sit beside Button as if they were the same kind of thing, or hold back 1.0. Two levels:
+
+- **Core:** general-purpose UI that any product uses, covered by the 1.0 promise. Grouped by job in Storybook, Figma, `AGENTS.md` and the portfolio:
+  - Actions: Button, Link, Menu.
+  - Forms: TextField, TextArea, Checkbox, RadioGroup, Switch, Select, Form.
+  - Feedback: Alert, Badge, Tooltip.
+  - Overlays: Dialog.
+  - Navigation and disclosure: Tabs, Disclosure (Pagination when it comes).
+  - Content: Text, Icon, Card.
+- **Component sets:** specialist components for one kind of product, versioned apart from core so they can change faster. A set builds only on core and the tokens, never the other way round, and never on another set.
+  - **Blog:** posts, podcast episodes and events. Post preview, then the audio player, event date and review score. OZARIN is its first user.
+  - **Data viz:** charts and the pieces around them (legend, axis, stat tile). Likely to need a charting dependency, which only apps that use the set should install.
+
+The test for core: would two unrelated products both use it? Pagination and a rating input are core; a review score on a post and an episode player are Blog.
+
+Open: how a set ships. Recommended: an entry point per set in the existing packages (`@ozzyos/react/blog`, `@ozzyos/css/blog`), with a set's heavy dependencies as optional peer dependencies, and 1.0 covering only core. A set becomes its own package only if its dependencies or release pace force it. Storybook titles can change without breaking links: a story's `id` can be fixed in its meta.
 
 ## Open issues (colour)
 
@@ -107,7 +156,7 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - **Phase 1 — Tokens + CSS + Figma variables**: tokens ✅, CSS foundation ✅ partial, Figma variables from tokens ✅. *Outcome:* tokens → Figma in one script run; brand switch = one attribute; contrast gate green.
 - **Phase 2 — Core components**: React core inventory + shared CSS; Figma library v1. *Outcome:* each component has stories per variant/state, 0 axe violations, keyboard tests, Chromatic baselines.
 - **Phase 3 — Patterns**: marketing and SaaS patterns in React, Next.js example app. *Outcome:* example app Lighthouse ≥90 perf / ≥95 a11y; it consumes `@ozzyos/react` with typed props.
-- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0), Spotlight section (0.20.0). Card and Post preview are coded and in review.
+- **Shipped (Phase 2):** Button, TextField, TextArea, Checkbox and Radio, Switch, Select, Form, Dialog, Link, Text, OzProvider, Tabs, Icon (placeholder drawings until the sourced set lands), Badge, Alert, Tooltip, Menu, Disclosure (0.19.0), Spotlight section (0.20.0), Card and Post preview (0.21.0).
 - **Next up (Phase 2):** using OzzyOS in a real product, OZARIN.com. First fixes from it: stylesheet type declarations, brand overrides that flow through, and a link underline colour (0.20.0, release pending), and the Spotlight section (`.oz-surface-spotlight`, with a large-text-only setting for brands like OZARIN's orange; merged, releases in 0.20.0). The OZARIN brand (`tokens/brands/ozarin/`: Montserrat for display, headings and labels, Figtree for body copy), `brand.decoration` and `brand.font.label` are merged and release in 0.20.0. Next: the components the site needs (likely Card, audio player, event date, rating, pagination).
 - **Phase 4 — Hardening**: docs, deprecation policy ✅ (CONTRIBUTING.md, enforced by a test), bundle budgets ✅ (per-component < 10 kB gz excl. React/React Aria, checked in CI), manual AT results recorded per component.
 

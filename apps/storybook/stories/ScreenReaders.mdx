@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ScreenReaderCoverage } from '../.storybook/screen-reader.jsx';
+
+<Meta title="Accessibility/Screen readers" />
+
+# Screen readers
+
+Automated tests check names, roles, states and keyboard behaviour on every pull request. They can't tell you what a person hears. So each component also has a short list of checks to run by hand with a real screen reader, and the results are recorded here with the date and the versions used.
+
+OzzyOS 1.0 needs every component tested with **VoiceOver and Safari on macOS** and **NVDA and Firefox on Windows**. VoiceOver on iPhone or iPad is extra: it catches touch problems, such as Select opening the phone's own picker.
+
+## Coverage
+
+<ScreenReaderCoverage />
+
+## When to test
+
+- Every component before 1.0.
+- After that, any component whose behaviour, markup or wording changes, before the release that ships it.
+- When a browser or screen reader update breaks something: record a new run, with notes.
+
+## How to test
+
+1. Open a component's docs page and scroll to **Screen readers**. Each check names a story: open it from the link. It opens on its own, without Storybook around it, so the screen reader hears only the component.
+2. Do what the check says, and compare what you hear with what it expects. The words differ between screen readers; what matters is the name, the role, the state and the order.
+3. Record each answer on [Accessibility / Record results](./?path=/docs/accessibility-record-results--docs). A check that can't apply on this target (like the phone's picker on a Mac) is **Not applicable**. For a failure, write what you heard in the notes.
+4. Copy the results into `docs/screen-reader/results.json` (or paste them to Claude to add), and open a pull request. The tables update when Storybook is rebuilt.
+
+### VoiceOver on macOS, with Safari
+
+- Turn it on and off with Command-F5. The VoiceOver keys (VO) are Control-Option.
+- In Safari, Settings › Advanced: turn on **Press Tab to highlight each item on a webpage**, or Tab skips links.
+- VO-Right Arrow reads the next item; VO-U opens the rotor (headings, links, landmarks, form controls).
+- VO-Space activates the item under the VoiceOver cursor.
+
+### VoiceOver on iPhone or iPad
+
+- Settings › Accessibility › VoiceOver. Swipe right for the next item, double-tap to activate.
+- Turn the rotor (two fingers, like a dial) to move by headings, links or form controls.
+- Keyboard checks don't apply on a phone without a keyboard: mark them **Not applicable**.
+
+### NVDA on Windows, with Firefox
+
+- NVDA is free from nvaccess.org. The NVDA key is Insert (or Caps Lock, if you choose it).
+- Browse mode reads the page; NVDA switches to focus mode in fields and widgets, with a sound. Insert-Space switches by hand.
+- Insert-F7 lists the links, headings, form fields and landmarks. H jumps to the next heading, D to the next landmark.
+- On a Mac, NVDA runs in a Windows virtual machine (for example UTM, which is free, with Windows 11 for Arm).

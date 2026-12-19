@@ -1,0 +1,518 @@
+{
+  "$comment": "What to check in each component with a screen reader. The keys are the Storybook titles (Components/<key>). Results go in results.json.",
+  "targets": [
+    {
+      "id": "voiceover-macos",
+      "label": "VoiceOver + Safari (macOS)",
+      "requiredFor": "1.0"
+    },
+    {
+      "id": "nvda-windows",
+      "label": "NVDA + Firefox (Windows)",
+      "requiredFor": "1.0"
+    },
+    {
+      "id": "voiceover-ios",
+      "label": "VoiceOver + Safari (iOS)",
+      "requiredFor": null
+    }
+  ],
+  "components": {
+    "Button": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the button.",
+        "expect": "Its text and the role, e.g. \"Save changes, button\"."
+      },
+      {
+        "id": "activate",
+        "story": "Default",
+        "do": "Press Enter, then Space (VoiceOver: also Control-Option-Space).",
+        "expect": "Each press activates it once. Nothing else is read out."
+      },
+      {
+        "id": "disabled",
+        "story": "Disabled",
+        "do": "Tab through the story, then read it with the screen reader's reading keys.",
+        "expect": "Tab skips the disabled button. Reading reaches it and says it's unavailable (VoiceOver \"dimmed\", NVDA \"unavailable\")."
+      },
+      {
+        "id": "link-variant",
+        "story": "LinkVariant",
+        "do": "Tab to the button that looks like a link.",
+        "expect": "It's still announced as a button, not a link."
+      }
+    ],
+    "Link": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the link in the sentence.",
+        "expect": "Its text and the role, e.g. \"privacy notice, link\"."
+      },
+      {
+        "id": "new-tab",
+        "story": "NewTab",
+        "do": "Tab to the link that opens in a new tab.",
+        "expect": "The link text followed by \"opens in a new tab\"."
+      },
+      {
+        "id": "button-look",
+        "story": "ButtonVariant",
+        "do": "Tab to the link that looks like a button.",
+        "expect": "It's announced as a link, not a button."
+      },
+      {
+        "id": "links-list",
+        "story": "AllStates",
+        "do": "Open the links list (VoiceOver rotor, Control-Option-U; NVDA Insert-F7).",
+        "expect": "Every link is listed by its own text; none is \"link\" or a URL."
+      }
+    ],
+    "Text": [
+      {
+        "id": "headings",
+        "story": "VariantAndTag",
+        "do": "Open the headings list (VoiceOver rotor; NVDA Insert-F7, or H to jump).",
+        "expect": "Only text with an h tag is a heading, at the level of its tag, whatever its look."
+      },
+      {
+        "id": "body",
+        "story": "Variants",
+        "do": "Read the story from the top.",
+        "expect": "Body text is read as plain text, with no extra roles."
+      },
+      {
+        "id": "language",
+        "story": "OtherLanguages",
+        "do": "Read the paragraphs in other languages.",
+        "expect": "The voice changes to each paragraph's language, where your screen reader has that voice."
+      }
+    ],
+    "TextField": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab into the field.",
+        "expect": "The label, \"edit text\" (or \"text field\") and the description after it."
+      },
+      {
+        "id": "required",
+        "story": "Optional",
+        "do": "Tab through the required and optional fields.",
+        "expect": "Required fields say \"required\". Optional ones don't, and their label includes \"(optional)\"."
+      },
+      {
+        "id": "error",
+        "story": "ValueStates",
+        "do": "Tab into the field with an error.",
+        "expect": "\"Invalid data\" (or \"invalid entry\") and the error message."
+      },
+      {
+        "id": "control-states",
+        "story": "ControlStates",
+        "do": "Tab and read through disabled, read only and display only.",
+        "expect": "Disabled is skipped by Tab and read as unavailable. Read only is focusable and says \"read only\". Display only is read as plain text, not a field."
+      },
+      {
+        "id": "typing",
+        "story": "Default",
+        "do": "Type a few characters, then delete one.",
+        "expect": "Each character is echoed; the deleted one is read out."
+      }
+    ],
+    "TextArea": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab into the text area.",
+        "expect": "The label and \"edit text, multi-line\" (VoiceOver) or \"edit, multi line\" (NVDA), then the description."
+      },
+      {
+        "id": "lines",
+        "story": "Filled",
+        "do": "Move up and down with the arrow keys.",
+        "expect": "Each line is read as you reach it."
+      },
+      {
+        "id": "control-states",
+        "story": "ControlStates",
+        "do": "Tab and read through disabled, read only and display only.",
+        "expect": "As for TextField: unavailable, read only, then plain text with its line breaks kept."
+      },
+      {
+        "id": "error",
+        "story": "ValueStates",
+        "do": "Tab into the text area with an error.",
+        "expect": "\"Invalid data\" and the error message."
+      }
+    ],
+    "Checkbox": [
+      {
+        "id": "name",
+        "story": "Standalone",
+        "do": "Tab to the checkbox and press Space.",
+        "expect": "The label, \"checkbox\", \"not checked\", then \"checked\" after Space."
+      },
+      {
+        "id": "group",
+        "story": "Default",
+        "do": "Tab into the group.",
+        "expect": "The group's label is read as you enter it, then the first checkbox."
+      },
+      {
+        "id": "mixed",
+        "story": "SelectAll",
+        "do": "Tick one of the items under Select all.",
+        "expect": "Select all is read as \"mixed\" (or \"half checked\"). Space on it checks every item."
+      },
+      {
+        "id": "error",
+        "story": "WithError",
+        "do": "Tab into the group with an error.",
+        "expect": "The error message is read with the group or its first checkbox, and \"invalid\"."
+      }
+    ],
+    "RadioGroup": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab into the group.",
+        "expect": "The group's label, then the selected option (or the first one), \"radio button\", its position, e.g. \"1 of 3\"."
+      },
+      {
+        "id": "arrows",
+        "story": "Default",
+        "do": "Press the arrow keys.",
+        "expect": "The selection moves and each new option is read as selected. Tab leaves the group in one press."
+      },
+      {
+        "id": "descriptions",
+        "story": "WithDescriptions",
+        "do": "Arrow to each option.",
+        "expect": "Each option's description is read after its label."
+      },
+      {
+        "id": "error",
+        "story": "WithError",
+        "do": "Tab into the group with an error.",
+        "expect": "The error message and \"invalid\"."
+      }
+    ],
+    "Switch": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the switch and press Space.",
+        "expect": "The label and \"switch\" (VoiceOver) or \"toggle button\" (NVDA), \"off\", then \"on\" after Space."
+      },
+      {
+        "id": "description",
+        "story": "WithDescription",
+        "do": "Tab to the switch.",
+        "expect": "The description is read after the state."
+      },
+      {
+        "id": "list",
+        "story": "SettingsList",
+        "do": "Tab through the settings list.",
+        "expect": "Each switch is read with its own label; no label is read twice."
+      }
+    ],
+    "Select": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the select.",
+        "expect": "The label, the current value (or the placeholder), and \"pop-up button\" or \"combo box, collapsed\"."
+      },
+      {
+        "id": "open",
+        "story": "Default",
+        "do": "Press Enter, Space or Down Arrow to open, then arrow through the options.",
+        "expect": "\"Expanded\" or a list is announced, each option is read with its position, and the selected one says \"selected\"."
+      },
+      {
+        "id": "choose",
+        "story": "Default",
+        "do": "Press Enter on an option.",
+        "expect": "The list closes, focus is back on the select, and the new value is read."
+      },
+      {
+        "id": "sections",
+        "story": "Sections",
+        "do": "Arrow across a section boundary.",
+        "expect": "The section's title is read when you enter it."
+      },
+      {
+        "id": "native",
+        "story": "Native",
+        "do": "iPhone only: double-tap the select.",
+        "expect": "The phone's own picker opens and reads its options; the choice is read back on the select."
+      }
+    ],
+    "Form": [
+      {
+        "id": "sections",
+        "story": "Default",
+        "do": "Tab into each section.",
+        "expect": "Each section's legend is read as you enter it, as a group."
+      },
+      {
+        "id": "summary",
+        "story": "Errors",
+        "do": "Submit the form with the fields empty.",
+        "expect": "Focus moves to the error summary. Its title and each error are read, and each error is a link."
+      },
+      {
+        "id": "summary-link",
+        "story": "Errors",
+        "do": "Activate one of the summary's links.",
+        "expect": "Focus moves to that field and its label and error are read."
+      },
+      {
+        "id": "view-mode",
+        "story": "EditAndView",
+        "do": "Switch the form to view mode and read it.",
+        "expect": "Values are read as text with their labels; there are no fields to tab to."
+      }
+    ],
+    "Dialog": [
+      {
+        "id": "open",
+        "story": "Default",
+        "do": "Activate the button that opens the dialog.",
+        "expect": "Focus moves into the dialog. Its title is read, and \"dialog\"."
+      },
+      {
+        "id": "trap",
+        "story": "Default",
+        "do": "Press Tab and Shift-Tab repeatedly.",
+        "expect": "Focus stays inside the dialog, reaching the close button and the actions."
+      },
+      {
+        "id": "close",
+        "story": "Default",
+        "do": "Press Escape.",
+        "expect": "The dialog closes and focus returns to the button that opened it, which is read."
+      },
+      {
+        "id": "alert",
+        "story": "Alert",
+        "do": "Open the alert dialog.",
+        "expect": "It's announced as an alert dialog with its title and description, and focus is on an action. Escape closes it and focus returns to the opener; clicking outside doesn't."
+      },
+      {
+        "id": "drawer",
+        "story": "Drawer",
+        "do": "Open the drawer and close it with the close button.",
+        "expect": "Read as a dialog like the default; focus returns to the opener."
+      },
+      {
+        "id": "long",
+        "story": "LongContent",
+        "do": "Read a long dialog with the reading keys.",
+        "expect": "All of the content is reachable; nothing behind the dialog is read."
+      }
+    ],
+    "Tabs": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the tab list.",
+        "expect": "The list's label, the selected tab, \"tab\", \"selected\" and its position, e.g. \"1 of 3\"."
+      },
+      {
+        "id": "arrows",
+        "story": "Default",
+        "do": "Press the arrow keys, Home and End.",
+        "expect": "Each tab is read as it's selected, and its panel shows."
+      },
+      {
+        "id": "panel",
+        "story": "Default",
+        "do": "Press Tab from the tab list.",
+        "expect": "Focus moves into the panel (or its first control), named after its tab."
+      },
+      {
+        "id": "disabled",
+        "story": "DisabledTab",
+        "do": "Arrow along the tabs.",
+        "expect": "The disabled tab is skipped or read as unavailable, and can't be selected."
+      }
+    ],
+    "Icon": [
+      {
+        "id": "decorative",
+        "story": "AllIcons",
+        "do": "Read the story.",
+        "expect": "Decorative icons aren't read at all: no \"image\" or file names."
+      },
+      {
+        "id": "labelled",
+        "story": "Default",
+        "do": "In Controls, set label to \"Done\", then read the icon.",
+        "expect": "\"Done\" and \"image\"."
+      }
+    ],
+    "Badge": [
+      {
+        "id": "text",
+        "story": "InContext",
+        "do": "Read the row that has a badge.",
+        "expect": "The badge's word is read as text in place, e.g. \"Overdue\"."
+      },
+      {
+        "id": "icon",
+        "story": "AllStates",
+        "do": "Read badges that show an icon.",
+        "expect": "The icon isn't read; only the word is."
+      }
+    ],
+    "Alert": [
+      {
+        "id": "static",
+        "story": "Default",
+        "do": "Load the story, then read the alert.",
+        "expect": "Nothing is announced on load. Reading reaches the title and the body; the title is a heading only where headingLevel is set."
+      },
+      {
+        "id": "announce",
+        "story": "AnnouncedAndDismissed",
+        "do": "Trigger the announced alert.",
+        "expect": "Its text is read out without moving focus."
+      },
+      {
+        "id": "dismiss",
+        "story": "AnnouncedAndDismissed",
+        "do": "Tab to the dismiss button and press it.",
+        "expect": "The button is read as \"Close, button\". After it, focus moves to the next control and that control is read."
+      },
+      {
+        "id": "icon",
+        "story": "AllStates",
+        "do": "Read alerts of each tone.",
+        "expect": "The status icon isn't read; the tone is clear from the words."
+      }
+    ],
+    "Tooltip": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the icon-only button.",
+        "expect": "The button's name and role, e.g. \"Copy link, button\". Hearing the tooltip's text again after it, as a description, is expected."
+      },
+      {
+        "id": "escape",
+        "story": "Default",
+        "do": "With the tooltip showing, press Escape.",
+        "expect": "The tooltip hides; focus stays on the button."
+      }
+    ],
+    "Menu": [
+      {
+        "id": "trigger",
+        "story": "Default",
+        "do": "Tab to the menu button.",
+        "expect": "Its name, \"menu button\" or \"button, collapsed, has popup menu\"."
+      },
+      {
+        "id": "open",
+        "story": "Default",
+        "do": "Press Enter, Space or Down Arrow.",
+        "expect": "The menu opens, focus is on the first item, and it's read as a menu item."
+      },
+      {
+        "id": "arrows",
+        "story": "Default",
+        "do": "Arrow through the items and press Escape.",
+        "expect": "Each item is read with its position. Escape closes the menu and focus returns to the button."
+      },
+      {
+        "id": "sections",
+        "story": "SectionsAndDescriptions",
+        "do": "Arrow through items with sections and descriptions.",
+        "expect": "Section titles are read when you enter them; each description is read after its item."
+      },
+      {
+        "id": "disabled",
+        "story": "AllStates",
+        "do": "Arrow to a disabled item.",
+        "expect": "It's read as unavailable (or skipped) and does nothing on Enter."
+      }
+    ],
+    "Disclosure": [
+      {
+        "id": "name",
+        "story": "Default",
+        "do": "Tab to the disclosure's button.",
+        "expect": "Its title, \"button\", \"collapsed\"; in the headings list it's a heading at its level."
+      },
+      {
+        "id": "toggle",
+        "story": "Default",
+        "do": "Press Enter or Space.",
+        "expect": "\"Expanded\" is read and the content can be read next."
+      },
+      {
+        "id": "group",
+        "story": "OneAtATime",
+        "do": "Open one item, then another.",
+        "expect": "The first closes and is read as collapsed if you go back to it."
+      }
+    ],
+    "Card": [
+      {
+        "id": "plain",
+        "story": "Default",
+        "do": "Read the card.",
+        "expect": "Its content is read as normal; the card adds no role or label."
+      },
+      {
+        "id": "section",
+        "story": "AsSection",
+        "do": "Open the landmarks list (VoiceOver rotor; NVDA D to jump).",
+        "expect": "The card is a region named by its heading."
+      },
+      {
+        "id": "list",
+        "story": "AsList",
+        "do": "Read the list of cards.",
+        "expect": "\"List, 3 items\", then each card as a list item."
+      }
+    ],
+    "PostPreview": [
+      {
+        "id": "one-link",
+        "story": "Default",
+        "do": "Tab to the preview.",
+        "expect": "One stop: the title, then \"link\". Not the whole card read out."
+      },
+      {
+        "id": "heading",
+        "story": "Default",
+        "do": "Open the headings list.",
+        "expect": "The title is a heading at its level (h3 by default)."
+      },
+      {
+        "id": "reading",
+        "story": "Default",
+        "do": "Read the preview with the reading keys.",
+        "expect": "Eyebrow, title, description and meta are each read once, in that order."
+      },
+      {
+        "id": "action",
+        "story": "AllStates",
+        "do": "Tab through a preview with an action.",
+        "expect": "Two stops: the title link, then the action with its own name."
+      },
+      {
+        "id": "focus",
+        "story": "KeyboardFocus",
+        "do": "Tab to the preview with the screen reader's cursor showing.",
+        "expect": "The focus ring goes round the whole preview."
+      }
+    ]
+  }
+}
