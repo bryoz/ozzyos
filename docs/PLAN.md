@@ -109,7 +109,7 @@ Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
 
 7. **Preference modes for 1.0:** Chromatic modes for reduced motion and a 320 px viewport (forced colours is done).
 8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
-9. **Component groups:** done in code (entry point per set; Storybook, `AGENTS.md`, CONTRIBUTING). Figma pages and the portfolio grid still to regroup.
+9. **Component groups:** done (entry point per set; Storybook, Figma, `AGENTS.md`, CONTRIBUTING). The portfolio grid regroups with the release.
 10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
 
 **Week 6**
