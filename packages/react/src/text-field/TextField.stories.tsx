@@ -5,7 +5,9 @@ import { TextField } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/TextField',
+  title: 'Components/Forms/TextField',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-textfield',
   component: TextField,
   args: {
     label: 'Email address',

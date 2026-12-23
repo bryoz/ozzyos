@@ -49,7 +49,9 @@ function Fields({ actions = true }: { actions?: boolean }) {
 }
 
 const meta = {
-  title: 'Components/Form',
+  title: 'Components/Forms/Form',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-form',
   component: Form,
   args: { controlState: 'enabled', errorSummary: false, 'aria-label': 'Checkout' },
   argTypes: {

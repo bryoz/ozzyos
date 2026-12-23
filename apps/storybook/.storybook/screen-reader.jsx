@@ -187,7 +187,8 @@ export function ScreenReaderRecorder() {
 /** Autodocs page for every component: Storybook's default blocks, then the screen reader results. */
 export function DocsPage() {
   const { preparedMeta } = useOf('meta');
-  const component = preparedMeta.title.startsWith('Components/') ? preparedMeta.title.slice('Components/'.length) : null;
+  // Component pages keep the id components-<name> wherever the sidebar puts them.
+  const component = preparedMeta.id?.startsWith('components-') ? preparedMeta.title.split('/').pop() : null;
   return (
     <>
       <Title />

@@ -5,7 +5,9 @@ import { Radio, RadioGroup } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/RadioGroup',
+  title: 'Components/Forms/RadioGroup',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-radiogroup',
   component: RadioGroup,
   args: {
     label: 'Delivery speed',

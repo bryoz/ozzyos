@@ -5,7 +5,9 @@ import { Button, buttonClassName } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Components/Actions/Button',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-button',
   component: Button,
   args: { children: 'Save changes', variant: 'primary', size: 'md', controlState: 'enabled' },
   argTypes: {

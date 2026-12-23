@@ -54,6 +54,12 @@ export default {
     },
     backgrounds: { disable: true },
     controls: { expanded: true },
+    // Core components by job, then component sets, then the accessibility pages.
+    options: {
+      storySort: {
+        order: ['Foundations', 'Components', ['Actions', 'Forms', 'Feedback', 'Overlays', 'Navigation and disclosure', 'Content'], 'Sets', 'Accessibility', ['Screen readers', 'Record results']],
+      },
+    },
     // Every component's docs page ends with its screen reader checks and results.
     docs: { page: DocsPage },
     // Keep the default Chromatic matrix small to stay inside the free snapshot budget.

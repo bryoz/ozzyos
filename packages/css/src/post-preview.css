@@ -1,6 +1,6 @@
 /*
  * .oz-post-preview — a preview of one post, episode or event that links to it. Built on .oz-card.
- * Markup (@ozzyos/react <PostPreview>):
+ * Blog set: @ozzyos/css/blog (also in the core bundle until 0.24.0). Markup (@ozzyos/react/blog <PostPreview>):
  *   <article class="oz-card oz-post-preview" data-padding="none" data-orientation="vertical">
  *     <div class="oz-post-preview__layout">
  *       <div class="oz-post-preview__media">…</div>

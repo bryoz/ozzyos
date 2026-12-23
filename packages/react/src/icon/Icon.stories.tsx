@@ -11,7 +11,9 @@ import { Icon, IconAlertCircle, IconCheck, IconCheckCircle, IconChevronDown, Ico
 const ALL = Object.entries(icons).filter((e): e is [string, IconData] => e[0].startsWith('Icon') && typeof e[1] === 'object' && 'elements' in e[1]);
 
 const meta = {
-  title: 'Components/Icon',
+  title: 'Components/Content/Icon',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-icon',
   component: Icon,
   args: { icon: IconCheck, size: 'md', label: undefined, animation: undefined },
   argTypes: {

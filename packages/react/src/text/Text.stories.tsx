@@ -14,7 +14,9 @@ const VARIANTS: [TextVariant, string, string][] = [
 ];
 
 const meta = {
-  title: 'Components/Text',
+  title: 'Components/Content/Text',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-text',
   component: Text,
   args: { children: 'We’ll email you when it ships.', variant: 'body-md', tag: 'p', tone: undefined },
   argTypes: {

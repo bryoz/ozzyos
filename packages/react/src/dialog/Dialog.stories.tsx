@@ -31,7 +31,9 @@ const Actions = ({ primary = 'Save', secondary = 'Cancel' }) => (
 );
 
 const meta = {
-  title: 'Components/Dialog',
+  title: 'Components/Overlays/Dialog',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-dialog',
   component: Dialog,
   args: {
     title: 'Rename project',

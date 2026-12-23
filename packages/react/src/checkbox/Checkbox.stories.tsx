@@ -6,7 +6,9 @@ import { Checkbox, CheckboxGroup } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Components/Forms/Checkbox',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-checkbox',
   component: CheckboxGroup,
   args: {
     label: 'Contact preferences',

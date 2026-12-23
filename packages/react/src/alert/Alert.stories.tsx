@@ -8,7 +8,9 @@ import { Link } from '../link/index.js';
 import { Alert } from './index.js';
 
 const meta = {
-  title: 'Components/Alert',
+  title: 'Components/Feedback/Alert',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-alert',
   component: Alert,
   args: { tone: 'warning', title: 'Your trial ends in 3 days', children: 'Add a payment method to keep your projects and data.' },
   argTypes: {

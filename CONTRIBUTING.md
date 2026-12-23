@@ -43,6 +43,16 @@
 9. **A Lab summary** in the PR description, for the Portfolio Lab: what the component is for, its key decisions in one line each, the Storybook and Figma page names, and the release it ships in. Paste it into the portfolio session as it is.
 10. **A workflow log entry** in the Lab summary, and copied into `docs/WORKFLOW-LOG.md` once the PR merges: the PR's commits and lines changed, the fixes after the first commit, the owner's hours, what the owner changed (design, API, words), and one thing that went wrong and how it was fixed. Record only what happened: write "–" rather than an estimate.
 
+## Core or a component set
+
+Before the proposal, decide where the component goes. **Core** is for components any two unrelated products would both use; it's grouped by job (Actions, Forms, Feedback, Overlays, Navigation and disclosure, Content) and covered by the 1.0 promise. **A component set** (Blog, later Data viz) is for one kind of product:
+
+- Code in `packages/react/src/<set>/<component>/`, exported from `src/<set>/index.ts` (the `@ozzyos/react/<set>` entry in `tsup.config.ts` and `package.json`), never from `src/index.ts`.
+- CSS in `packages/css/src/`, listed under the set in `sets` in `packages/css/scripts/build.js`, which writes `@ozzyos/css/<set>`.
+- Storybook title `Sets/<Set>/<Component>`; core titles are `Components/<Group>/<Component>`. Either way, set `id: 'components-<name>'` in the meta so links survive regrouping.
+- A set builds on core and tokens only: never core on a set, or one set on another. A dependency only the set needs (a charting library) is an optional peer dependency.
+- Figma: the component's pages go in the set's section.
+
 ## Deprecating and removing
 
 Retire a prop in two steps, never one:

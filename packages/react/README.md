@@ -43,7 +43,6 @@ Components:
 - `Icon` with the `Icon*` data exports (`IconCheck`, `IconChevronDown`, …): a stroke drawing that takes the text colour around it. `icon` (required), `size` (`sm` 16 | `md` 20 default | `lg` 24), `animation` (`spin` | `draw` | `rotate` | `pulse`; still under reduced motion, except `spin`, which pulses slowly) and `label` (only for an icon that stands alone: gives it `role="img"`; otherwise it's `aria-hidden`). No colour prop. Without React, use the sprite `@ozzyos/css/icons.svg` with `.oz-icon` classes.
 - `Badge`: a short, read-only status label ("Paid", "Overdue"). `tone` (`neutral` default | `info` | `success` | `warning` | `error`) and `showIcon` (the tone's icon; ignored for neutral). A `<span>`: never interactive and no counters. The word carries the meaning, so colour is never the only signal.
 - `Card`: a raised surface that holds any content. `padding` (`md` default | `lg` | `none`, for media that runs to the edges; the corners clip it) and `as` (`div` default | `section`, named with `aria-labelledby` | `article` | `li` inside a `<ul>`). Other HTML attributes pass through. Never interactive: no href, onPress or hover. Don't put a Card inside a Card.
-- `PostPreview`: a preview of one post, episode or event that links to it, built on Card. `href` and `title` (required; the title is a heading at `headingLevel`, default 3, holding the only link, whose overlay makes the whole preview clickable), `eyebrow`, `description`, `meta`, `media` (an `<img alt="">`, cover art or a Spotlight date block) with `mediaRatio` (`16/9` default | `1/1` | `3/4`), `orientation` (`vertical` default | `horizontal`, which stacks below 24rem of its own width), `surface` (`raised` default | `plain`), one `action` at most (it stays its own target) and `as` (`article` default | `div` | `li`). Hover underlines the title and darkens the edge; nothing moves. Focus rings the whole preview.
 - `Alert`: a message in the page about the page or a task. `tone` (`info` default | `success` | `warning` | `error`, each with a fixed icon), `title` (with `headingLevel` 2–6 to make it a heading), `children` (the body), `action` (one Link or ghost Button), `onDismiss` (shows a dismiss button named by `closeLabel`; the app removes the Alert, and focus moves to the next focusable element) and `announce` (`role="status"`, or `role="alert"` for an error; leave it off for an Alert present on load). Not for field errors, Form's error summary or toasts.
 - `TooltipTrigger` and `Tooltip`: a short text label on hover (after 600ms) or keyboard focus (at once), mostly to name an icon-only button. Put one focusable trigger and one `Tooltip` inside `TooltipTrigger`. `Tooltip` takes plain text and `placement` (`top` default; it flips to stay on screen). Escape, blur or the pointer leaving closes it, and the pointer can move onto it. Never the only place for information, because touch has no hover; never on a disabled control. `TooltipTrigger` passes `delay`, `isDisabled`, `isOpen`/`defaultOpen` and `onOpenChange` to React Aria.
 - `MenuTrigger`, `Menu`, `MenuItem`, `MenuSection` and `MenuSeparator`: a list of actions that opens from a `Button`. `Menu` takes `onAction` (the item's `id`) and `placement` (`bottom start` default). `MenuItem` takes a plain-text label as children, `id`, an optional `description`, `icon` (16px; all items in a group or none), `tone` (`default` | `destructive`), `controlState` (`enabled` | `disabled`) and `href` (renders a link). `MenuSection` takes a `title`. Arrow keys and type-ahead move, Enter runs the item and closes the menu, Escape closes it; focus returns to the button. Actions only: no selection and no submenus. The popover and items match Select's list.
@@ -126,6 +125,20 @@ With React Hook Form, pass its errors through and let the Form move focus: `useF
 
 States follow one model in every component: control, value, visual and additional states, with the same names in Figma, props, `data-*` attributes and tokens. See *Foundations › UI element states* in the docs.
 
+## Component sets
+
+Specialist components live in component sets, beside the core components. Each set has its own entry point and stylesheet, so an app only takes the sets it uses. Sets build on core and are versioned apart from it: the 1.0 promise covers core only.
+
+```tsx
+import '@ozzyos/css';
+import '@ozzyos/css/blog';
+import { PostPreview } from '@ozzyos/react/blog';
+```
+
+**Blog** (`@ozzyos/react/blog`, `@ozzyos/css/blog`): posts, podcast episodes and events.
+
+- `PostPreview`: a preview of one post, episode or event that links to it, built on Card. `href` and `title` (required; the title is a heading at `headingLevel`, default 3, holding the only link, whose overlay makes the whole preview clickable), `eyebrow`, `description`, `meta`, `media` (an `<img alt="">`, cover art or a Spotlight date block) with `mediaRatio` (`16/9` default | `1/1` | `3/4`), `orientation` (`vertical` default | `horizontal`, which stacks below 24rem of its own width), `surface` (`raised` default | `plain`), one `action` at most (it stays its own target) and `as` (`article` default | `div` | `li`). Hover underlines the title and darkens the edge; nothing moves. Focus rings the whole preview.
+
 ## Fonts
 
 The CSS names the brand fonts but doesn't include them. For the ozzy brand:
@@ -154,4 +167,4 @@ When a prop is retired, it's deprecated first and removed later, never in the sa
 
 - A deprecated prop keeps working. Your editor strikes it through and says what to use instead and the version that removes it ("Removed in 0.16.0"). In development, the console warns once.
 - It's removed at least two minor releases after it was deprecated, in a release whose changelog lists it under **Removed**, with the replacement.
-- Currently deprecated: nothing. Removed in 0.17.0: `Button` `href` (use `<Link href variant="button">`).
+- Currently deprecated: `PostPreview` from `@ozzyos/react` and `@ozzyos/react/post-preview`. It moved to the Blog set: import it from `@ozzyos/react/blog`, with `@ozzyos/css/blog`. Removed in 0.24.0. Until then its styles are in both stylesheets. Removed in 0.17.0: `Button` `href` (use `<Link href variant="button">`).

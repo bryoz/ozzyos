@@ -5,7 +5,9 @@ import { Switch } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/Switch',
+  title: 'Components/Forms/Switch',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-switch',
   component: Switch,
   args: { children: 'Email notifications', description: undefined, defaultSelected: false, controlState: 'enabled' },
   argTypes: {
