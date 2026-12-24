@@ -7,7 +7,9 @@ import { Icon, IconCopy, IconExternalLink, IconMoreHorizontal, IconPlus } from '
 import { Tooltip, TooltipTrigger } from './index.js';
 
 const meta = {
-  title: 'Components/Tooltip',
+  title: 'Components/Feedback/Tooltip',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-tooltip',
   component: Tooltip,
   args: { children: 'Copy link', placement: 'top' },
   argTypes: { placement: { control: 'inline-radio', options: ['top', 'bottom', 'start', 'end'] } },

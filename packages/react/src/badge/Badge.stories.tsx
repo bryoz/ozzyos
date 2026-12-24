@@ -6,7 +6,9 @@ import { Text } from '../text/index.js';
 import { Badge, type BadgeTone } from './index.js';
 
 const meta = {
-  title: 'Components/Badge',
+  title: 'Components/Feedback/Badge',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-badge',
   component: Badge,
   args: { children: 'Paid', tone: 'success', showIcon: false },
   argTypes: {

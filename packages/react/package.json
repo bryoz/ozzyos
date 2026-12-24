@@ -113,6 +113,10 @@
     "./post-preview": {
       "types": "./dist/post-preview/index.d.ts",
       "import": "./dist/post-preview/index.js"
+    },
+    "./blog": {
+      "types": "./dist/blog/index.d.ts",
+      "import": "./dist/blog/index.js"
     }
   },
   "scripts": {

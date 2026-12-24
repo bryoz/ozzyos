@@ -7,7 +7,9 @@ import { Text } from '../text/index.js';
 import { Card } from './index.js';
 
 const meta = {
-  title: 'Components/Card',
+  title: 'Components/Content/Card',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-card',
   component: Card,
   args: { padding: 'md', as: 'div', children: null },
   argTypes: {

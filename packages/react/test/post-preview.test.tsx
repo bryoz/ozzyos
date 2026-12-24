@@ -1,5 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
-import { Button, PostPreview } from '../src/index.js';
+import { vi } from 'vitest';
+import { Button } from '../src/index.js';
+import { PostPreview } from '../src/blog/index.js';
+import { PostPreview as DeprecatedPostPreview } from '../src/post-preview/index.js';
 import { expectNoAxeViolations } from './axe.js';
 
 const base = {
@@ -69,5 +72,16 @@ describe('PostPreview', () => {
       </ul>,
     );
     await expectNoAxeViolations(container);
+  });
+});
+
+describe('PostPreview from the old import', () => {
+  it('still renders, and warns once that it moved to @ozzyos/react/blog', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    render(<><DeprecatedPostPreview {...base} /><DeprecatedPostPreview {...base} href="/two" /></>);
+    expect(screen.getAllByRole('link', { name: base.title })).toHaveLength(2);
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0][0]).toMatch(/@ozzyos\/react\/blog\. Removed in 0\.24\.0/);
+    warn.mockRestore();
   });
 });

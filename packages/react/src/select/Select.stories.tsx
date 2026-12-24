@@ -15,7 +15,9 @@ const Speeds = () => (
 );
 
 const meta = {
-  title: 'Components/Select',
+  title: 'Components/Forms/Select',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-select',
   component: Select,
   args: {
     label: 'Delivery speed',

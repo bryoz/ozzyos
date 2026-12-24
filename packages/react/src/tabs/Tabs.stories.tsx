@@ -6,7 +6,9 @@ import { Tab, TabList, TabPanel, Tabs } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/Tabs',
+  title: 'Components/Navigation and disclosure/Tabs',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-tabs',
   component: Tabs,
   args: { keyboardActivation: 'automatic', children: null },
   argTypes: {

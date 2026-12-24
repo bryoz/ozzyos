@@ -18,7 +18,8 @@ const targets = checks.targets.map((t) => t.id);
 
 const stories = import.meta.glob('../src/**/*.stories.tsx', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const storyFiles = Object.values(stories)
-  .map((src) => ({ title: src.match(/title: 'Components\/([^']+)'/)?.[1], src }))
+  // A component page has the id components-<name>; the checks are keyed by the last part of its title.
+  .map((src) => ({ title: src.match(/\n {2}title: '([^']+)',\n(?: {2}\/\/[^\n]*\n)? {2}id: 'components-/)?.[1].split('/').pop(), src }))
   .filter((f): f is { title: string; src: string } => Boolean(f.title));
 
 describe('Screen reader checks', () => {

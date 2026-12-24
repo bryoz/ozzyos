@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
-import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
-import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
-import { Button } from '../button/index.js';
+import { allModes } from '../../../../../apps/storybook/.storybook/modes.js';
+import { forcedColors } from '../../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { Button } from '../../button/index.js';
 import { PostPreview } from './index.js';
 
 // A stand-in picture: a soft gradient, decorative (alt="").
@@ -31,7 +31,9 @@ const grid = { display: 'grid', gap: 'var(--oz-space-4)', gridTemplateColumns: '
 const list = { display: 'grid', gap: 'var(--oz-space-3)', padding: 0, margin: 0, maxInlineSize: '34rem' } as const;
 
 const meta = {
-  title: 'Components/PostPreview',
+  title: 'Sets/Blog/PostPreview',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-postpreview',
   component: PostPreview,
   args: { ...news, media: img(200), headingLevel: 3, orientation: 'vertical', surface: 'raised', mediaRatio: '16/9' },
   argTypes: {

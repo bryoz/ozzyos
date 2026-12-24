@@ -14,7 +14,7 @@ export type CardProps = Omit<ComponentPropsWithoutRef<'div'>, 'className' | 'chi
 
 /**
  * A raised surface that holds any content. Never interactive: no href, onPress or hover.
- * For a preview that links to a post, use PostPreview. Don't put a Card inside a Card. Styling from `.oz-card`.
+ * For a preview that links to a post, use PostPreview from the Blog set (@ozzyos/react/blog). Don't put a Card inside a Card. Styling from `.oz-card`.
  */
 export const Card = forwardRef<HTMLElement, CardProps>(function Card({ as = 'div', padding = 'md', className, children, ...rest }, ref) {
   return createElement(

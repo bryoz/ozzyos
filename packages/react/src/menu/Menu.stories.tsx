@@ -7,7 +7,9 @@ import { Icon, IconArrowRight, IconClose, IconCopy, IconExternalLink, IconMinus,
 import { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger } from './index.js';
 
 const meta = {
-  title: 'Components/Menu',
+  title: 'Components/Actions/Menu',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-menu',
   component: Menu,
   decorators: [(Story) => <div style={{ minHeight: '22rem' }}><Story /></div>],
 } satisfies Meta<typeof Menu>;

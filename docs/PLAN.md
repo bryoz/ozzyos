@@ -109,7 +109,7 @@ Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
 
 7. **Preference modes for 1.0:** Chromatic modes for reduced motion and a 320 px viewport (forced colours is done).
 8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
-9. **Component groups:** core grouped by job, plus component sets (Blog, Data viz); decide how a set ships, then regroup Storybook, Figma and `AGENTS.md`, before the first OZARIN component (see Component groups below).
+9. **Component groups:** done (entry point per set; Storybook, Figma, `AGENTS.md`, CONTRIBUTING). The portfolio grid regroups with the release.
 10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
 
 **Week 6**
@@ -120,7 +120,7 @@ Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
 
 Order: 1–2 now; 7–9 next, while the site is built; 3–6 when there's time and 10 as the site needs it; 11–13 last.
 
-## Component groups (proposal)
+## Component groups
 
 As the library grows, specialist components shouldn't sit beside Button as if they were the same kind of thing, or hold back 1.0. Two levels:
 
@@ -137,7 +137,7 @@ As the library grows, specialist components shouldn't sit beside Button as if th
 
 The test for core: would two unrelated products both use it? Pagination and a rating input are core; a review score on a post and an episode player are Blog.
 
-Open: how a set ships. Recommended: an entry point per set in the existing packages (`@ozzyos/react/blog`, `@ozzyos/css/blog`), with a set's heavy dependencies as optional peer dependencies, and 1.0 covering only core. A set becomes its own package only if its dependencies or release pace force it. Storybook titles can change without breaking links: a story's `id` can be fixed in its meta.
+Decided: an entry point per set in the existing packages (`@ozzyos/react/blog`, `@ozzyos/css/blog`), with a set's heavy dependencies as optional peer dependencies, and 1.0 covering only core. A set becomes its own package only if its dependencies or release pace force it. Storybook is grouped this way, with each story's id fixed so links still work. PostPreview moved to the Blog set; its old imports are deprecated and removed in 0.24.0.
 
 ## Open issues (colour)
 
@@ -163,7 +163,7 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 ## 1.0 criteria
 1.0 means the API is stable enough for other people's products. All of these must be true:
 
-- [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu, Disclosure, Card and Post preview.
+- [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu, Disclosure and Card. Component sets (Post preview is in Blog) aren't part of 1.0.
 - [ ] **Used in a real product:** at least one of the owner's products, besides the portfolio, runs on OzzyOS with its own brand in `tokens/brands/`.
 - [ ] **Manual accessibility pass:** every exported component has its screen reader results (VoiceOver + Safari, NVDA + Firefox) in Storybook, with the date and versions.
 - [ ] **Preference modes:** Chromatic covers forced colours, reduced motion and a 320 px viewport for core components.

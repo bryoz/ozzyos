@@ -6,7 +6,9 @@ import { Text } from '../text/index.js';
 import { Disclosure, DisclosureGroup } from './index.js';
 
 const meta = {
-  title: 'Components/Disclosure',
+  title: 'Components/Navigation and disclosure/Disclosure',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-disclosure',
   component: Disclosure,
   args: { title: 'How do refunds work?', children: 'Refunds go back to the card you paid with, within 5 working days.' },
   decorators: [(Story) => <div style={{ maxWidth: '36rem' }}><Story /></div>],

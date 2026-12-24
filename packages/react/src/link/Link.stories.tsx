@@ -6,7 +6,9 @@ import { Link } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
 
 const meta = {
-  title: 'Components/Link',
+  title: 'Components/Actions/Link',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-link',
   component: Link,
   args: { href: '#privacy', children: 'privacy notice', variant: 'inline', target: undefined },
   argTypes: {

@@ -7,7 +7,9 @@ import { forcedColors } from '../../../../apps/storybook/.storybook/forced-color
 const VALUE = 'Leave it with the neighbour at number 12 if nobody answers.';
 
 const meta = {
-  title: 'Components/TextArea',
+  title: 'Components/Forms/TextArea',
+  // Fixed, so links keep working when the sidebar is regrouped.
+  id: 'components-textarea',
   component: TextArea,
   args: {
     label: 'Delivery instructions',
