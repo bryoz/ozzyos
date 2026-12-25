@@ -4,6 +4,7 @@ import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { Text } from '../text/index.js';
 import { Tab, TabList, TabPanel, Tabs } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 
 const meta = {
   title: 'Components/Navigation and disclosure/Tabs',
@@ -110,3 +111,6 @@ export const ForcedColors: Story = {
   parameters: { ...forcedColors.parameters },
   decorators: forcedColors.decorators,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

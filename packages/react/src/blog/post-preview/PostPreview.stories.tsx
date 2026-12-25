@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, within } from 'storybook/test';
 import { allModes } from '../../../../../apps/storybook/.storybook/modes.js';
 import { forcedColors } from '../../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../../apps/storybook/.storybook/preferences.jsx';
 import { Button } from '../../button/index.js';
 import { PostPreview } from './index.js';
 
@@ -24,6 +25,13 @@ const dateBlock = (
   <div className="oz-surface-spotlight" style={{ display: 'grid', placeContent: 'center', textAlign: 'center', fontFamily: 'var(--oz-text-heading-sm-family)', fontWeight: 700, lineHeight: 1.1 }}>
     <span>FEB</span>
     <span>14</span>
+  </div>
+);
+// One Spotlight section per view: further date blocks sit on a page surface.
+const plainDateBlock = (
+  <div style={{ display: 'grid', placeContent: 'center', textAlign: 'center', fontFamily: 'var(--oz-text-heading-sm-family)', fontWeight: 700, lineHeight: 1.1, background: 'var(--oz-surface-highlight)', color: 'var(--oz-fg-default)' }}>
+    <span>MAR</span>
+    <span>3</span>
   </div>
 );
 const event = { href: '#high-street', eyebrow: 'Event · Town hall', title: 'Public meeting: the future of the high street', meta: '7pm · Main hall' };
@@ -58,7 +66,7 @@ export const Default: Story = {
   },
 };
 
-/** A grid, a list, plain previews and one with an action, in every brand and mode. */
+/** A grid, a list, plain previews and one with an action, in every brand and mode. Only one date block uses the spotlight. */
 export const AllStates: Story = {
   parameters: { chromatic: { modes: allModes } },
   render: () => (
@@ -70,7 +78,7 @@ export const AllStates: Story = {
       </ul>
       <ul style={list}>
         <PostPreview as="li" orientation="horizontal" {...podcast} media={img(30)} />
-        <PostPreview as="li" orientation="horizontal" {...event} media={dateBlock} />
+        <PostPreview as="li" orientation="horizontal" {...event} media={plainDateBlock} />
       </ul>
       <ul style={grid}>
         <PostPreview as="li" surface="plain" {...news} description={undefined} media={img(200)} />
@@ -135,3 +143,6 @@ export const ForcedColors: Story = {
     </ul>
   ),
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

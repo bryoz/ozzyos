@@ -49,6 +49,29 @@ export default {
             id: 'color-contrast',
             selector: '*:not(.oz-field[data-control-state="disabled"] .oz-field__description)',
           },
+          {
+            // Colour rule 2: the spotlight is for the one featured block in a view. A second one fails the story.
+            id: 'oz-one-spotlight',
+            selector: '.oz-surface-spotlight',
+            any: ['oz-one-spotlight'],
+            tags: ['best-practice', 'ozzyos'],
+            metadata: {
+              description: 'A view has at most one Spotlight section',
+              help: 'Use one .oz-surface-spotlight per view. Show other featured items on page surfaces (Foundations › Spotlight section).',
+              helpUrl: 'https://storybook.bryanmcdowall.com/?path=/docs/foundations-spotlight-section--docs',
+            },
+          },
+        ],
+        checks: [
+          {
+            id: 'oz-one-spotlight',
+            // Count top-level sections only: a spotlight nested in another is part of it.
+            evaluate: (node) => {
+              const all = [...node.ownerDocument.querySelectorAll('.oz-surface-spotlight')].filter((el) => !el.parentElement?.closest('.oz-surface-spotlight'));
+              return all.length <= 1 || all[0] === node;
+            },
+            metadata: { impact: 'serious', messages: { pass: 'This is the only Spotlight section in the view', fail: 'Another Spotlight section is already in this view' } },
+          },
         ],
       },
     },

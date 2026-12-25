@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Zoom and motion" />
+
+# Zoom and motion
+
+## Zoom and reflow
+
+People zoom to 200% or 400% to read. At 400%, a 1280 px wide window is 320 CSS px wide. WCAG 1.4.10 asks that nothing is cut off at that width and nothing needs a sideways scroll, except parts that need two dimensions, such as a data table.
+
+- Components measure their container, not the window, so they reflow in a narrow column as well as on a narrow screen.
+- Every component has a **Reflow** story. Chromatic snapshots it at 320 px, and the browser tests render it in a 320 px frame and fail if anything reaches past the edge.
+- One part scrolls inside itself on purpose: the Tabs list scrolls sideways instead of wrapping. The page around it doesn't scroll.
+- Popovers and dialogs render outside the frame, so only the snapshot covers them.
+
+To check by hand: zoom the browser to 400% on a 1280 px window, or set DevTools to a 320 px wide device.
+
+## Reduced motion
+
+Some people turn on reduced motion because movement makes them dizzy or distracts them. CSS sees this as `@media (prefers-reduced-motion: reduce)`.
+
+- The reset cuts every animation and transition to a blink, so changes happen at once. Nothing is removed: a dialog still opens and a disclosure still expands.
+- One exception: the loader icon pulses slowly instead of spinning, because a stopped spinner looks broken.
+- The components that move have a **ReducedMotion** story: Icon, Switch, Disclosure, Dialog and Tooltip. Chromatic snapshots each with reduced motion on.
+
+To check by hand: DevTools › Rendering › Emulate CSS media feature prefers-reduced-motion › reduce, or turn on Reduce motion in the system settings.

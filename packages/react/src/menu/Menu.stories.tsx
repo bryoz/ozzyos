@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 import { Button } from '../button/index.js';
 import { Icon, IconArrowRight, IconClose, IconCopy, IconExternalLink, IconMinus, IconMoreHorizontal, IconPlus } from '../icon/index.js';
 import { Menu, MenuItem, MenuSection, MenuSeparator, MenuTrigger } from './index.js';
@@ -74,3 +75,6 @@ export const ForcedColors: Story = {
   ...forcedColors,
   render: () => <Actions open />,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

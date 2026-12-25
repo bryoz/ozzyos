@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 import { Text, type TextVariant } from './index.js';
 
 const VARIANTS: [TextVariant, string, string][] = [
@@ -106,3 +107,6 @@ export const ForcedColors: Story = {
   parameters: { ...forcedColors.parameters },
   decorators: forcedColors.decorators,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

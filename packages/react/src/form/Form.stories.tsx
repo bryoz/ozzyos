@@ -11,6 +11,7 @@ import { TextField } from '../text-field/index.js';
 import type { ControlState } from '../states.js';
 import { Form, FormActions, FormSection, type FormErrors } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 
 function Fields({ actions = true }: { actions?: boolean }) {
   return (
@@ -164,3 +165,6 @@ export const ForcedColors: Story = {
   parameters: { ...forcedColors.parameters },
   decorators: forcedColors.decorators,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

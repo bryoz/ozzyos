@@ -3,6 +3,7 @@ import { expect, userEvent, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { Switch } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reducedMotion, reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 
 const meta = {
   title: 'Components/Forms/Switch',
@@ -78,3 +79,9 @@ export const ForcedColors: Story = {
   parameters: { ...forcedColors.parameters, wide: true },
   decorators: forcedColors.decorators,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };
+
+/** With reduced motion on, nothing slides, fades or spins: changes happen at once (the loader pulses slowly instead). */
+export const ReducedMotion: Story = { ...AllStates, ...reducedMotion };

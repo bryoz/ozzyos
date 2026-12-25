@@ -107,8 +107,8 @@ Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
 
 **Claude, unblocked**
 
-7. **Preference modes for 1.0:** Chromatic modes for reduced motion and a 320 px viewport (forced colours is done).
-8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
+7. **Preference modes for 1.0:** done. Every component has a Reflow story (320 px snapshot, and a browser test that fails on sideways overflow); Icon, Switch, Disclosure, Dialog and Tooltip have ReducedMotion snapshots. Forced colours was already done.
+8. **One spotlight per view:** done. A custom axe rule (`oz-one-spotlight`) fails any story with more than one top-level Spotlight section.
 9. **Component groups:** done (entry point per set; Storybook, Figma, `AGENTS.md`, CONTRIBUTING). The portfolio grid regroups with the release.
 10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
 
@@ -141,7 +141,7 @@ Decided: an entry point per set in the existing packages (`@ozzyos/react/blog`, 
 
 ## Open issues (colour)
 
-1. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
+1. ~~**One spotlight per view (rule 2) is not enforced.**~~ Enforced in Storybook by the `oz-one-spotlight` axe rule. Apps aren't checked: an OZARIN events list that wants a date block on every event needs the Event date component to use a page surface, not the spotlight.
 
 ## Open issues (process)
 
@@ -166,7 +166,7 @@ Figma (OZARIN) is a reference, not the source of truth: `tokens/` is.
 - [ ] **Core inventory:** the 12 shipped components, plus Icon, Badge, Alert, Tooltip, Menu, Disclosure and Card. Component sets (Post preview is in Blog) aren't part of 1.0.
 - [ ] **Used in a real product:** at least one of the owner's products, besides the portfolio, runs on OzzyOS with its own brand in `tokens/brands/`.
 - [ ] **Manual accessibility pass:** every exported component has its screen reader results (VoiceOver + Safari, NVDA + Firefox) in Storybook, with the date and versions.
-- [ ] **Preference modes:** Chromatic covers forced colours, reduced motion and a 320 px viewport for core components.
+- [x] **Preference modes:** Chromatic covers forced colours, reduced motion and a 320 px viewport for core components.
 - [ ] **Stable API:** two minor releases in a row with no removals.
 - [ ] **Docs current:** README, package READMEs, `AGENTS.md` and this plan match the release.
 
