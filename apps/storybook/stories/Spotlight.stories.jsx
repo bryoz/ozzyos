@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'Add `.oz-surface-spotlight` to a block of featured content (a hero, a date block, cover art). It fills with `--oz-brand-spotlight`, and text, links, edges and focus inside switch to `--oz-brand-on-spotlight`, so Button, Link and Text work unchanged. The primary button inverts. Keep forms, status (Badge, Alert) and long text on page surfaces.',
+          'Add `.oz-surface-spotlight` to a block of featured content (a hero, a date block, cover art). It fills with `--oz-brand-spotlight`, and text, links, edges and focus inside switch to `--oz-brand-on-spotlight`, so Button, Link and Text work unchanged. The primary button inverts. Keep forms, status (Badge, Alert) and long text on page surfaces. Use one per view: a second one fails the story’s accessibility check (`oz-one-spotlight`).',
       },
     },
   },

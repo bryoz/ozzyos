@@ -27,6 +27,13 @@ const dateBlock = (
     <span>14</span>
   </div>
 );
+// One Spotlight section per view: further date blocks sit on a page surface.
+const plainDateBlock = (
+  <div style={{ display: 'grid', placeContent: 'center', textAlign: 'center', fontFamily: 'var(--oz-text-heading-sm-family)', fontWeight: 700, lineHeight: 1.1, background: 'var(--oz-surface-highlight)', color: 'var(--oz-fg-default)' }}>
+    <span>MAR</span>
+    <span>3</span>
+  </div>
+);
 const event = { href: '#high-street', eyebrow: 'Event · Town hall', title: 'Public meeting: the future of the high street', meta: '7pm · Main hall' };
 const grid = { display: 'grid', gap: 'var(--oz-space-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(15rem, 1fr))', padding: 0, margin: 0 } as const;
 const list = { display: 'grid', gap: 'var(--oz-space-3)', padding: 0, margin: 0, maxInlineSize: '34rem' } as const;
@@ -59,7 +66,7 @@ export const Default: Story = {
   },
 };
 
-/** A grid, a list, plain previews and one with an action, in every brand and mode. */
+/** A grid, a list, plain previews and one with an action, in every brand and mode. Only one date block uses the spotlight. */
 export const AllStates: Story = {
   parameters: { chromatic: { modes: allModes } },
   render: () => (
@@ -71,7 +78,7 @@ export const AllStates: Story = {
       </ul>
       <ul style={list}>
         <PostPreview as="li" orientation="horizontal" {...podcast} media={img(30)} />
-        <PostPreview as="li" orientation="horizontal" {...event} media={dateBlock} />
+        <PostPreview as="li" orientation="horizontal" {...event} media={plainDateBlock} />
       </ul>
       <ul style={grid}>
         <PostPreview as="li" surface="plain" {...news} description={undefined} media={img(200)} />

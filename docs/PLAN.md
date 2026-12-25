@@ -108,7 +108,7 @@ Week 5 is paused on one decision (item 3). Everything outstanding, by who acts.
 **Claude, unblocked**
 
 7. **Preference modes for 1.0:** done. Every component has a Reflow story (320 px snapshot, and a browser test that fails on sideways overflow); Icon, Switch, Disclosure, Dialog and Tooltip have ReducedMotion snapshots. Forced colours was already done.
-8. **One spotlight per view:** a check that fails when a story has more than one Spotlight section (Open issues (colour), 1).
+8. **One spotlight per view:** done. A custom axe rule (`oz-one-spotlight`) fails any story with more than one top-level Spotlight section.
 9. **Component groups:** done (entry point per set; Storybook, Figma, `AGENTS.md`, CONTRIBUTING). The portfolio grid regroups with the release.
 10. **OZARIN components:** the blog's needs (audio player, event date, review score, pagination), each through the usual proposal, once the site confirms them.
 
@@ -141,7 +141,7 @@ Decided: an entry point per set in the existing packages (`@ozzyos/react/blog`, 
 
 ## Open issues (colour)
 
-1. **One spotlight per view (rule 2) is not enforced.** Candidate: a Storybook/axe custom check that fails when a story renders more than one `--oz-brand-spotlight` fill.
+1. ~~**One spotlight per view (rule 2) is not enforced.**~~ Enforced in Storybook by the `oz-one-spotlight` axe rule. Apps aren't checked: an OZARIN events list that wants a date block on every event needs the Event date component to use a page surface, not the spotlight.
 
 ## Open issues (process)
 
