@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 import { Text } from '../text/index.js';
 import { Badge, type BadgeTone } from './index.js';
 
@@ -63,3 +64,6 @@ export const ForcedColors: Story = {
   ...forcedColors,
   render: () => <div style={row}>{tones.map(([t, w]) => <Badge key={t} tone={t} showIcon>{w}</Badge>)}</div>,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };

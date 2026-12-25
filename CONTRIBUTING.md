@@ -26,7 +26,7 @@
 2. **Approval** from the owner before any code.
 3. **Code:**
    - Tokens, CSS, React and tests (keyboard, every state, axe).
-   - Stories: Default, AllStates (with `allModes`) and ForcedColors.
+   - Stories: Default, AllStates (with `allModes`), ForcedColors and Reflow (`{ ...Default, ...reflow }`: 320 px, fails on sideways overflow). A component that animates also has ReducedMotion (`...reducedMotion`). Both helpers are in `apps/storybook/.storybook/preferences.jsx`.
    - README updates and a changeset.
    - Run `pnpm -s build`, `pnpm -s lint` and `pnpm -s test` before the PR. `test` includes the Storybook browser tests (every story's play function and axe), which CI and Chromatic run too.
    - **Built-in words:** any word the component shows on its own (not one the app passes in) goes in `packages/react/src/provider/messages.ts`, its English in `packages/react/messages/en.json` and its entry in `builtInWords`. Read it with `useOzMessages()`; never type the word into the component. A test fails if a word is missing, unused or typed in.

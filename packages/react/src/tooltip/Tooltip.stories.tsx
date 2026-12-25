@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, screen, userEvent, waitFor, within } from 'storybook/test';
 import { allModes } from '../../../../apps/storybook/.storybook/modes.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reducedMotion, reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 import { Button } from '../button/index.js';
 import { Icon, IconCopy, IconExternalLink, IconMoreHorizontal, IconPlus } from '../icon/index.js';
 import { Tooltip, TooltipTrigger } from './index.js';
@@ -97,3 +98,9 @@ export const ForcedColors: Story = {
     </TooltipTrigger>
   ),
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };
+
+/** With reduced motion on, nothing slides, fades or spins: changes happen at once (the loader pulses slowly instead). */
+export const ReducedMotion: Story = { ...AllStates, ...reducedMotion };

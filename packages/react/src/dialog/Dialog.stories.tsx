@@ -7,6 +7,7 @@ import { TextArea } from '../text-area/index.js';
 import { TextField } from '../text-field/index.js';
 import { AlertDialog, Dialog, DialogTrigger } from './index.js';
 import { forcedColors } from '../../../../apps/storybook/.storybook/forced-colors.jsx';
+import { reducedMotion, reflow } from '../../../../apps/storybook/.storybook/preferences.jsx';
 
 const Fields = () => (
   <>
@@ -134,3 +135,9 @@ export const ForcedColors: Story = {
   parameters: { ...forcedColors.parameters },
   decorators: forcedColors.decorators,
 };
+
+/** At 320 CSS px (400% zoom): nothing is cut off and nothing needs a sideways scroll. */
+export const Reflow: Story = { ...Default, ...reflow };
+
+/** With reduced motion on, nothing slides, fades or spins: changes happen at once (the loader pulses slowly instead). */
+export const ReducedMotion: Story = { ...AllStates, ...reducedMotion };
